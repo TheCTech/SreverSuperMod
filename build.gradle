@@ -4,11 +4,57 @@ plugins {
 }
 
 repositories {
-	// Add repositories to retrieve artifacts from in here.
-	// You should only use this when depending on other mods because
-	// Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
-	// See https://docs.gradle.org/current/userguide/declaring_repositories.html
-	// for more information about repositories.
+    maven {
+        name = "Ladysnake Libs"
+        url = "https://maven.ladysnake.org/releases"
+    }
+
+    maven {
+        name = "Modrinth"
+        url = "https://api.modrinth.com/maven"
+        content {
+            includeGroup "maven.modrinth"
+        }
+    }
+
+    maven {
+        name = "QuiltMC"
+        url = "https://maven.quiltmc.org/repository/release/"
+        content {
+            includeGroup "org.quiltmc.parsers"
+        }
+    }
+
+    maven {
+        name = "Carpet"
+        url = "https://masa.dy.fi/maven"
+    }
+
+    maven {
+        url = "https://maven.cafeteria.dev"
+        content {
+            includeGroup "net.adriantodt.fabricmc"
+        }
+    }
+
+    maven {
+        url = "https://maven.jamieswhiteshirt.com/libs-release"
+        content {
+            includeGroup "com.github.jamieswhiteshirt"
+        }
+    }
+
+    maven {
+        url = "https://jitpack.io"
+    }
+
+    maven {
+        url = "https://maven.shedaniel.me/"
+    }
+
+    maven {
+        url = "https://maven.terraformersmc.com/"
+    }
 }
 
 fabricApi {
@@ -25,6 +71,9 @@ dependencies {
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+    // Origins
+    modImplementation "io.github.apace100:origins-fabric:${project.origins_version}"
 }
 
 processResources {
