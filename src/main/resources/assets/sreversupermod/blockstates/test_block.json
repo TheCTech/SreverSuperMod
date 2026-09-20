@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "sreversupermod:block/test_block"
+    }
+  }
+}

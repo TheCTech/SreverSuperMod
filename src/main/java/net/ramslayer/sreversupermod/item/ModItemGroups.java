@@ -1,0 +1,27 @@
+package net.ramslayer.sreversupermod.item;
+
+import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
+import net.ramslayer.sreversupermod.SreverSuperMod;
+import net.ramslayer.sreversupermod.block.ModBlocks;
+import net.minecraft.item.ItemGroup;
+import net.minecraft.item.ItemStack;
+import net.minecraft.registry.Registries;
+import net.minecraft.registry.Registry;
+import net.minecraft.text.Text;
+import net.minecraft.util.Identifier;
+
+public class ModItemGroups {
+    public static final ItemGroup TEST_ITEM_GROUP = Registry.register(Registries.ITEM_GROUP,
+            Identifier.of(SreverSuperMod.MOD_ID, "test_item_group"),
+            FabricItemGroup.builder().icon(() -> new ItemStack(ModItems.TEST_ITEM))
+                    .displayName(Text.translatable("itemgroup.sreversupermod.test_item_group"))
+                    .entries((displayContext, entries) -> {
+                        entries.add(ModItems.TEST_ITEM);
+                        entries.add(ModBlocks.TEST_BLOCK);
+                    }).build());
+
+
+    public static void registerItemGroups() {
+        SreverSuperMod.LOGGER.info("Registering Item Groups");
+    }
+}
