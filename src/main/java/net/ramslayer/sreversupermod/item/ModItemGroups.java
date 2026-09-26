@@ -17,6 +17,7 @@ public class ModItemGroups {
                     .displayName(Text.translatable("itemgroup.sreversupermod.test_item_group"))
                     .entries((displayContext, entries) -> {
                         entries.add(ModItems.TEST_ITEM);
+                        entries.add(ModItems.BASKETBALL);
                         entries.add(ModBlocks.TEST_BLOCK);
                     }).build());
 

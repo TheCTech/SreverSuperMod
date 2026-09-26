@@ -1,0 +1,8 @@
+{
+  "replace": true,
+  "loading_priority": 1,
+  "origins": [
+    "origins:human",
+    "sreversupermod:mario"
+  ]
+}

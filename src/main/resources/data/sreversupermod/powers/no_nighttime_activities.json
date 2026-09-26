@@ -1,0 +1,27 @@
+{
+  "type": "origins:action_over_time",
+  "entity_action": {
+    "type": "origins:apply_effect",
+    "effects": [
+      {
+        "id": "minecraft:mining_fatigue",
+        "duration": 240,
+        "amplifier": 0
+      },
+      {
+        "id": "minecraft:weakness",
+        "duration": 240,
+        "amplifier": 0
+      }
+    ]
+  },
+  "rising_action": {
+    "type": "origins:execute_command",
+    "command": "title @s actionbar {\"text\": \"It is late, time to go to sleep!\", \"color\": \"red\"}"
+  },
+  "interval": 20,
+  "condition": {
+    "type": "origins:daytime",
+    "inverted": true
+  }
+}

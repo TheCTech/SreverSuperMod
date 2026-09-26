@@ -1,6 +1,16 @@
 {
   "item.sreversupermod.test_item": "Test Item",
+  "item.sreversupermod.basketball": "Basketball",
 
   "block.sreversupermod.test_block": "Test Block",
-  "itemgroup.sreversupermod.test_item_group": "Test Item Group"
+  "itemgroup.sreversupermod.test_item_group": "Test Item Group",
+
+  "origin.sreversupermod.mario.name": "Mario",
+  "origin.sreversupermod.mario.description": "###TODO###",
+  "power.sreversupermod.basketball_speed.name": "Basketball master",
+  "power.sreversupermod.basketball_speed.description": "You run faster and jump higher when holding a basketball",
+  "power.sreversupermod.no_nighttime_activities.name": "Wake up at 4, sleep at 9",
+  "power.sreversupermod.no_nighttime_activities.description": "\"People who respect themselves go to sleep before 9pm\"\nYour capabilities are heavily reduced at night, you gain weakness and mining fatigue during nighttime.",
+  "power.sreversupermod.mario_dogs_power_manager.name": "Delta and Limes",
+  "power.sreversupermod.mario_dogs_power_manager.description": "You are the proud owner of Delta and Limes. They are 2 buffed dogs both having 50 hp,8 attack damage and boosted speed. They are summoned by default and respawn 120s after death."
 }

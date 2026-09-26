@@ -1,0 +1,363 @@
+{
+  "type": "origins:multiple",
+
+  "main_power": {
+    "type": "origins:action_on_callback",
+    "entity_action_gained": {
+      "type": "origins:and",
+      "actions": [
+        {
+          "type": "origins:grant_power",
+          "power": "sreversupermod:mario_dogs_powers_dogs_set",
+          "source": "*:*"
+        },
+        {
+          "type": "origins:grant_power",
+          "power": "sreversupermod:mario_dogs_powers_spawn_delta",
+          "source": "*:*"
+        },
+        {
+          "type": "origins:grant_power",
+          "power": "sreversupermod:mario_dogs_powers_spawn_limes",
+          "source": "*:*"
+        }
+        ]
+    },
+    "entity_action_lost": {
+      "type": "origins:and",
+      "actions": [
+        {
+          "type": "origins:action_on_entity_set",
+          "set": "sreversupermod:mario_dogs_powers_dogs_set",
+          "bientity_action": {
+            "type": "origins:target_action",
+            "action": {
+              "type": "origins:and",
+              "actions": [
+                {
+                  "type": "origins:remove_power",
+                  "power": "sreversupermod:mario_dogs_powers_delta_on_death"
+                },
+                {
+                  "type": "origins:remove_power",
+                  "power": "sreversupermod:mario_dogs_powers_limes_on_death"
+                },
+                {
+                  "type": "origins:execute_command",
+                  "command": "kill @s"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "origins:remove_power",
+          "power": "sreversupermod:mario_dogs_powers_dogs_set"
+        },
+        {
+          "type": "origins:remove_power",
+          "power": "sreversupermod:mario_dogs_powers_spawn_delta"
+        },
+        {
+          "type": "origins:remove_power",
+          "power": "sreversupermod:mario_dogs_powers_spawn_delta_cooldown"
+        },
+        {
+          "type": "origins:remove_power",
+          "power": "sreversupermod:mario_dogs_powers_spawn_dog_manager_delta"
+        },
+        {
+          "type": "origins:remove_power",
+          "power": "sreversupermod:mario_dogs_powers_spawn_delta_entity"
+        },
+
+        {
+          "type": "origins:remove_power",
+          "power": "sreversupermod:mario_dogs_powers_spawn_limes"
+        },
+        {
+          "type": "origins:remove_power",
+          "power": "sreversupermod:mario_dogs_powers_spawn_limes_cooldown"
+        },
+        {
+          "type": "origins:remove_power",
+          "power": "sreversupermod:mario_dogs_powers_spawn_dog_manager_limes"
+        },
+        {
+          "type": "origins:remove_power",
+          "power": "sreversupermod:mario_dogs_powers_spawn_limes_entity"
+        }
+      ]
+    }
+  },
+
+  "dogs_set": {
+    "type": "origins:entity_set"
+  },
+
+
+  "delta_on_death": {
+    "type": "origins:action_on_death",
+    "bientity_action": {
+      "type": "origins:target_action",
+      "action": {
+        "type": "origins:and",
+        "actions": [
+          {
+            "type": "origins:execute_command",
+            "command": "execute as @s on owner run power grant @s sreversupermod:mario_dogs_powers_spawn_delta"
+          },
+          {
+            "type": "origins:delay",
+            "ticks": 1,
+            "action": {
+              "type": "origins:execute_command",
+              "command": "execute as @s on owner run tellraw @s {\"text\":\"Delta died and will respawn in 120 seconds.\",\"color\":\"red\"}"
+            }
+          }
+        ]
+      }
+    }
+  },
+
+  "spawn_delta_cooldown": {
+    "type": "origins:cooldown",
+    "cooldown": 2400,
+    "hud_render": {
+      "should_render": true,
+      "bar_index": 3
+    }
+  },
+
+  "spawn_dog_manager_delta": {
+    "type": "origins:action_over_time",
+    "rising_action": {
+      "type": "origins:and",
+      "actions": [
+        {
+          "type": "origins:grant_power",
+          "power": "sreversupermod:mario_dogs_powers_spawn_delta_entity",
+          "source": "*:*"
+        },
+        {
+          "type": "origins:remove_power",
+          "power": "sreversupermod:mario_dogs_powers_spawn_dog_manager_delta"
+        }
+        ]
+    },
+    "interval": 1,
+    "condition": {
+      "type": "origins:and",
+      "conditions": [
+        {
+          "type": "origins:power",
+          "power": "sreversupermod:mario_dogs_powers_spawn_delta"
+        },
+        {
+          "type": "origins:resource",
+          "resource": "sreversupermod:mario_dogs_powers_spawn_delta_cooldown",
+          "comparison": "<=",
+          "compare_to": 0
+        }
+      ]
+    }
+  },
+
+  "spawn_delta": {
+    "type": "origins:action_on_callback",
+    "entity_action_gained": {
+      "type": "origins:and",
+      "actions": [
+        {
+          "type": "origins:grant_power",
+          "power": "sreversupermod:mario_dogs_powers_spawn_delta_cooldown",
+          "source": "*:*"
+        },
+        {
+          "type": "origins:trigger_cooldown",
+          "power": "sreversupermod:mario_dogs_powers_spawn_delta_cooldown"
+        },
+        {
+          "type": "origins:grant_power",
+          "power": "sreversupermod:mario_dogs_powers_spawn_dog_manager_delta",
+          "source": "*:*"
+        }
+      ]
+    }
+  },
+
+  "spawn_delta_entity": {
+    "type": "origins:action_on_callback",
+    "entity_action_gained": {
+      "type": "origins:spawn_entity",
+      "entity_type": "minecraft:wolf",
+      "tag": "{Tags:[\"mario_wolf\"],CustomName:'{\"text\":\"Delta\"}',variant:woods,Health:50,attributes:[{id:\"generic.attack_damage\",base:8f},{id:\"generic.max_health\",base:50f},{id:\"generic.scale\",base:1.25f},{id:\"generic.movement_speed\",base:0.4f}]}",
+      "entity_action": {
+        "type": "origins:grant_power",
+        "power": "sreversupermod:mario_dogs_powers_delta_on_death",
+        "source": "*:*"
+      },
+      "bientity_action": {
+        "type": "origins:and",
+        "actions": [
+          {
+            "type": "origins:tame"
+          },
+          {
+            "type": "origins:add_to_entity_set",
+            "set": "sreversupermod:mario_dogs_powers_dogs_set"
+          },
+          {
+            "type": "origins:actor_action",
+            "action": {
+              "type": "origins:and",
+              "actions": [
+                {
+                  "type": "origins:remove_power",
+                  "power": "sreversupermod:mario_dogs_powers_spawn_delta"
+                },
+                {
+                  "type": "origins:remove_power",
+                  "power": "sreversupermod:mario_dogs_powers_spawn_delta_entity"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+
+
+  "limes_on_death": {
+    "type": "origins:action_on_death",
+    "bientity_action": {
+      "type": "origins:target_action",
+      "action": {
+        "type": "origins:and",
+        "actions": [
+          {
+            "type": "origins:execute_command",
+            "command": "execute as @s on owner run power grant @s sreversupermod:mario_dogs_powers_spawn_limes"
+          },
+          {
+            "type": "origins:delay",
+            "ticks": 1,
+            "action": {
+              "type": "origins:execute_command",
+              "command": "execute as @s on owner run tellraw @s {\"text\":\"Limes died and will respawn in 120 seconds.\",\"color\":\"red\"}"
+            }
+          }
+        ]
+      }
+    }
+  },
+
+  "spawn_limes_cooldown": {
+    "type": "origins:cooldown",
+    "cooldown": 2400,
+    "hud_render": {
+      "should_render": true,
+      "bar_index": 3
+    }
+  },
+
+  "spawn_dog_manager_limes": {
+    "type": "origins:action_over_time",
+    "rising_action": {
+      "type": "origins:and",
+      "actions": [
+        {
+          "type": "origins:grant_power",
+          "power": "sreversupermod:mario_dogs_powers_spawn_limes_entity",
+          "source": "*:*"
+        },
+        {
+          "type": "origins:remove_power",
+          "power": "sreversupermod:mario_dogs_powers_spawn_dog_manager_limes"
+        }
+      ]
+    },
+    "interval": 1,
+    "condition": {
+      "type": "origins:and",
+      "conditions": [
+        {
+          "type": "origins:power",
+          "power": "sreversupermod:mario_dogs_powers_spawn_limes"
+        },
+        {
+          "type": "origins:resource",
+          "resource": "sreversupermod:mario_dogs_powers_spawn_limes_cooldown",
+          "comparison": "<=",
+          "compare_to": 0
+        }
+      ]
+    }
+  },
+
+  "spawn_limes": {
+    "type": "origins:action_on_callback",
+    "entity_action_gained": {
+      "type": "origins:and",
+      "actions": [
+        {
+          "type": "origins:grant_power",
+          "power": "sreversupermod:mario_dogs_powers_spawn_limes_cooldown",
+          "source": "*:*"
+        },
+        {
+          "type": "origins:trigger_cooldown",
+          "power": "sreversupermod:mario_dogs_powers_spawn_limes_cooldown"
+        },
+        {
+          "type": "origins:grant_power",
+          "power": "sreversupermod:mario_dogs_powers_spawn_dog_manager_limes",
+          "source": "*:*"
+        }
+      ]
+    }
+  },
+
+  "spawn_limes_entity": {
+    "type": "origins:action_on_callback",
+    "entity_action_gained": {
+      "type": "origins:spawn_entity",
+      "entity_type": "minecraft:wolf",
+      "tag": "{Tags:[\"mario_wolf\"],CustomName:'{\"text\":\"Limes\"}',variant:woods,Health:50,attributes:[{id:\"generic.attack_damage\",base:8f},{id:\"generic.max_health\",base:50f},{id:\"generic.scale\",base:1.25f},{id:\"generic.movement_speed\",base:0.4f}]}",
+      "entity_action": {
+        "type": "origins:grant_power",
+        "power": "sreversupermod:mario_dogs_powers_limes_on_death",
+        "source": "*:*"
+      },
+      "bientity_action": {
+        "type": "origins:and",
+        "actions": [
+          {
+            "type": "origins:tame"
+          },
+          {
+            "type": "origins:add_to_entity_set",
+            "set": "sreversupermod:mario_dogs_powers_dogs_set"
+          },
+          {
+            "type": "origins:actor_action",
+            "action": {
+              "type": "origins:and",
+              "actions": [
+                {
+                  "type": "origins:remove_power",
+                  "power": "sreversupermod:mario_dogs_powers_spawn_limes"
+                },
+                {
+                  "type": "origins:remove_power",
+                  "power": "sreversupermod:mario_dogs_powers_spawn_limes_entity"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}
