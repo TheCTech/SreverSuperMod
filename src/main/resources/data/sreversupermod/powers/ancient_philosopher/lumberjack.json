@@ -1,0 +1,135 @@
+{
+  "type": "origins:multiple",
+
+  "no_sword": {
+    "type": "origins:action_on_hit",
+    "bientity_action": {
+      "type": "origins:and",
+      "actions": [
+        {
+          "type": "origins:actor_action",
+          "action": {
+            "type": "origins:drop_inventory",
+            "slot": "weapon.mainhand"
+          }
+        },
+        {
+          "type": "origins:invert",
+          "action": {
+            "type": "origins:damage",
+            "amount": 4,
+            "damage_type": "minecraft:generic"
+          }
+        }
+      ]
+    },
+    "bientity_condition": {
+      "type": "origins:actor_condition",
+      "condition": {
+        "type": "origins:equipped_item",
+        "equipment_slot": "mainhand",
+        "item_condition": {
+          "type": "origins:ingredient",
+          "ingredient": {
+            "tag": "minecraft:swords"
+          }
+        }
+      }
+    }
+  },
+
+  "block_break": {
+    "type": "origins:game_event_listener",
+    "event": "minecraft:block_destroy",
+    "show_particle": false,
+    "block_action": {
+      "type": "origins:spawn_entity",
+      "entity_type": "minecraft:armor_stand",
+      "tag": "{Invisible:0b,NoGravity:1b,Invulnerable:1b,Marker:0b}",
+      "entity_action": {
+        "type": "origins:grant_power",
+        "power": "sreversupermod:ancient_philosopher/lumberjack_armor_stand_power",
+        "source": "*:*"
+      }
+    },
+    "block_condition": {
+      "type": "origins:in_tag",
+      "tag": "minecraft:logs"
+    },
+    "bientity_condition": {
+      "type": "origins:and",
+      "conditions": [
+        {
+          "type": "origins:equal"
+        },
+        {
+          "type": "origins:actor_condition",
+          "condition": {
+            "type": "origins:equipped_item",
+            "equipment_slot": "mainhand",
+            "item_condition": {
+              "type": "origins:ingredient",
+              "ingredient": {
+                "tag": "minecraft:axes"
+              }
+            }
+          }
+        }
+        ]
+    }
+  },
+
+  "armor_stand_power": {
+    "type": "origins:action_on_callback",
+    "entity_action_gained": {
+      "type": "origins:delay",
+      "ticks": 5,
+      "action": {
+        "type": "origins:and",
+        "actions": [
+          {
+            "type": "origins:block_action_at",
+            "block_action": {
+              "type": "origins:offset",
+              "action": {
+                "type": "origins:if_else",
+                "condition": {
+                  "type": "origins:in_tag",
+                  "tag": "minecraft:logs"
+                },
+                "if_action": {
+                  "type": "origins:and",
+                  "actions": [
+                    {
+                      "type": "origins:execute_command",
+                      "command": "setblock ~ ~ ~ air destroy"
+                    },
+                    {
+                      "type": "origins:spawn_entity",
+                      "entity_type": "minecraft:armor_stand",
+                      "tag": "{Invisible:0b,NoGravity:1b,Invulnerable:1b,Marker:0b}",
+                      "entity_action": {
+                        "type": "origins:grant_power",
+                        "power": "sreversupermod:ancient_philosopher/lumberjack_armor_stand_power",
+                        "source": "*:*"
+                      }
+                    }
+                  ]
+                }
+              },
+              "y": 1
+            }
+          },
+          {
+            "type": "origins:execute_command",
+            "command": "kill"
+          }
+        ]
+      }
+    },
+    "condition": {
+      "type": "origins:entity_type",
+      "entity_type": "minecraft:armor_stand"
+    }
+  }
+}

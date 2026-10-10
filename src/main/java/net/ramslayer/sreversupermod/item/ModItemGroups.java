@@ -18,6 +18,8 @@ public class ModItemGroups {
                     .entries((displayContext, entries) -> {
                         entries.add(ModItems.TEST_ITEM);
                         entries.add(ModItems.BASKETBALL);
+                        entries.add(ModItems.POTATO_HOE);
+                        entries.add(ModItems.GOLDEN_POTATO);
                         entries.add(ModBlocks.TEST_BLOCK);
                     }).build());
 

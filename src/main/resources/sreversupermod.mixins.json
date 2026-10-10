@@ -1,14 +1,16 @@
 {
-	"required": true,
-	"package": "net.ramslayer.sreversupermod.mixin",
-	"compatibilityLevel": "JAVA_21",
-	"mixins": [
-		"BasketballItemEntityMixin"
-	],
-	"injectors": {
-		"defaultRequire": 1
-	},
-	"overwrites": {
-		"requireAnnotations": true
+  "required": true,
+  "package": "net.ramslayer.sreversupermod.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BasketballItemEntityMixin",
+    "PotatoHarvestMixin",
+    "FarmlandTrampleMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
 	}
 }

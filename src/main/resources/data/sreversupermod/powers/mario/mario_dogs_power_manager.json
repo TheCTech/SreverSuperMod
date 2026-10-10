@@ -2,11 +2,11 @@
     "type": "origins:action_on_callback",
     "entity_action_gained": {
         "type": "origins:grant_power",
-        "power": "sreversupermod:mario_dogs_powers_main_power",
+        "power": "sreversupermod:mario/mario_dogs_powers_main_power",
         "source": "*:*"
     },
     "entity_action_lost": {
         "type": "origins:remove_power",
-        "power": "sreversupermod:mario_dogs_powers_main_power"
+        "power": "sreversupermod:mario/mario_dogs_powers_main_power"
     }
 }
