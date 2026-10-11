@@ -3,7 +3,11 @@
     "sreversupermod:ancient_philosopher/lumberjack",
     "sreversupermod:ancient_philosopher/potato_farmer",
     "sreversupermod:ancient_philosopher/no_private_property",
-    "sreversupermod:ancient_philosopher/red_enjoyer"
+    "sreversupermod:ancient_philosopher/red_enjoyer",
+    "sreversupermod:ancient_philosopher/no_diamonds"
   ],
+  "icon": {
+    "id": "sreversupermod:golden_potato"
+  },
   "impact": 3
 }

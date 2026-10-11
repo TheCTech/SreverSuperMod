@@ -14,7 +14,7 @@
   "key.categories.sreversupermod": "Srever Super Mod",
 
   "origin.sreversupermod.mario.name": "Mario",
-  "origin.sreversupermod.mario.description": "###TODO###",
+  "origin.sreversupermod.mario.description": "Master of arithmetic, enjoyer of apple juice and proud owner of Delta and Limes.",
   "power.sreversupermod.mario.basketball_speed.name": "Basketball master",
   "power.sreversupermod.mario.basketball_speed.description": "You run faster and jump higher when holding a basketball",
   "power.sreversupermod.mario.no_nighttime_activities.name": "Wake up at 4, sleep at 9",
@@ -27,13 +27,18 @@
 
   "origin.sreversupermod.ancient_philosopher.name": "Ancient Philosopher",
   "origin.sreversupermod.ancient_philosopher.description": "A wise old thinker who swears by axes, potatoes and words said by Karl Marx.",
+  "power.sreversupermod.ancient_philosopher.lumberjack.name": "Lumberjack",
+  "power.sreversupermod.ancient_philosopher.lumberjack.description": "You can cut down whole tree with one swing of your axe, but can't use swords.",
   "power.sreversupermod.ancient_philosopher.potato_farmer.name": "Potato Farmer",
-  "power.sreversupermod.ancient_philosopher.potato_farmer.description": "You can craft and use the Potato Hoe. Every potato you harvest with it increases it's level, each level makes it stronger, and every few levels unlock a new farming or combat ability.\nYou can only eat potatoes as your diet.",
+  "power.sreversupermod.ancient_philosopher.potato_farmer.description": "You can craft and use the Potato Hoe. Every potato you harvest with it increases it's level up to LVL100, each level makes it stronger, and every few levels unlock a new farming or combat ability.\nYou can only eat potatoes as your diet.",
   "power.sreversupermod.ancient_philosopher.potato_farmer_potato_diet.name": "Potato Diet",
   "power.sreversupermod.ancient_philosopher.no_private_property.name": "Abolition of Private Property",
   "power.sreversupermod.ancient_philosopher.no_private_property.description": "You don't believe in private property, you can not use ender chests or shulkerboxes",
   "power.sreversupermod.ancient_philosopher.red_enjoyer.name": "Red Enjoyer",
   "power.sreversupermod.ancient_philosopher.red_enjoyer.description": "You can sleep well only in red beds and can only wear red dyed leather armor or armor with a redstone trim.",
+  "power.sreversupermod.ancient_philosopher.no_diamonds.name": "No Diamonds",
+  "power.sreversupermod.ancient_philosopher.no_diamonds.description": "Diamonds are blue, and you know what that color stands for. You can't wear diamond armor or use, mine or fight with diamond tools.",
+  "badge.sreversupermod.ancient_philosopher.one_hit_wonder": "You can still get obsidian and ancient debris with the One Hit Wonder",
   "message.sreversupermod.ancient_philosopher.wrong_bed_color": "The color doesn't seem right...",
 
   "tooltip.sreversupermod.potato_hoe.level": "Level %s/%s",

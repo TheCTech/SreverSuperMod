@@ -1,0 +1,120 @@
+{
+  "type": "origins:multiple",
+  "armor": {
+    "type": "origins:restrict_armor",
+    "head": {
+      "type": "origins:ingredient",
+      "ingredient": {
+        "tag": "sreversupermod:diamond_items"
+      }
+    },
+    "chest": {
+      "type": "origins:ingredient",
+      "ingredient": {
+        "tag": "sreversupermod:diamond_items"
+      }
+    },
+    "legs": {
+      "type": "origins:ingredient",
+      "ingredient": {
+        "tag": "sreversupermod:diamond_items"
+      }
+    },
+    "feet": {
+      "type": "origins:ingredient",
+      "ingredient": {
+        "tag": "sreversupermod:diamond_items"
+      }
+    }
+  },
+  "use": {
+    "type": "origins:prevent_item_use",
+    "item_condition": {
+      "type": "origins:ingredient",
+      "ingredient": {
+        "tag": "sreversupermod:diamond_items"
+      }
+    }
+  },
+  "mining": {
+    "type": "origins:modify_break_speed",
+    "modifier": {
+      "operation": "multiply_total_multiplicative",
+      "amount": -1
+    },
+    "condition": {
+      "type": "origins:equipped_item",
+      "equipment_slot": "mainhand",
+      "item_condition": {
+        "type": "origins:ingredient",
+        "ingredient": {
+          "tag": "sreversupermod:diamond_items"
+        }
+      }
+    }
+  },
+  "attack": {
+    "type": "origins:modify_damage_dealt",
+    "modifier": {
+      "operation": "multiply_total_multiplicative",
+      "amount": -1
+    },
+    "condition": {
+      "type": "origins:equipped_item",
+      "equipment_slot": "mainhand",
+      "item_condition": {
+        "type": "origins:ingredient",
+        "ingredient": {
+          "tag": "sreversupermod:diamond_items"
+        }
+      }
+    }
+  },
+  "nausea": {
+    "type": "origins:action_over_time",
+    "interval": 20,
+    "entity_action": {
+      "type": "origins:apply_effect",
+      "effect": {
+        "id": "minecraft:nausea",
+        "duration": 200,
+        "amplifier": 0,
+        "show_particles": false
+      }
+    },
+    "condition": {
+      "type": "origins:or",
+      "conditions": [
+        {
+          "type": "origins:equipped_item",
+          "equipment_slot": "mainhand",
+          "item_condition": {
+            "type": "origins:ingredient",
+            "ingredient": {
+              "tag": "sreversupermod:diamond_items"
+            }
+          }
+        },
+        {
+          "type": "origins:equipped_item",
+          "equipment_slot": "offhand",
+          "item_condition": {
+            "type": "origins:ingredient",
+            "ingredient": {
+              "tag": "sreversupermod:diamond_items"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "badges": [
+    {
+      "type": "origins:tooltip",
+      "sprite": "sreversupermod:textures/item/one_hit_wonder.png",
+      "text": {
+        "translate": "badge.sreversupermod.ancient_philosopher.one_hit_wonder"
+      }
+    }
+  ]
+}
