@@ -9,6 +9,7 @@ import net.ramslayer.sreversupermod.entity.ModEntities;
 import net.ramslayer.sreversupermod.item.ModItemGroups;
 import net.ramslayer.sreversupermod.item.ModItems;
 import net.ramslayer.sreversupermod.item.potatohoe.PotatoHarvest;
+import net.ramslayer.sreversupermod.power.RedArmorRestriction;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -27,6 +28,7 @@ public class SreverSuperMod implements ModInitializer {
         ModEntities.registerModEntities();
 
         PotatoHarvest.register();
+        RedArmorRestriction.register();
 	}
 
 	public static Identifier id(String path) {

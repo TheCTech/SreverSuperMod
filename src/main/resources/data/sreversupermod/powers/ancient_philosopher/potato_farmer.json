@@ -77,5 +77,24 @@
         "id": "sreversupermod:potato_hoe"
       }
     }
+  },
+
+  "potato_diet": {
+    "type": "origins:prevent_item_use",
+    "item_condition": {
+      "type": "origins:and",
+      "conditions": [
+        {
+          "type": "origins:food"
+        },
+        {
+          "type": "origins:ingredient",
+          "ingredient": {
+            "tag": "sreversupermod:potato_foods"
+          },
+          "inverted": true
+        }
+      ]
+    }
   }
 }

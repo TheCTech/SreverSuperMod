@@ -7,14 +7,14 @@ import net.minecraft.item.Items;
 import net.minecraft.item.ToolMaterial;
 import net.minecraft.recipe.Ingredient;
 import net.minecraft.registry.tag.BlockTags;
-import net.minecraft.registry.tag.ItemTags;
 import net.minecraft.registry.tag.TagKey;
 
 import java.util.Objects;
 import java.util.function.Supplier;
 
 public enum ModToolMaterials implements ToolMaterial {
-    POTATO(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 1024, 9.0F, 4.0F, 15, () -> Ingredient.ofItems(new ItemConvertible[]{Items.POTATO}));
+    POTATO(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 1024, 9.0F, 4.0F, 15, () -> Ingredient.ofItems(new ItemConvertible[]{Items.POTATO})),
+    ONE_HIT_WONDER(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 1, 8.0F, 4.0F, 0, () -> Ingredient.EMPTY);
 
     private final TagKey<Block> inverseTag;
     private final int itemDurability;

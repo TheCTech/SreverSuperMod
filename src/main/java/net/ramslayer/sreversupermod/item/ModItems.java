@@ -2,6 +2,7 @@ package net.ramslayer.sreversupermod.item;
 
 import net.minecraft.component.type.FoodComponent;
 import net.minecraft.item.Item;
+import net.minecraft.item.PickaxeItem;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.util.Identifier;
@@ -18,6 +19,10 @@ public class ModItems {
 
     public static final Item GOLDEN_POTATO = registerItem("golden_potato", new Item(new Item.Settings()
             .food(new FoodComponent.Builder().nutrition(6).saturationModifier(1.2f).build())));
+
+    public static final Item ONE_HIT_WONDER = registerItem("one_hit_wonder",
+            new OneHitWonderItem(ModToolMaterials.ONE_HIT_WONDER, new Item.Settings()
+                    .attributeModifiers(PickaxeItem.createAttributeModifiers(ModToolMaterials.ONE_HIT_WONDER, 1.0F, -2.8F))));
 
     private static Item registerItem(String name, Item item) {
         return Registry.register(Registries.ITEM, Identifier.of(SreverSuperMod.MOD_ID, name), item);

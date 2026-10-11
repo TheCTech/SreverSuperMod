@@ -1,0 +1,17 @@
+{
+  "type": "origins:multiple",
+
+  "bed": {
+    "type": "origins:prevent_sleep",
+    "message": "The color doesn't seem right...",
+    "block_condition": {
+      "type": "origins:block",
+      "block": "minecraft:red_bed",
+      "inverted": true
+    }
+  },
+
+  "red_armor": {
+    "type": "origins:simple"
+  }
+}

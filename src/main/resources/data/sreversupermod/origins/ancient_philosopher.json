@@ -1,7 +1,9 @@
 {
   "powers": [
     "sreversupermod:ancient_philosopher/lumberjack",
-    "sreversupermod:ancient_philosopher/potato_farmer"
+    "sreversupermod:ancient_philosopher/potato_farmer",
+    "sreversupermod:ancient_philosopher/no_private_property",
+    "sreversupermod:ancient_philosopher/red_enjoyer"
   ],
-  "impact": 1
+  "impact": 3
 }

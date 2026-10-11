@@ -1,0 +1,16 @@
+{
+  "type": "origins:prevent_block_use",
+  "block_condition": {
+    "type": "origins:or",
+    "conditions": [
+      {
+        "type": "origins:block",
+        "block": "minecraft:ender_chest"
+      },
+      {
+        "type": "origins:block",
+        "block": "minecraft:shulker_box"
+      }
+    ]
+  }
+}
