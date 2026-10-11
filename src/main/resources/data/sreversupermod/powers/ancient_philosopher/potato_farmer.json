@@ -1,0 +1,81 @@
+{
+  "type": "origins:multiple",
+  "potato_counter": {
+    "type": "origins:resource",
+    "min": 0,
+    "max": 40000,
+    "hud_render": {
+      "should_render": false,
+      "bar_index": 5
+    }
+  },
+  "starch_shield": {
+    "type": "origins:modify_damage_taken",
+    "modifier": {
+      "operation": "multiply_base_multiplicative",
+      "amount": -0.5
+    },
+    "condition": {
+      "type": "origins:and",
+      "conditions": [
+        {
+          "type": "origins:equipped_item",
+          "equipment_slot": "mainhand",
+          "item_condition": {
+            "type": "origins:ingredient",
+            "ingredient": {
+              "tag": "sreversupermod:potato_hoes"
+            }
+          }
+        },
+        {
+          "type": "origins:resource",
+          "resource": "sreversupermod:ancient_philosopher/potato_farmer_potato_counter",
+          "comparison": ">=",
+          "compare_to": 4900
+        },
+        {
+          "type": "origins:inventory",
+          "item_condition": {
+            "type": "origins:ingredient",
+            "ingredient": {
+              "item": "minecraft:potato"
+            }
+          }
+        },
+        {
+          "type": "origins:random_chance",
+          "chance": 0.3
+        }
+      ]
+    },
+    "self_action": {
+      "type": "origins:execute_command",
+      "command": "clear @s minecraft:potato 1"
+    }
+  },
+  "hoe_recipe": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "equipment",
+      "pattern": [
+        "PP",
+        " S",
+        " S"
+      ],
+      "key": {
+        "P": {
+          "item": "minecraft:potato"
+        },
+        "S": {
+          "item": "minecraft:stick"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:potato_hoe"
+      }
+    }
+  }
+}

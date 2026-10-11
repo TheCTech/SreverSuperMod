@@ -5,8 +5,10 @@ import net.fabricmc.api.ModInitializer;
 import net.minecraft.util.Identifier;
 
 import net.ramslayer.sreversupermod.block.ModBlocks;
+import net.ramslayer.sreversupermod.entity.ModEntities;
 import net.ramslayer.sreversupermod.item.ModItemGroups;
 import net.ramslayer.sreversupermod.item.ModItems;
+import net.ramslayer.sreversupermod.item.potatohoe.PotatoHarvest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -22,6 +24,9 @@ public class SreverSuperMod implements ModInitializer {
 
         ModItems.registerModItems();
         ModBlocks.registerModBlocks();
+        ModEntities.registerModEntities();
+
+        PotatoHarvest.register();
 	}
 
 	public static Identifier id(String path) {

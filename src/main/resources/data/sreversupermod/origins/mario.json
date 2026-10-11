@@ -1,8 +1,8 @@
 {
   "powers": [
-    "sreversupermod:basketball_speed",
-    "sreversupermod:no_nighttime_activities",
-    "sreversupermod:mario_dogs_power_manager"
+    "sreversupermod:mario/basketball_speed",
+    "sreversupermod:mario/no_nighttime_activities",
+    "sreversupermod:mario/mario_dogs_power_manager"
   ],
   "impact": 1
 }

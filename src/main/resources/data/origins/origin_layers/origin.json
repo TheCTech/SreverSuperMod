@@ -3,6 +3,7 @@
   "loading_priority": 1,
   "origins": [
     "origins:human",
-    "sreversupermod:mario"
+    "sreversupermod:mario",
+    "sreversupermod:ancient_philosopher"
   ]
 }

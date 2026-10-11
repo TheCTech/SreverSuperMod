@@ -1,0 +1,417 @@
+{
+  "type": "origins:active_self",
+  "entity_action": {
+    "type": "origins:choice",
+    "actions": [
+      {
+        "element": {
+          "type": "origins:apply_effect",
+          "effect": {
+            "id": "minecraft:absorption",
+            "duration": 2400,
+            "amplifier": 2
+          }
+        },
+        "weight": 10
+      },
+      {
+        "element": {
+          "type": "origins:apply_effect",
+          "effect": {
+            "id": "minecraft:unluck",
+            "duration": 2400,
+            "amplifier": 2
+          }
+        },
+        "weight": 10
+      },
+      {
+        "element": {
+          "type": "origins:apply_effect",
+          "effect": {
+            "id": "minecraft:bad_omen",
+            "duration": 2400,
+            "amplifier": 2
+          }
+        },
+        "weight": 10
+      },
+      {
+        "element": {
+          "type": "origins:apply_effect",
+          "effect": {
+            "id": "minecraft:blindness",
+            "duration": 2400,
+            "amplifier": 2
+          }
+        },
+        "weight": 10
+      },
+      {
+        "element": {
+          "type": "origins:apply_effect",
+          "effect": {
+            "id": "minecraft:conduit_power",
+            "duration": 2400,
+            "amplifier": 2
+          }
+        },
+        "weight": 10
+      },
+      {
+        "element": {
+          "type": "origins:apply_effect",
+          "effect": {
+            "id": "minecraft:darkness",
+            "duration": 2400,
+            "amplifier": 2
+          }
+        },
+        "weight": 10
+      },
+      {
+        "element": {
+          "type": "origins:apply_effect",
+          "effect": {
+            "id": "minecraft:dolphins_grace",
+            "duration": 2400,
+            "amplifier": 2
+          }
+        },
+        "weight": 10
+      },
+      {
+        "element": {
+          "type": "origins:apply_effect",
+          "effect": {
+            "id": "minecraft:fire_resistance",
+            "duration": 2400,
+            "amplifier": 2
+          }
+        },
+        "weight": 10
+      },
+      {
+        "element": {
+          "type": "origins:apply_effect",
+          "effect": {
+            "id": "minecraft:glowing",
+            "duration": 2400,
+            "amplifier": 2
+          }
+        },
+        "weight": 10
+      },
+      {
+        "element": {
+          "type": "origins:apply_effect",
+          "effect": {
+            "id": "minecraft:haste",
+            "duration": 2400,
+            "amplifier": 2
+          }
+        },
+        "weight": 10
+      },
+      {
+        "element": {
+          "type": "origins:apply_effect",
+          "effect": {
+            "id": "minecraft:health_boost",
+            "duration": 2400,
+            "amplifier": 2
+          }
+        },
+        "weight": 10
+      },
+      {
+        "element": {
+          "type": "origins:apply_effect",
+          "effect": {
+            "id": "minecraft:hero_of_the_village",
+            "duration": 2400,
+            "amplifier": 2
+          }
+        },
+        "weight": 10
+      },
+      {
+        "element": {
+          "type": "origins:apply_effect",
+          "effect": {
+            "id": "minecraft:hunger",
+            "duration": 2400,
+            "amplifier": 2
+          }
+        },
+        "weight": 10
+      },
+      {
+        "element": {
+          "type": "origins:apply_effect",
+          "effect": {
+            "id": "minecraft:infested",
+            "duration": 2400,
+            "amplifier": 2
+          }
+        },
+        "weight": 10
+      },
+      {
+        "element": {
+          "type": "origins:apply_effect",
+          "effect": {
+            "id": "minecraft:invisibility",
+            "duration": 2400,
+            "amplifier": 2
+          }
+        },
+        "weight": 10
+      },
+      {
+        "element": {
+          "type": "origins:apply_effect",
+          "effect": {
+            "id": "minecraft:jump_boost",
+            "duration": 2400,
+            "amplifier": 2
+          }
+        },
+        "weight": 10
+      },
+      {
+        "element": {
+          "type": "origins:apply_effect",
+          "effect": {
+            "id": "minecraft:levitation",
+            "duration": 2400,
+            "amplifier": 2
+          }
+        },
+        "weight": 5
+      },
+      {
+        "element": {
+          "type": "origins:apply_effect",
+          "effect": {
+            "id": "minecraft:luck",
+            "duration": 2400,
+            "amplifier": 2
+          }
+        },
+        "weight": 10
+      },
+      {
+        "element": {
+          "type": "origins:apply_effect",
+          "effect": {
+            "id": "minecraft:mining_fatigue",
+            "duration": 2400,
+            "amplifier": 2
+          }
+        },
+        "weight": 10
+      },
+      {
+        "element": {
+          "type": "origins:apply_effect",
+          "effect": {
+            "id": "minecraft:nausea",
+            "duration": 2400,
+            "amplifier": 2
+          }
+        },
+        "weight": 10
+      },
+      {
+        "element": {
+          "type": "origins:apply_effect",
+          "effect": {
+            "id": "minecraft:night_vision",
+            "duration": 2400,
+            "amplifier": 2
+          }
+        },
+        "weight": 10
+      },
+      {
+        "element": {
+          "type": "origins:apply_effect",
+          "effect": {
+            "id": "minecraft:oozing",
+            "duration": 2400,
+            "amplifier": 2
+          }
+        },
+        "weight": 10
+      },
+      {
+        "element": {
+          "type": "origins:apply_effect",
+          "effect": {
+            "id": "minecraft:poison",
+            "duration": 2400,
+            "amplifier": 2
+          }
+        },
+        "weight": 10
+      },
+      {
+        "element": {
+          "type": "origins:apply_effect",
+          "effect": {
+            "id": "minecraft:regeneration",
+            "duration": 2400,
+            "amplifier": 2
+          }
+        },
+        "weight": 10
+      },
+      {
+        "element": {
+          "type": "origins:apply_effect",
+          "effect": {
+            "id": "minecraft:resistance",
+            "duration": 2400,
+            "amplifier": 2
+          }
+        },
+        "weight": 10
+      },
+      {
+        "element": {
+          "type": "origins:apply_effect",
+          "effect": {
+            "id": "minecraft:saturation",
+            "duration": 2400,
+            "amplifier": 2
+          }
+        },
+        "weight": 10
+      },
+      {
+        "element": {
+          "type": "origins:apply_effect",
+          "effect": {
+            "id": "minecraft:slowness",
+            "duration": 2400,
+            "amplifier": 2
+          }
+        },
+        "weight": 10
+      },
+      {
+        "element": {
+          "type": "origins:apply_effect",
+          "effect": {
+            "id": "minecraft:slow_falling",
+            "duration": 2400,
+            "amplifier": 2
+          }
+        },
+        "weight": 10
+      },
+      {
+        "element": {
+          "type": "origins:apply_effect",
+          "effect": {
+            "id": "minecraft:speed",
+            "duration": 2400,
+            "amplifier": 2
+          }
+        },
+        "weight": 10
+      },
+      {
+        "element": {
+          "type": "origins:apply_effect",
+          "effect": {
+            "id": "minecraft:strength",
+            "duration": 2400,
+            "amplifier": 2
+          }
+        },
+        "weight": 10
+      },
+      {
+        "element": {
+          "type": "origins:apply_effect",
+          "effect": {
+            "id": "minecraft:water_breathing",
+            "duration": 2400,
+            "amplifier": 2
+          }
+        },
+        "weight": 10
+      },
+      {
+        "element": {
+          "type": "origins:apply_effect",
+          "effect": {
+            "id": "minecraft:weakness",
+            "duration": 2400,
+            "amplifier": 2
+          }
+        },
+        "weight": 10
+      },
+      {
+        "element": {
+          "type": "origins:apply_effect",
+          "effect": {
+            "id": "minecraft:weaving",
+            "duration": 2400,
+            "amplifier": 2
+          }
+        },
+        "weight": 10
+      },
+      {
+        "element": {
+          "type": "origins:apply_effect",
+          "effect": {
+            "id": "minecraft:wind_charged",
+            "duration": 2400,
+            "amplifier": 2
+          }
+        },
+        "weight": 10
+      },
+      {
+        "element": {
+          "type": "origins:apply_effect",
+          "effect": {
+            "id": "minecraft:wither",
+            "duration": 2400,
+            "amplifier": 2
+          }
+        },
+        "weight": 10
+      },
+      {
+        "element": {
+          "type": "origins:apply_effect",
+          "effect": {
+            "id": "minecraft:raid_omen",
+            "duration": 2400,
+            "amplifier": 2
+          }
+        },
+        "weight": 10
+      },
+      {
+        "element": {
+          "type": "origins:apply_effect",
+          "effect": {
+            "id": "minecraft:trial_omen",
+            "duration": 2400,
+            "amplifier": 2
+          }
+        },
+        "weight": 10
+      }
+    ]
+  },
+  "cooldown": 5,
+  "hud_render": {"should_render": true}
+}
