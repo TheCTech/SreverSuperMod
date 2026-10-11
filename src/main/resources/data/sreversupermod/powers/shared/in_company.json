@@ -1,0 +1,88 @@
+{
+  "type": "origins:simple",
+  "hidden": true,
+  "condition": {
+    "type": "origins:or",
+    "conditions": [
+      {
+        "type": "origins:entity_in_radius",
+        "bientity_condition": {
+          "type": "origins:target_condition",
+          "condition": {
+            "type": "origins:entity_type",
+            "entity_type": "minecraft:villager"
+          }
+        },
+        "radius": 16,
+        "shape": "sphere",
+        "comparison": ">=",
+        "compare_to": 5
+      },
+      {
+        "type": "origins:entity_in_radius",
+        "bientity_condition": {
+          "type": "origins:and",
+          "conditions": [
+            {
+              "type": "origins:target_condition",
+              "condition": {
+                "type": "origins:entity_type",
+                "entity_type": "minecraft:player"
+              }
+            },
+            {
+              "type": "origins:equal",
+              "inverted": true
+            }
+          ]
+        },
+        "radius": 16,
+        "shape": "sphere",
+        "comparison": ">=",
+        "compare_to": 2
+      },
+      {
+        "type": "origins:and",
+        "conditions": [
+          {
+            "type": "origins:entity_in_radius",
+            "bientity_condition": {
+              "type": "origins:and",
+              "conditions": [
+                {
+                  "type": "origins:target_condition",
+                  "condition": {
+                    "type": "origins:entity_type",
+                    "entity_type": "minecraft:player"
+                  }
+                },
+                {
+                  "type": "origins:equal",
+                  "inverted": true
+                }
+              ]
+            },
+            "radius": 16,
+            "shape": "sphere",
+            "comparison": ">=",
+            "compare_to": 1
+          },
+          {
+            "type": "origins:entity_in_radius",
+            "bientity_condition": {
+              "type": "origins:target_condition",
+              "condition": {
+                "type": "origins:entity_type",
+                "entity_type": "minecraft:villager"
+              }
+            },
+            "radius": 16,
+            "shape": "sphere",
+            "comparison": ">=",
+            "compare_to": 2
+          }
+        ]
+      }
+    ]
+  }
+}

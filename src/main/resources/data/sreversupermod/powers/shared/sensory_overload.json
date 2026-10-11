@@ -1,0 +1,73 @@
+{
+  "type": "origins:multiple",
+  "helper": {
+    "type": "origins:action_on_callback",
+    "entity_action_gained": {
+      "type": "origins:grant_power",
+      "power": "sreversupermod:shared/in_company",
+      "source": "sreversupermod:shared/sensory_overload"
+    },
+    "entity_action_lost": {
+      "type": "origins:revoke_power",
+      "power": "sreversupermod:shared/in_company",
+      "source": "sreversupermod:shared/sensory_overload"
+    }
+  },
+  "crowds": {
+    "type": "origins:action_over_time",
+    "interval": 20,
+    "rising_action": {
+      "type": "origins:apply_effect",
+      "effect": {
+        "id": "minecraft:nausea",
+        "duration": 600,
+        "amplifier": 0
+      }
+    },
+    "condition": {
+      "type": "origins:power_active",
+      "power": "sreversupermod:shared/in_company"
+    }
+  },
+  "loud_noises": {
+    "type": "origins:game_event_listener",
+    "events": [
+      "minecraft:explode",
+      "minecraft:lightning_strike",
+      "minecraft:note_block_play",
+      "minecraft:instrument_play",
+      "minecraft:shriek",
+      "minecraft:entity_roar"
+    ],
+    "range": 16,
+    "cooldown": 100,
+    "show_particle": false,
+    "bientity_action": {
+      "type": "origins:target_action",
+      "action": {
+        "type": "origins:and",
+        "actions": [
+          {
+            "type": "origins:apply_effect",
+            "effect": {
+              "id": "minecraft:slowness",
+              "duration": 60,
+              "amplifier": 1
+            }
+          },
+          {
+            "type": "origins:apply_effect",
+            "effect": {
+              "id": "minecraft:blindness",
+              "duration": 40,
+              "amplifier": 0
+            }
+          }
+        ]
+      }
+    }
+  },
+  "routine": {
+    "type": "origins:simple"
+  }
+}
