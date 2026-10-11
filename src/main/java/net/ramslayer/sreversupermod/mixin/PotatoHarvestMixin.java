@@ -9,6 +9,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
 import net.ramslayer.sreversupermod.item.potatohoe.PotatoHarvest;
+import net.ramslayer.sreversupermod.power.GlassHarvest;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -24,6 +25,7 @@ public class PotatoHarvestMixin {
     private static void onPotatoHarvest(BlockState state, ServerWorld world, BlockPos pos, BlockEntity blockEntity, Entity entity, ItemStack tool, CallbackInfoReturnable<List<ItemStack>> cir) {
         if (entity instanceof PlayerEntity player) {
             PotatoHarvest.onCropHarvested(world, pos, player, state, tool, cir.getReturnValue());
+            GlassHarvest.onBlockDropped(player, state, cir.getReturnValue());
         }
     }
 }

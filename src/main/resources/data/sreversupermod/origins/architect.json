@@ -1,0 +1,14 @@
+{
+  "powers": [
+    "sreversupermod:architect/flight",
+    "sreversupermod:architect/inventory",
+    "sreversupermod:architect/building_recipes",
+    "sreversupermod:architect/glass_harvest",
+    "sreversupermod:architect/social_need",
+    "sreversupermod:shared/in_company"
+  ],
+  "icon": {
+    "id": "minecraft:brick"
+  },
+  "impact": 2
+}

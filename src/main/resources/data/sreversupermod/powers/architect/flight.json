@@ -1,0 +1,54 @@
+{
+  "type": "origins:multiple",
+  "fly": {
+    "type": "origins:creative_flight",
+    "condition": {
+      "type": "origins:resource",
+      "resource": "sreversupermod:architect/flight_cooldown",
+      "comparison": ">",
+      "compare_to": 0
+    }
+  },
+  "starter": {
+    "type": "origins:action_over_time",
+    "entity_action": {
+      "type": "origins:trigger_cooldown",
+      "power": "sreversupermod:architect/flight_cooldown"
+    },
+    "interval": 1,
+    "condition": {
+      "type": "origins:and",
+      "conditions": [
+        {
+          "type": "origins:block_in_radius",
+          "block_condition": {
+            "type": "origins:block",
+            "block": "minecraft:scaffolding"
+          },
+          "radius": 5,
+          "shape": "sphere",
+          "comparison": ">=",
+          "compare_to": 1
+        }
+      ]
+    }
+  },
+  "cooldown": {
+    "type": "origins:cooldown",
+    "cooldown": 100,
+    "hud_render": {
+      "sprite_location": "origins:textures/gui/community/huang/resource_bar_01.png",
+      "bar_index": 3,
+      "inverted": true
+    }
+  },
+  "badges": [
+    {
+      "type": "origins:tooltip",
+      "sprite": "minecraft:textures/block/scaffolding_top.png",
+      "text": {
+        "translate": "badge.sreversupermod.architect.flight"
+      }
+    }
+  ]
+}

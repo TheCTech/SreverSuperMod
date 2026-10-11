@@ -1,0 +1,9 @@
+{
+  "type": "origins:inventory",
+  "title": "container.sreversupermod.architect.inventory",
+  "container_type": "origins:generic_3x3",
+  "key": {
+    "key": "key.origins.primary_active"
+  },
+  "drop_on_death": true
+}

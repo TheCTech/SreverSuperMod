@@ -1,0 +1,1220 @@
+{
+  "type": "origins:multiple",
+  "scaffolding": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "S#S",
+        "S S",
+        "S S"
+      ],
+      "key": {
+        "S": {
+          "item": "minecraft:stick"
+        },
+        "#": {
+          "item": "minecraft:string"
+        }
+      },
+      "result": {
+        "count": 8,
+        "id": "minecraft:scaffolding"
+      }
+    }
+  },
+  "stone_bricks": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "# ",
+        " #"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:stone"
+        }
+      },
+      "result": {
+        "count": 4,
+        "id": "minecraft:stone_bricks"
+      }
+    }
+  },
+  "bricks": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "# ",
+        " #"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:brick"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "minecraft:bricks"
+      }
+    }
+  },
+  "mud_bricks": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "# ",
+        " #"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:packed_mud"
+        }
+      },
+      "result": {
+        "count": 4,
+        "id": "minecraft:mud_bricks"
+      }
+    }
+  },
+  "deepslate_bricks": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "# ",
+        " #"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:polished_deepslate"
+        }
+      },
+      "result": {
+        "count": 4,
+        "id": "minecraft:deepslate_bricks"
+      }
+    }
+  },
+  "nether_bricks": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "# ",
+        " #"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:nether_brick"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "minecraft:nether_bricks"
+      }
+    }
+  },
+  "end_stone_bricks": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "# ",
+        " #"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:end_stone"
+        }
+      },
+      "result": {
+        "count": 4,
+        "id": "minecraft:end_stone_bricks"
+      }
+    }
+  },
+  "polished_blackstone_bricks": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "# ",
+        " #"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:polished_blackstone"
+        }
+      },
+      "result": {
+        "count": 4,
+        "id": "minecraft:polished_blackstone_bricks"
+      }
+    }
+  },
+  "glass_pane": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "decorations",
+      "pattern": [
+        "###"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:glass"
+        }
+      },
+      "result": {
+        "count": 16,
+        "id": "minecraft:glass_pane"
+      }
+    }
+  },
+  "oak_stairs": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "# ",
+        "##"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:oak_planks"
+        }
+      },
+      "result": {
+        "count": 4,
+        "id": "minecraft:oak_stairs"
+      }
+    }
+  },
+  "oak_slab": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "S#S"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:oak_planks"
+        },
+        "S": {
+          "item": "minecraft:stick"
+        }
+      },
+      "result": {
+        "count": 6,
+        "id": "minecraft:oak_slab"
+      }
+    }
+  },
+  "spruce_stairs": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "# ",
+        "##"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:spruce_planks"
+        }
+      },
+      "result": {
+        "count": 4,
+        "id": "minecraft:spruce_stairs"
+      }
+    }
+  },
+  "spruce_slab": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "S#S"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:spruce_planks"
+        },
+        "S": {
+          "item": "minecraft:stick"
+        }
+      },
+      "result": {
+        "count": 6,
+        "id": "minecraft:spruce_slab"
+      }
+    }
+  },
+  "birch_stairs": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "# ",
+        "##"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:birch_planks"
+        }
+      },
+      "result": {
+        "count": 4,
+        "id": "minecraft:birch_stairs"
+      }
+    }
+  },
+  "birch_slab": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "S#S"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:birch_planks"
+        },
+        "S": {
+          "item": "minecraft:stick"
+        }
+      },
+      "result": {
+        "count": 6,
+        "id": "minecraft:birch_slab"
+      }
+    }
+  },
+  "jungle_stairs": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "# ",
+        "##"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:jungle_planks"
+        }
+      },
+      "result": {
+        "count": 4,
+        "id": "minecraft:jungle_stairs"
+      }
+    }
+  },
+  "jungle_slab": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "S#S"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:jungle_planks"
+        },
+        "S": {
+          "item": "minecraft:stick"
+        }
+      },
+      "result": {
+        "count": 6,
+        "id": "minecraft:jungle_slab"
+      }
+    }
+  },
+  "acacia_stairs": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "# ",
+        "##"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:acacia_planks"
+        }
+      },
+      "result": {
+        "count": 4,
+        "id": "minecraft:acacia_stairs"
+      }
+    }
+  },
+  "acacia_slab": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "S#S"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:acacia_planks"
+        },
+        "S": {
+          "item": "minecraft:stick"
+        }
+      },
+      "result": {
+        "count": 6,
+        "id": "minecraft:acacia_slab"
+      }
+    }
+  },
+  "dark_oak_stairs": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "# ",
+        "##"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:dark_oak_planks"
+        }
+      },
+      "result": {
+        "count": 4,
+        "id": "minecraft:dark_oak_stairs"
+      }
+    }
+  },
+  "dark_oak_slab": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "S#S"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:dark_oak_planks"
+        },
+        "S": {
+          "item": "minecraft:stick"
+        }
+      },
+      "result": {
+        "count": 6,
+        "id": "minecraft:dark_oak_slab"
+      }
+    }
+  },
+  "mangrove_stairs": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "# ",
+        "##"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:mangrove_planks"
+        }
+      },
+      "result": {
+        "count": 4,
+        "id": "minecraft:mangrove_stairs"
+      }
+    }
+  },
+  "mangrove_slab": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "S#S"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:mangrove_planks"
+        },
+        "S": {
+          "item": "minecraft:stick"
+        }
+      },
+      "result": {
+        "count": 6,
+        "id": "minecraft:mangrove_slab"
+      }
+    }
+  },
+  "cherry_stairs": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "# ",
+        "##"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:cherry_planks"
+        }
+      },
+      "result": {
+        "count": 4,
+        "id": "minecraft:cherry_stairs"
+      }
+    }
+  },
+  "cherry_slab": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "S#S"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:cherry_planks"
+        },
+        "S": {
+          "item": "minecraft:stick"
+        }
+      },
+      "result": {
+        "count": 6,
+        "id": "minecraft:cherry_slab"
+      }
+    }
+  },
+  "bamboo_stairs": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "# ",
+        "##"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:bamboo_planks"
+        }
+      },
+      "result": {
+        "count": 4,
+        "id": "minecraft:bamboo_stairs"
+      }
+    }
+  },
+  "bamboo_slab": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "S#S"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:bamboo_planks"
+        },
+        "S": {
+          "item": "minecraft:stick"
+        }
+      },
+      "result": {
+        "count": 6,
+        "id": "minecraft:bamboo_slab"
+      }
+    }
+  },
+  "crimson_stairs": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "# ",
+        "##"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:crimson_planks"
+        }
+      },
+      "result": {
+        "count": 4,
+        "id": "minecraft:crimson_stairs"
+      }
+    }
+  },
+  "crimson_slab": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "S#S"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:crimson_planks"
+        },
+        "S": {
+          "item": "minecraft:stick"
+        }
+      },
+      "result": {
+        "count": 6,
+        "id": "minecraft:crimson_slab"
+      }
+    }
+  },
+  "warped_stairs": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "# ",
+        "##"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:warped_planks"
+        }
+      },
+      "result": {
+        "count": 4,
+        "id": "minecraft:warped_stairs"
+      }
+    }
+  },
+  "warped_slab": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "S#S"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:warped_planks"
+        },
+        "S": {
+          "item": "minecraft:stick"
+        }
+      },
+      "result": {
+        "count": 6,
+        "id": "minecraft:warped_slab"
+      }
+    }
+  },
+  "cobblestone_stairs": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "# ",
+        "##"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:cobblestone"
+        }
+      },
+      "result": {
+        "count": 4,
+        "id": "minecraft:cobblestone_stairs"
+      }
+    }
+  },
+  "cobblestone_slab": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "S#S"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:cobblestone"
+        },
+        "S": {
+          "item": "minecraft:stick"
+        }
+      },
+      "result": {
+        "count": 6,
+        "id": "minecraft:cobblestone_slab"
+      }
+    }
+  },
+  "stone_stairs": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "# ",
+        "##"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:stone"
+        }
+      },
+      "result": {
+        "count": 4,
+        "id": "minecraft:stone_stairs"
+      }
+    }
+  },
+  "stone_slab": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "S#S"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:stone"
+        },
+        "S": {
+          "item": "minecraft:stick"
+        }
+      },
+      "result": {
+        "count": 6,
+        "id": "minecraft:stone_slab"
+      }
+    }
+  },
+  "stone_brick_stairs": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "# ",
+        "##"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:stone_bricks"
+        }
+      },
+      "result": {
+        "count": 4,
+        "id": "minecraft:stone_brick_stairs"
+      }
+    }
+  },
+  "stone_brick_slab": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "S#S"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:stone_bricks"
+        },
+        "S": {
+          "item": "minecraft:stick"
+        }
+      },
+      "result": {
+        "count": 6,
+        "id": "minecraft:stone_brick_slab"
+      }
+    }
+  },
+  "brick_stairs": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "# ",
+        "##"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:bricks"
+        }
+      },
+      "result": {
+        "count": 4,
+        "id": "minecraft:brick_stairs"
+      }
+    }
+  },
+  "brick_slab": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "S#S"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:bricks"
+        },
+        "S": {
+          "item": "minecraft:stick"
+        }
+      },
+      "result": {
+        "count": 6,
+        "id": "minecraft:brick_slab"
+      }
+    }
+  },
+  "sandstone_stairs": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "# ",
+        "##"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:sandstone"
+        }
+      },
+      "result": {
+        "count": 4,
+        "id": "minecraft:sandstone_stairs"
+      }
+    }
+  },
+  "sandstone_slab": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "S#S"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:sandstone"
+        },
+        "S": {
+          "item": "minecraft:stick"
+        }
+      },
+      "result": {
+        "count": 6,
+        "id": "minecraft:sandstone_slab"
+      }
+    }
+  },
+  "deepslate_brick_stairs": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "# ",
+        "##"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:deepslate_bricks"
+        }
+      },
+      "result": {
+        "count": 4,
+        "id": "minecraft:deepslate_brick_stairs"
+      }
+    }
+  },
+  "deepslate_brick_slab": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "S#S"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:deepslate_bricks"
+        },
+        "S": {
+          "item": "minecraft:stick"
+        }
+      },
+      "result": {
+        "count": 6,
+        "id": "minecraft:deepslate_brick_slab"
+      }
+    }
+  },
+  "mud_brick_stairs": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "# ",
+        "##"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:mud_bricks"
+        }
+      },
+      "result": {
+        "count": 4,
+        "id": "minecraft:mud_brick_stairs"
+      }
+    }
+  },
+  "mud_brick_slab": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "S#S"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:mud_bricks"
+        },
+        "S": {
+          "item": "minecraft:stick"
+        }
+      },
+      "result": {
+        "count": 6,
+        "id": "minecraft:mud_brick_slab"
+      }
+    }
+  },
+  "nether_brick_stairs": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "# ",
+        "##"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:nether_bricks"
+        }
+      },
+      "result": {
+        "count": 4,
+        "id": "minecraft:nether_brick_stairs"
+      }
+    }
+  },
+  "nether_brick_slab": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "S#S"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:nether_bricks"
+        },
+        "S": {
+          "item": "minecraft:stick"
+        }
+      },
+      "result": {
+        "count": 6,
+        "id": "minecraft:nether_brick_slab"
+      }
+    }
+  },
+  "end_stone_brick_stairs": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "# ",
+        "##"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:end_stone_bricks"
+        }
+      },
+      "result": {
+        "count": 4,
+        "id": "minecraft:end_stone_brick_stairs"
+      }
+    }
+  },
+  "end_stone_brick_slab": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "S#S"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:end_stone_bricks"
+        },
+        "S": {
+          "item": "minecraft:stick"
+        }
+      },
+      "result": {
+        "count": 6,
+        "id": "minecraft:end_stone_brick_slab"
+      }
+    }
+  },
+  "polished_blackstone_brick_stairs": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "# ",
+        "##"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:polished_blackstone_bricks"
+        }
+      },
+      "result": {
+        "count": 4,
+        "id": "minecraft:polished_blackstone_brick_stairs"
+      }
+    }
+  },
+  "polished_blackstone_brick_slab": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "S#S"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:polished_blackstone_bricks"
+        },
+        "S": {
+          "item": "minecraft:stick"
+        }
+      },
+      "result": {
+        "count": 6,
+        "id": "minecraft:polished_blackstone_brick_slab"
+      }
+    }
+  },
+  "quartz_stairs": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "# ",
+        "##"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:quartz_block"
+        }
+      },
+      "result": {
+        "count": 4,
+        "id": "minecraft:quartz_stairs"
+      }
+    }
+  },
+  "quartz_slab": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "S#S"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:quartz_block"
+        },
+        "S": {
+          "item": "minecraft:stick"
+        }
+      },
+      "result": {
+        "count": 6,
+        "id": "minecraft:quartz_slab"
+      }
+    }
+  },
+  "prismarine_stairs": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "# ",
+        "##"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:prismarine"
+        }
+      },
+      "result": {
+        "count": 4,
+        "id": "minecraft:prismarine_stairs"
+      }
+    }
+  },
+  "prismarine_slab": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "S#S"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:prismarine"
+        },
+        "S": {
+          "item": "minecraft:stick"
+        }
+      },
+      "result": {
+        "count": 6,
+        "id": "minecraft:prismarine_slab"
+      }
+    }
+  },
+  "ladder": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "decorations",
+      "pattern": [
+        "S S",
+        "SSS"
+      ],
+      "key": {
+        "S": {
+          "item": "minecraft:stick"
+        }
+      },
+      "result": {
+        "count": 8,
+        "id": "minecraft:ladder"
+      }
+    }
+  },
+  "lantern": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "decorations",
+      "pattern": [
+        "P",
+        "T",
+        "P"
+      ],
+      "key": {
+        "P": {
+          "item": "minecraft:glass_pane"
+        },
+        "T": {
+          "item": "minecraft:torch"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "minecraft:lantern"
+      }
+    }
+  },
+  "soul_lantern": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "decorations",
+      "pattern": [
+        "P",
+        "T",
+        "P"
+      ],
+      "key": {
+        "P": {
+          "item": "minecraft:glass_pane"
+        },
+        "T": {
+          "item": "minecraft:soul_torch"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "minecraft:soul_lantern"
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "type": "origins:multiple",
+  "loneliness": {
+    "type": "origins:resource",
+    "min": 0,
+    "max": 600,
+    "hud_render": {
+      "should_render": false
+    }
+  },
+  "tracker": {
+    "type": "origins:action_over_time",
+    "interval": 20,
+    "entity_action": {
+      "type": "origins:if_else",
+      "condition": {
+        "type": "origins:power_active",
+        "power": "sreversupermod:shared/in_company"
+      },
+      "if_action": {
+        "type": "origins:change_resource",
+        "resource": "sreversupermod:architect/social_need_loneliness",
+        "operation": "set",
+        "change": 0
+      },
+      "else_action": {
+        "type": "origins:change_resource",
+        "resource": "sreversupermod:architect/social_need_loneliness",
+        "change": 1
+      }
+    }
+  },
+  "poison": {
+    "type": "origins:action_over_time",
+    "interval": 40,
+    "entity_action": {
+      "type": "origins:apply_effect",
+      "effect": {
+        "id": "minecraft:poison",
+        "duration": 60,
+        "amplifier": 0
+      }
+    },
+    "condition": {
+      "type": "origins:resource",
+      "resource": "sreversupermod:architect/social_need_loneliness",
+      "comparison": ">=",
+      "compare_to": 600
+    }
+  }
+}

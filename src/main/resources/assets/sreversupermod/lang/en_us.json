@@ -106,6 +106,24 @@
   "ability.sreversupermod.potato_hoe.auto_replant.desc": "Harvested crops replant themselves",
   "ability.sreversupermod.potato_hoe.auto_replant.stat": "Replants using 1 dropped potato",
 
+  "origin.sreversupermod.architect.name": "Architect",
+  "origin.sreversupermod.architect.description": "###TODO###",
+  "power.sreversupermod.architect.flight.name": "Scaffolding Flight",
+  "power.sreversupermod.architect.flight.description": "You have the ability to fly near scaffolding.",
+  "power.sreversupermod.architect.inventory.name": "Toolbox",
+  "power.sreversupermod.architect.inventory.description": "You carry an extra 9-slot inventory.",
+  "power.sreversupermod.architect.building_recipes.name": "Master Builder",
+  "power.sreversupermod.architect.building_recipes.description": "You know cheaper recipes for building blocks: scaffolding from sticks, bricks from 2 blocks, panes from 3 glass, stairs from 3 blocks, 6 slabs from 1 block between 2 sticks, ladders from 5 sticks and lanterns from glass panes.",
+  "power.sreversupermod.architect.glass_harvest.name": "Glazier",
+  "power.sreversupermod.architect.glass_harvest.description": "Glass and glass panes drop themselves when you break them, no Silk Touch needed.",
+  "power.sreversupermod.architect.social_need.name": "People Person",
+  "power.sreversupermod.architect.social_need.description": "You need people around you. Stay within 16 blocks of 5 villagers or 2 other players (a player counts as 3 villagers), or after 10 minutes alone you start getting poisoned.",
+  "container.sreversupermod.architect.inventory": "Toolbox",
+  "badge.sreversupermod.architect.flight": "Works within 5 blocks of scaffolding and lasts 5 seconds after you leave it",
+
+  "power.sreversupermod.shared.sensory_overload.name": "Autism",
+  "power.sreversupermod.shared.sensory_overload.description": "Crowds, loud noises and broken routines are too much. Coming near 5 villagers or 2 players, or using a different bed or crafting table than last time, gives you 30 seconds of nausea. Explosions, thunder, note blocks and roars nearby slow and blind you for a moment.",
+
   "power.sreversupermod.unused.random_effects.name": "That's random",
   "power.sreversupermod.unused.random_effects.description": "You get a random level III effect lasting for 2 minutes (this does stack)"
 }
