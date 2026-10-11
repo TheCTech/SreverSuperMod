@@ -121,8 +121,15 @@
   "container.sreversupermod.architect.inventory": "Toolbox",
   "badge.sreversupermod.architect.flight": "Works within 5 blocks of scaffolding and lasts 5 seconds after you leave it",
 
+  "origin.sreversupermod.redstone_sniffer.name": "Redstone Sniffer",
+  "origin.sreversupermod.redstone_sniffer.description": "###TODO###",
+  "power.sreversupermod.redstone_sniffer.dyslexia.name": "can,t spel",
+  "power.sreversupermod.redstone_sniffer.dyslexia.description": "Words are hard. Every chat message and every anvil name you write gets two letters swapped somewhere.",
+
   "power.sreversupermod.shared.sensory_overload.name": "Autism",
   "power.sreversupermod.shared.sensory_overload.description": "Crowds, loud noises and broken routines are too much. Coming near 5 villagers or 2 players, or using a different bed or crafting table than last time, gives you 30 seconds of nausea. Explosions, thunder, note blocks and roars nearby slow and blind you for a moment.",
+  "message.sreversupermod.shared.routine_bed": "This isn't your bed... you don't like this change.",
+  "message.sreversupermod.shared.routine_crafting_table": "This isn't your usual crafting table... you don't like this change.",
 
   "power.sreversupermod.unused.random_effects.name": "That's random",
   "power.sreversupermod.unused.random_effects.description": "You get a random level III effect lasting for 2 minutes (this does stack)"

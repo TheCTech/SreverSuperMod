@@ -5,7 +5,10 @@
   "mixins": [
     "BasketballItemEntityMixin",
     "PotatoHarvestMixin",
-    "FarmlandTrampleMixin"
+    "FarmlandTrampleMixin",
+    "AnvilDyslexiaMixin",
+    "LoudGameEventMixin",
+    "BellRingMixin"
   ],
   "injectors": {
     "defaultRequire": 1

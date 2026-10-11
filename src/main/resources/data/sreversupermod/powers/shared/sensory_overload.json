@@ -29,44 +29,6 @@
       "power": "sreversupermod:shared/in_company"
     }
   },
-  "loud_noises": {
-    "type": "origins:game_event_listener",
-    "events": [
-      "minecraft:explode",
-      "minecraft:lightning_strike",
-      "minecraft:note_block_play",
-      "minecraft:instrument_play",
-      "minecraft:shriek",
-      "minecraft:entity_roar"
-    ],
-    "range": 16,
-    "cooldown": 100,
-    "show_particle": false,
-    "bientity_action": {
-      "type": "origins:target_action",
-      "action": {
-        "type": "origins:and",
-        "actions": [
-          {
-            "type": "origins:apply_effect",
-            "effect": {
-              "id": "minecraft:slowness",
-              "duration": 60,
-              "amplifier": 1
-            }
-          },
-          {
-            "type": "origins:apply_effect",
-            "effect": {
-              "id": "minecraft:blindness",
-              "duration": 40,
-              "amplifier": 0
-            }
-          }
-        ]
-      }
-    }
-  },
   "routine": {
     "type": "origins:simple"
   }

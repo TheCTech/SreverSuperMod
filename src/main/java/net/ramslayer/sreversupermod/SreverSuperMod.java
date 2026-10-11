@@ -10,6 +10,7 @@ import net.ramslayer.sreversupermod.item.ModItemGroups;
 import net.ramslayer.sreversupermod.item.ModItems;
 import net.ramslayer.sreversupermod.item.potatohoe.PotatoHarvest;
 import net.ramslayer.sreversupermod.power.BuildingRecipeBadges;
+import net.ramslayer.sreversupermod.power.Dyslexia;
 import net.ramslayer.sreversupermod.power.RedArmorRestriction;
 import net.ramslayer.sreversupermod.power.RoutineBreak;
 import org.slf4j.Logger;
@@ -33,6 +34,7 @@ public class SreverSuperMod implements ModInitializer {
         RedArmorRestriction.register();
         BuildingRecipeBadges.register();
         RoutineBreak.register();
+        Dyslexia.register();
 	}
 
 	public static Identifier id(String path) {

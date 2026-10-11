@@ -1,0 +1,10 @@
+{
+  "powers": [
+    "sreversupermod:redstone_sniffer/dyslexia",
+    "sreversupermod:shared/sensory_overload"
+  ],
+  "icon": {
+    "id": "minecraft:redstone_comparator"
+  },
+  "impact": 1
+}
