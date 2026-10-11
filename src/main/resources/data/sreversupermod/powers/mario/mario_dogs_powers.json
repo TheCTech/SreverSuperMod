@@ -112,7 +112,7 @@
             "ticks": 1,
             "action": {
               "type": "origins:execute_command",
-              "command": "execute as @s on owner run tellraw @s {\"text\":\"Delta died and will respawn in 120 seconds.\",\"color\":\"red\"}"
+              "command": "execute as @s on owner run tellraw @s {\"translate\":\"message.sreversupermod.mario.delta_died\",\"color\":\"red\"}"
             }
           }
         ]
@@ -245,7 +245,7 @@
             "ticks": 1,
             "action": {
               "type": "origins:execute_command",
-              "command": "execute as @s on owner run tellraw @s {\"text\":\"Limes died and will respawn in 120 seconds.\",\"color\":\"red\"}"
+              "command": "execute as @s on owner run tellraw @s {\"translate\":\"message.sreversupermod.mario.limes_died\",\"color\":\"red\"}"
             }
           }
         ]

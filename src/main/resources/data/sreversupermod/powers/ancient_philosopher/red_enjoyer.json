@@ -3,7 +3,8 @@
 
   "bed": {
     "type": "origins:prevent_sleep",
-    "message": "The color doesn't seem right...",
+    "message": "message.sreversupermod.ancient_philosopher.wrong_bed_color",
+    "set_spawn_point": false,
     "block_condition": {
       "type": "origins:block",
       "block": "minecraft:red_bed",

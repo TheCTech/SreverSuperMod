@@ -38,13 +38,13 @@ public enum PotatoHoeStat {
         return level >= unlockLevel ? value.applyAsDouble(level) : 0;
     }
 
-    private String format(double amount) {
+    private Text format(double amount) {
         String number = PotatoHoeAbility.format((float) amount);
         return switch (unit) {
-            case PERCENT -> number + "%";
-            case SECONDS -> number + "s";
-            case BLOCKS -> number + " blocks";
-            case NUMBER -> number;
+            case PERCENT -> Text.literal(number + "%");
+            case SECONDS -> Text.literal(number + "s");
+            case BLOCKS -> Text.translatable("unit.sreversupermod.blocks", number);
+            case NUMBER -> Text.literal(number);
         };
     }
 
@@ -52,8 +52,8 @@ public enum PotatoHoeStat {
         return level > 0 ? valueAt(level) - valueAt(level - 1) : 0;
     }
 
-    private String signed(double amount) {
-        return (amount > 0 ? "+" : "") + format(amount);
+    private Text signed(double amount) {
+        return Text.literal(amount > 0 ? "+" : "").append(format(amount));
     }
 
     public MutableText line(int level, boolean showChange) {
@@ -61,7 +61,7 @@ public enum PotatoHoeStat {
         MutableText text = Text.translatable("stat.sreversupermod.potato_hoe." + key, format(valueAt(level))).formatted(color);
         double change = changeAt(level);
         if (showChange && Math.abs(change) > 1e-6) {
-            text.append(Text.literal(" " + signed(change)).formatted(Formatting.GREEN));
+            text.append(Text.literal(" ").append(signed(change)).formatted(Formatting.GREEN));
         }
         return text;
     }
