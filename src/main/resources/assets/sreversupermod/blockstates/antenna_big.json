@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north,part=lower_filler": { "model": "sreversupermod:block/antenna_big_filler" },
+    "facing=east,part=lower_filler": { "model": "sreversupermod:block/antenna_big_filler", "y": 90 },
+    "facing=south,part=lower_filler": { "model": "sreversupermod:block/antenna_big_filler", "y": 180 },
+    "facing=west,part=lower_filler": { "model": "sreversupermod:block/antenna_big_filler", "y": 270 },
+    "facing=north,part=bottom": { "model": "sreversupermod:block/antenna_big_bottom" },
+    "facing=east,part=bottom": { "model": "sreversupermod:block/antenna_big_bottom", "y": 90 },
+    "facing=south,part=bottom": { "model": "sreversupermod:block/antenna_big_bottom", "y": 180 },
+    "facing=west,part=bottom": { "model": "sreversupermod:block/antenna_big_bottom", "y": 270 },
+    "facing=north,part=top": { "model": "sreversupermod:block/antenna_big_top" },
+    "facing=east,part=top": { "model": "sreversupermod:block/antenna_big_top", "y": 90 },
+    "facing=south,part=top": { "model": "sreversupermod:block/antenna_big_top", "y": 180 },
+    "facing=west,part=top": { "model": "sreversupermod:block/antenna_big_top", "y": 270 },
+    "facing=north,part=upper_filler": { "model": "sreversupermod:block/antenna_big_filler" },
+    "facing=east,part=upper_filler": { "model": "sreversupermod:block/antenna_big_filler", "y": 90 },
+    "facing=south,part=upper_filler": { "model": "sreversupermod:block/antenna_big_filler", "y": 180 },
+    "facing=west,part=upper_filler": { "model": "sreversupermod:block/antenna_big_filler", "y": 270 }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "powers": [
+    "sreversupermod:conspiracy_theorist/paranoia"
+  ],
+  "icon": {
+    "id": "minecraft:creeper_head"
+  },
+  "impact": 1
+}

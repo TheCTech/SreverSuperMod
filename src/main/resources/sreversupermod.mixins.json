@@ -8,7 +8,10 @@
     "FarmlandTrampleMixin",
     "AnvilDyslexiaMixin",
     "LoudGameEventMixin",
-    "BellRingMixin"
+    "BellRingMixin",
+    "FakeBlockResyncMixin",
+    "TowerClimbMixin",
+    "ModuleSpaceMixin"
   ],
   "injectors": {
     "defaultRequire": 1

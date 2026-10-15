@@ -7,11 +7,19 @@
   "tooltip.sreversupermod.one_hit_wonder.durability": "Only 1 durability",
   "tooltip.sreversupermod.one_hit_wonder.strength": "Strong enough for obsidian, ancient debris and the like",
 
-  "block.sreversupermod.test_block": "Test Block",
+  "block.sreversupermod.tower_base": "Tower Base",
+  "block.sreversupermod.tower_segment": "Tower Segment",
+  "block.sreversupermod.test_module": "Test Module",
+  "block.sreversupermod.antenna": "Antenna",
+  "block.sreversupermod.antenna_small": "Small Antenna",
+  "block.sreversupermod.antenna_big": "Big Antenna",
 
   "itemgroup.sreversupermod.test_item_group": "Test Item Group",
   "entity.sreversupermod.potato_projectile": "Potato",
   "key.categories.sreversupermod": "Srever Super Mod",
+
+  "message.sreversupermod.tower.part_limit": "A tower can only have %s %s",
+  "message.sreversupermod.tower.antenna_min_height": "%s must be at least %s blocks above the tower base",
 
   "origin.sreversupermod.mario.name": "Mario",
   "origin.sreversupermod.mario.description": "Master of arithmetic, enjoyer of apple juice and proud owner of Delta and Limes.",
@@ -125,6 +133,11 @@
   "origin.sreversupermod.redstone_sniffer.description": "###TODO###",
   "power.sreversupermod.redstone_sniffer.dyslexia.name": "can,t spel",
   "power.sreversupermod.redstone_sniffer.dyslexia.description": "Words are hard. Every chat message and every anvil name you write gets two letters swapped somewhere.",
+
+  "origin.sreversupermod.conspiracy_theorist.name": "Conspiracy Theorist",
+  "origin.sreversupermod.conspiracy_theorist.description": "###TODO###",
+  "power.sreversupermod.conspiracy_theorist.paranoia.name": "Paranoia",
+  "power.sreversupermod.conspiracy_theorist.paranoia.description": "They are watching you.",
 
   "power.sreversupermod.shared.sensory_overload.name": "Autism",
   "power.sreversupermod.shared.sensory_overload.description": "Crowds, loud noises and broken routines are too much. Coming near 5 villagers or 2 players, or using a different bed or crafting table than last time, gives you 30 seconds of nausea. Explosions, thunder, note blocks and roars nearby slow and blind you for a moment.",

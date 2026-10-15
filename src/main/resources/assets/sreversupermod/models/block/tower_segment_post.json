@@ -1,0 +1,63 @@
+{
+	"credit": "Made with Blockbench",
+	"texture_size": [32, 32],
+	"textures": {
+		"0": "sreversupermod:block/tower_segment",
+		"particle": "sreversupermod:block/tower_segment"
+	},
+	"elements": [
+		{
+			"name": "base",
+			"from": [2, 0, 2],
+			"to": [14, 16, 14],
+			"faces": {
+				"north": {"uv": [0, 0, 6, 8], "texture": "#0"},
+				"east": {"uv": [0, 0, 6, 8], "texture": "#0"},
+				"south": {"uv": [0, 0, 6, 8], "texture": "#0"},
+				"west": {"uv": [0, 0, 6, 8], "texture": "#0"},
+				"up": {"uv": [6, 0, 12, 6], "texture": "#0", "cullface": "up"},
+				"down": {"uv": [6, 0, 12, 6], "texture": "#0", "cullface": "down"}
+			}
+		},
+		{
+			"name": "top_inside",
+			"from": [2, 16, 2],
+			"to": [14, 16, 14],
+			"faces": {
+				"down": {"uv": [6, 6, 12, 0], "texture": "#0", "cullface": "up"}
+			}
+		},
+		{
+			"name": "north_inside",
+			"from": [2, 0, 2],
+			"to": [14, 16, 2],
+			"faces": {
+				"south": {"uv": [6, 0, 0, 8], "texture": "#0"}
+			}
+		},
+		{
+			"name": "south_inside",
+			"from": [2, 0, 14],
+			"to": [14, 16, 14],
+			"faces": {
+				"north": {"uv": [6, 0, 0, 8], "texture": "#0"}
+			}
+		},
+		{
+			"name": "west_inside",
+			"from": [2, 0, 2],
+			"to": [2, 16, 14],
+			"faces": {
+				"east": {"uv": [6, 0, 0, 8], "texture": "#0"}
+			}
+		},
+		{
+			"name": "east_inside",
+			"from": [14, 0, 2],
+			"to": [14, 16, 14],
+			"faces": {
+				"west": {"uv": [6, 0, 0, 8], "texture": "#0"}
+			}
+		}
+	]
+}

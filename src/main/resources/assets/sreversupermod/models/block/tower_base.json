@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "sreversupermod:block/placeholder"
+    "all": "sreversupermod:block/placeholder_base"
   }
 }

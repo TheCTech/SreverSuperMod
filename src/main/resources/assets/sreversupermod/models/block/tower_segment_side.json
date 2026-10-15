@@ -1,0 +1,23 @@
+{
+	"credit": "Made with Blockbench",
+	"texture_size": [32, 32],
+	"textures": {
+		"0": "sreversupermod:block/tower_segment",
+		"particle": "sreversupermod:block/tower_segment"
+	},
+	"elements": [
+		{
+			"name": "connector",
+			"from": [5, 4, 0],
+			"to": [11, 12, 2],
+			"faces": {
+				"north": {"uv": [0.5, 10, 3, 14], "texture": "#0"},
+				"east": {"uv": [3, 10, 4, 14], "texture": "#0"},
+				"south": {"uv": [0, 10, 3, 14], "texture": "#0"},
+				"west": {"uv": [3, 10, 4, 14], "texture": "#0"},
+				"up": {"uv": [0, 9, 3, 10], "texture": "#0"},
+				"down": {"uv": [0, 9, 3, 10], "texture": "#0"}
+			}
+		}
+	]
+}

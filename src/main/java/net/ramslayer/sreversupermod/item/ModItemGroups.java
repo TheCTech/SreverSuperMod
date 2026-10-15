@@ -21,7 +21,12 @@ public class ModItemGroups {
                         entries.add(ModItems.POTATO_HOE);
                         entries.add(ModItems.GOLDEN_POTATO);
                         entries.add(ModItems.ONE_HIT_WONDER);
-                        entries.add(ModBlocks.TEST_BLOCK);
+                        entries.add(ModBlocks.TOWER_BASE);
+                        entries.add(ModBlocks.TOWER_SEGMENT);
+                        entries.add(ModBlocks.TEST_MODULE);
+                        entries.add(ModBlocks.ANTENNA);
+                        entries.add(ModBlocks.ANTENNA_SMALL);
+                        entries.add(ModBlocks.ANTENNA_BIG);
                     }).build());
 
 

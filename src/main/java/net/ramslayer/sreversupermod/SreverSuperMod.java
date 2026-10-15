@@ -4,6 +4,7 @@ import net.fabricmc.api.ModInitializer;
 
 import net.minecraft.util.Identifier;
 
+import net.ramslayer.sreversupermod.block.ModBlockEntities;
 import net.ramslayer.sreversupermod.block.ModBlocks;
 import net.ramslayer.sreversupermod.entity.ModEntities;
 import net.ramslayer.sreversupermod.item.ModItemGroups;
@@ -11,6 +12,8 @@ import net.ramslayer.sreversupermod.item.ModItems;
 import net.ramslayer.sreversupermod.item.potatohoe.PotatoHarvest;
 import net.ramslayer.sreversupermod.power.BuildingRecipeBadges;
 import net.ramslayer.sreversupermod.power.Dyslexia;
+import net.ramslayer.sreversupermod.power.FakeDiamonds;
+import net.ramslayer.sreversupermod.power.Paranoia;
 import net.ramslayer.sreversupermod.power.RedArmorRestriction;
 import net.ramslayer.sreversupermod.power.RoutineBreak;
 import org.slf4j.Logger;
@@ -28,6 +31,7 @@ public class SreverSuperMod implements ModInitializer {
 
         ModItems.registerModItems();
         ModBlocks.registerModBlocks();
+        ModBlockEntities.registerModBlockEntities();
         ModEntities.registerModEntities();
 
         PotatoHarvest.register();
@@ -35,6 +39,8 @@ public class SreverSuperMod implements ModInitializer {
         BuildingRecipeBadges.register();
         RoutineBreak.register();
         Dyslexia.register();
+        Paranoia.register();
+        FakeDiamonds.register();
 	}
 
 	public static Identifier id(String path) {
