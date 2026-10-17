@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/handheld",
   "textures": {
-    "layer0": "sreversupermod:item/placeholder"
+    "layer0": "sreversupermod:item/one_hit_wonder"
   }
 }

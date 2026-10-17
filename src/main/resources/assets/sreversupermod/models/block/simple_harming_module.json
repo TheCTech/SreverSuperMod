@@ -1,0 +1,35 @@
+{
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "sreversupermod:block/placeholder_module",
+		"particle": "sreversupermod:block/placeholder_module"
+	},
+	"elements": [
+		{
+			"name": "plug",
+			"from": [5, 4, 15],
+			"to": [11, 12, 16],
+			"faces": {
+				"north": {"uv": [0, 2, 6, 10], "texture": "#0"},
+				"east": {"uv": [0, 2, 1, 10], "texture": "#0"},
+				"south": {"uv": [0, 2, 6, 10], "texture": "#0"},
+				"west": {"uv": [2, 2, 3, 10], "texture": "#0"},
+				"up": {"uv": [0, 2, 6, 3], "texture": "#0"},
+				"down": {"uv": [0, 0, 6, 1], "texture": "#0"}
+			}
+		},
+		{
+			"name": "body",
+			"from": [4, 3, 12],
+			"to": [12, 13, 15],
+			"faces": {
+				"north": {"uv": [0, 1, 8, 11], "texture": "#0"},
+				"east": {"uv": [2, 1, 5, 11], "texture": "#0"},
+				"south": {"uv": [0, 1, 8, 11], "texture": "#0"},
+				"west": {"uv": [0, 1, 3, 11], "texture": "#0"},
+				"up": {"uv": [0, 0, 8, 3], "texture": "#0"},
+				"down": {"uv": [0, 2, 8, 5], "texture": "#0"}
+			}
+		}
+	]
+}

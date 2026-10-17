@@ -64,14 +64,15 @@ public class TowerBaseBlockEntity extends BlockEntity {
 
     public TowerBaseBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.TOWER_BASE, pos, state);
-
-        selectedPowers.add(TowerPowers.TEST); //TODO: Add power selection
+        
+        selectedPowers.add(TowerPowers.PIG_CONTROL); //TODO: Add power selection
     }
 
     public static void tick(World world, BlockPos pos, BlockState state, TowerBaseBlockEntity base) {
         if (base.needsScan || world.getTime() % RESCAN_INTERVAL == 0) {
             base.scan(world);
         }
+        base.applyPowers((ServerWorld) world);
         if (++base.tickCounter < TICK_INTERVAL) {
             return;
         }
@@ -79,15 +80,19 @@ public class TowerBaseBlockEntity extends BlockEntity {
         base.towerTick(world);
     }
 
+
+    private void applyPowers(ServerWorld world) {
+        for (Identifier id : selectedPowers) {
+            TowerPower power = TowerPowers.get(id);
+            if (power != null && availablePowers.contains(id) && world.getTime() % power.getInterval() == 0) {
+                power.apply(world, this);
+            }
+        }
+    }
+
     private void towerTick(World world) {
         if (DEBUG_SHOW_RANGE) {
             showRange((ServerWorld) world);
-        }
-        for (Identifier id : selectedPowers) {
-            TowerPower power = TowerPowers.get(id);
-            if (power != null && availablePowers.contains(id)) {
-                power.apply((ServerWorld) world, this);
-            }
         }
     }
 

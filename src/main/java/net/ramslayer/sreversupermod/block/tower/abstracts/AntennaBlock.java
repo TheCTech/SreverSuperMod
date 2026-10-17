@@ -7,6 +7,8 @@ import net.minecraft.text.Text;
 import net.minecraft.util.math.BlockPos;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
+
 
 public abstract class AntennaBlock extends TowerModuleBlock {
     private final int minHeight;
@@ -31,7 +33,13 @@ public abstract class AntennaBlock extends TowerModuleBlock {
         return 4;
     }
 
-    // Antennas below their min height wouldn't do anything, so they can't be placed there
+    @Override
+    protected void addStatTooltip(List<Text> lines) {
+        lines.add(Text.translatable("tooltip.sreversupermod.tower.range", rangeBonus));
+        lines.add(Text.translatable("tooltip.sreversupermod.tower.min_height", minHeight));
+        lines.add(Text.translatable("tooltip.sreversupermod.tower.max_per_tower", getMaxPerTower()));
+    }
+
     @Nullable
     @Override
     public BlockState getPlacementState(ItemPlacementContext ctx) {

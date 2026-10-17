@@ -1,3 +1,11 @@
 {
-  "parent": "sreversupermod:block/tower_segment_post"
+	"parent": "sreversupermod:block/tower_segment_post",
+	"display": {
+		"thirdperson_righthand": {"translation": [0, 3.25, 1.5], "scale": [0.5, 0.5, 0.5]},
+		"thirdperson_lefthand": {"translation": [0, 3.25, 1.5], "scale": [0.5, 0.5, 0.5]},
+		"firstperson_righthand": {"translation": [0, 1.75, 1.5], "scale": [0.5, 0.5, 0.5]},
+		"firstperson_lefthand": {"translation": [0, 3.25, 1.5], "scale": [0.5, 0.5, 0.5]},
+		"ground": {"translation": [0, 2, 0.75], "scale": [0.5, 0.5, 0.5]},
+		"gui": {"rotation": [32, 44, 0], "scale": [0.7, 0.7, 0.7]}
+	}
 }

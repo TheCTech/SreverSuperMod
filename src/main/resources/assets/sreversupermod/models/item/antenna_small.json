@@ -1,3 +1,13 @@
 {
-  "parent": "sreversupermod:block/antenna_small"
+	"parent": "sreversupermod:block/antenna_small",
+	"display": {
+		"thirdperson_righthand": {"rotation": [107, 0, 0], "translation": [0, 4.75, 2.75], "scale": [0.7, 0.7, 0.7]},
+		"thirdperson_lefthand": {"rotation": [107, 0, 0], "translation": [0, 4.75, 2.75], "scale": [0.7, 0.7, 0.7]},
+		"firstperson_righthand": {"rotation": [39.61, 25.14, -19.27], "translation": [0, 3.25, -2.75]},
+		"firstperson_lefthand": {"rotation": [35.25, 0, 0], "translation": [0, 4.5, 0]},
+		"ground": {"rotation": [28, -4, 0], "translation": [0, 3.5, 0], "scale": [0.9, 0.9, 0.9]},
+		"gui": {"rotation": [-74, 154, 82], "translation": [0, 0.25, 0], "scale": [0.65, 0.65, 0.65]},
+		"head": {"rotation": [125.55, 32.92, -145.53], "translation": [-9.75, 10.5, 9.75]},
+		"fixed": {"rotation": [-1, 0, 0], "translation": [0, 0, -5.5]}
+	}
 }

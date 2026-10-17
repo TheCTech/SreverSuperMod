@@ -1,0 +1,9 @@
+package net.ramslayer.sreversupermod.block.tower.power.utils;
+
+// Mobs that a tower can take control of for a while (added to them with mixins)
+public interface TowerControllable {
+    // Stays controlled until this world time, the tower keeps pushing it forward while the mob is in range
+    void sreversupermod$setControlledUntil(long time);
+
+    boolean sreversupermod$isControlled();
+}

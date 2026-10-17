@@ -4,8 +4,12 @@ import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemPlacementContext;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.tooltip.TooltipType;
 import net.minecraft.text.Text;
+import net.minecraft.util.Formatting;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.math.BlockPos;
@@ -13,6 +17,9 @@ import net.minecraft.world.BlockView;
 import net.minecraft.world.World;
 import net.ramslayer.sreversupermod.block.tower.TowerBaseBlockEntity;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public abstract class TowerBlock extends Block {
     public TowerBlock(Settings settings) {
@@ -39,6 +46,18 @@ public abstract class TowerBlock extends Block {
 
     @Nullable
     public abstract BlockPos findBase(BlockView world, BlockPos pos);
+
+    protected void addStatTooltip(List<Text> lines) {
+    }
+
+    @Override
+    public void appendTooltip(ItemStack stack, Item.TooltipContext context, List<Text> tooltip, TooltipType options) {
+        List<Text> lines = new ArrayList<>();
+        addStatTooltip(lines);
+        for (Text line : lines) {
+            tooltip.add(line.copy().formatted(Formatting.GRAY));
+        }
+    }
 
 
     protected static void sendLimitMessage(ItemPlacementContext ctx, Block block, int max) {

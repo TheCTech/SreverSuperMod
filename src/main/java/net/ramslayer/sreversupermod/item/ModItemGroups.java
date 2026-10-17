@@ -24,6 +24,8 @@ public class ModItemGroups {
                         entries.add(ModBlocks.TOWER_BASE);
                         entries.add(ModBlocks.TOWER_SEGMENT);
                         entries.add(ModBlocks.TEST_MODULE);
+                        entries.add(ModBlocks.SIMPLE_HARMING_MODULE);
+                        entries.add(ModBlocks.PIG_CONTROL_MODULE);
                         entries.add(ModBlocks.ANTENNA);
                         entries.add(ModBlocks.ANTENNA_SMALL);
                         entries.add(ModBlocks.ANTENNA_BIG);

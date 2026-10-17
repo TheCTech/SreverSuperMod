@@ -11,7 +11,8 @@
     "BellRingMixin",
     "FakeBlockResyncMixin",
     "TowerClimbMixin",
-    "ModuleSpaceMixin"
+    "ModuleSpaceMixin",
+    "PigControlMixin"
   ],
   "injectors": {
     "defaultRequire": 1

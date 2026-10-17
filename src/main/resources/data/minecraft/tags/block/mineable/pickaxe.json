@@ -1,11 +1,6 @@
 {
   "replace": false,
   "values": [
-    "sreversupermod:tower_base",
-    "sreversupermod:tower_segment",
-    "sreversupermod:test_module",
-    "sreversupermod:antenna",
-    "sreversupermod:antenna_small",
-    "sreversupermod:antenna_big"
+    "#sreversupermod:tower_blocks"
   ]
 }

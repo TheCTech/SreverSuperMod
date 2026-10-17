@@ -21,7 +21,7 @@ public class TowerClimbMixin {
     @Inject(method = "isClimbing", at = @At("RETURN"), cancellable = true)
     private void climbTowerSegment(CallbackInfoReturnable<Boolean> cir) {
         LivingEntity entity = (LivingEntity) (Object) this;
-        if (cir.getReturnValueZ() || entity.isSpectator()) {
+        if (cir.getReturnValueZ() || entity.isSpectator() || !entity.isPlayer()) {
             return;
         }
         World world = entity.getWorld();

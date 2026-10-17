@@ -7,6 +7,7 @@ import net.minecraft.item.ItemPlacementContext;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.tag.TagKey;
 import net.minecraft.state.StateManager;
+import net.minecraft.text.Text;
 import net.minecraft.state.property.BooleanProperty;
 import net.minecraft.state.property.Properties;
 import net.minecraft.util.math.Direction;
@@ -22,6 +23,7 @@ import net.minecraft.world.WorldView;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 
@@ -54,6 +56,11 @@ public class TowerSegmentBlock extends TowerBlock {
     @Override
     protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
         builder.add(NORTH, EAST, SOUTH, WEST);
+    }
+
+    @Override
+    protected void addStatTooltip(List<Text> lines) {
+        lines.add(Text.translatable("tooltip.sreversupermod.tower.max_per_tower", MAX_SEGMENTS));
     }
 
     private static VoxelShape createShape(BlockState state) {

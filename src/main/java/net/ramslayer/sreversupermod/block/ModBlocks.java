@@ -13,6 +13,8 @@ import net.ramslayer.sreversupermod.SreverSuperMod;
 import net.ramslayer.sreversupermod.block.tower.antenas.BigAntennaBlock;
 import net.ramslayer.sreversupermod.block.tower.antenas.BasicAntennaBlock;
 import net.ramslayer.sreversupermod.block.tower.antenas.SmallAntennaBlock;
+import net.ramslayer.sreversupermod.block.tower.modules.PigControlModuleBlock;
+import net.ramslayer.sreversupermod.block.tower.modules.SimpleHarmingModuleBlock;
 import net.ramslayer.sreversupermod.block.tower.modules.TestModuleBlock;
 import net.ramslayer.sreversupermod.block.tower.TowerSegmentBlock;
 import net.ramslayer.sreversupermod.block.tower.TowerBaseBlock;
@@ -23,6 +25,8 @@ public class ModBlocks {
     public static final Block TOWER_BASE = registerBlock("tower_base", new TowerBaseBlock(towerSettings()));
     public static final Block TOWER_SEGMENT = registerBlock("tower_segment", new TowerSegmentBlock(towerSettings().nonOpaque()));
     public static final Block TEST_MODULE = registerBlock("test_module", new TestModuleBlock(towerSettings().nonOpaque()));
+    public static final Block SIMPLE_HARMING_MODULE = registerBlock("simple_harming_module", new SimpleHarmingModuleBlock(towerSettings().nonOpaque()));
+    public static final Block PIG_CONTROL_MODULE = registerBlock("pig_control_module", new PigControlModuleBlock(towerSettings().nonOpaque()));
     public static final Block ANTENNA = registerBlock("antenna", new BasicAntennaBlock(towerSettings().nonOpaque()));
     public static final Block ANTENNA_SMALL = registerBlock("antenna_small", new SmallAntennaBlock(towerSettings().nonOpaque()));
     public static final Block ANTENNA_BIG = registerBlock("antenna_big", new BigAntennaBlock(towerSettings().nonOpaque()));
