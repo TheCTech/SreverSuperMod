@@ -26,6 +26,11 @@ public class ModItemGroups {
                         entries.add(ModBlocks.TEST_MODULE);
                         entries.add(ModBlocks.SIMPLE_HARMING_MODULE);
                         entries.add(ModBlocks.PIG_CONTROL_MODULE);
+                        entries.add(ModBlocks.ENTITY_TARGETING_MODULE);
+                        entries.add(ModBlocks.TAG_TARGETING_MODULE);
+                        entries.add(ModBlocks.NAME_TARGETING_MODULE);
+                        entries.add(ModBlocks.NEGATION_TARGETING_MODULE);
+                        entries.add(ModBlocks.ADVANCED_TARGETING_MODULE);
                         entries.add(ModBlocks.ANTENNA);
                         entries.add(ModBlocks.ANTENNA_SMALL);
                         entries.add(ModBlocks.ANTENNA_BIG);

@@ -7,6 +7,7 @@ import net.minecraft.block.entity.BlockEntityTicker;
 import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
 import net.minecraft.util.ItemActionResult;
 import net.minecraft.util.hit.BlockHitResult;
@@ -39,6 +40,15 @@ public class TowerBaseBlock extends TowerBlock implements BlockEntityProvider {
             base.sendDebugInfo(player);
         }
         return ItemActionResult.success(world.isClient);
+    }
+
+    @Override
+    protected ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, BlockHitResult hit) {
+        if (!world.isClient && world.getBlockEntity(pos) instanceof TowerBaseBlockEntity base) {
+            base.scanNow();
+            player.openHandledScreen(base);
+        }
+        return ActionResult.success(world.isClient);
     }
 
 

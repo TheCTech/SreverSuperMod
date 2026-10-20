@@ -1,15 +1,20 @@
 package net.ramslayer.sreversupermod.block.tower;
 
+import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.particle.DustParticleEffect;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.nbt.NbtElement;
 import net.minecraft.nbt.NbtList;
 import net.minecraft.nbt.NbtString;
 import net.minecraft.registry.RegistryWrapper;
+import net.minecraft.screen.PropertyDelegate;
+import net.minecraft.screen.ScreenHandler;
+import net.minecraft.screen.ScreenHandlerContext;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
@@ -26,8 +31,11 @@ import net.ramslayer.sreversupermod.block.ModBlockEntities;
 import net.ramslayer.sreversupermod.block.tower.abstracts.AntennaBlock;
 import net.ramslayer.sreversupermod.block.tower.abstracts.ModuleDefinition;
 import net.ramslayer.sreversupermod.block.tower.abstracts.TowerModuleBlock;
+import net.ramslayer.sreversupermod.block.tower.gui.TowerBaseScreenHandler;
 import net.ramslayer.sreversupermod.block.tower.power.utils.TowerPower;
 import net.ramslayer.sreversupermod.block.tower.power.utils.TowerPowers;
+import net.ramslayer.sreversupermod.block.tower.power.utils.TowerSettings;
+import net.ramslayer.sreversupermod.block.tower.power.utils.TowerTargetFilter;
 
 import org.joml.Vector3f;
 
@@ -44,7 +52,7 @@ import java.util.Set;
 import java.util.function.Predicate;
 
 
-public class TowerBaseBlockEntity extends BlockEntity {
+public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenHandlerFactory<TowerBaseScreenHandler.Data> {
     private static final int TICK_INTERVAL = 20;
     private static final int BASE_RANGE = 0;
     private static final double RANGE_VERTICAL_CAP = 16;
@@ -56,16 +64,32 @@ public class TowerBaseBlockEntity extends BlockEntity {
     private boolean needsScan = true;
     private int height;
     private int range = BASE_RANGE;
+    // Syncs range and height to the open menu
+    private final PropertyDelegate properties = new PropertyDelegate() {
+        @Override
+        public int get(int index) {
+            return index == 0 ? range : height;
+        }
+
+        @Override
+        public void set(int index, int value) {
+        }
+
+        @Override
+        public int size() {
+            return 2;
+        }
+    };
     private final Map<BlockPos, TowerModuleBlock> activeModules = new HashMap<>();
     private final Set<Identifier> availablePowers = new HashSet<>();
+    private final Set<Identifier> unlockedSettings = new HashSet<>();
 
     // Saved
     private final Set<Identifier> selectedPowers = new LinkedHashSet<>();
+    private final Map<Identifier, TowerTargetFilter> targetFilters = new HashMap<>();
 
     public TowerBaseBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.TOWER_BASE, pos, state);
-        
-        selectedPowers.add(TowerPowers.PIG_CONTROL); //TODO: Add power selection
     }
 
     public static void tick(World world, BlockPos pos, BlockState state, TowerBaseBlockEntity base) {
@@ -164,6 +188,13 @@ public class TowerBaseBlockEntity extends BlockEntity {
         needsScan = true;
     }
 
+    // Scans right away instead of on the next tick, so the menu shows the current powers
+    public void scanNow() {
+        if (world != null) {
+            scan(world);
+        }
+    }
+
     private void scan(World world) {
         needsScan = false;
         Map<BlockPos, TowerModuleBlock> found = new LinkedHashMap<>();
@@ -190,6 +221,7 @@ public class TowerBaseBlockEntity extends BlockEntity {
 
         activeModules.clear();
         availablePowers.clear();
+        unlockedSettings.clear();
         range = BASE_RANGE;
         for (Map.Entry<BlockPos, TowerModuleBlock> entry : found.entrySet()) {
             TowerModuleBlock module = entry.getValue();
@@ -198,9 +230,21 @@ public class TowerBaseBlockEntity extends BlockEntity {
             }
             activeModules.put(entry.getKey(), module);
             availablePowers.addAll(module.getDefinition().unlocks());
+            unlockedSettings.addAll(module.getDefinition().unlocksSettings());
             if (module instanceof AntennaBlock antenna) {
                 range += antenna.getRangeBonus();
             }
+        }
+
+        // Without a targeting module the edited lists are dropped, so a new module starts from the defaults
+        if (!TowerSettings.isTargetingUnlocked(unlockedSettings::contains) && !targetFilters.isEmpty()) {
+            targetFilters.clear();
+            markDirty();
+        }
+        // Entries whose module is gone (names, tags, mobs, !) are dropped
+        if (targetFilters.values().stream().anyMatch(filter -> !filter.isAllowed(unlockedSettings::contains))) {
+            targetFilters.replaceAll((power, filter) -> filter.onlyAllowed(unlockedSettings::contains));
+            markDirty();
         }
     }
 
@@ -270,6 +314,48 @@ public class TowerBaseBlockEntity extends BlockEntity {
         }
     }
 
+    public boolean isSettingUnlocked(Identifier setting) {
+        return unlockedSettings.contains(setting);
+    }
+
+    // The filter the power should use, its default one until the player edits it with targeting unlocked
+    public TowerTargetFilter getTargetFilter(Identifier power) {
+        TowerPower towerPower = TowerPowers.get(power);
+        TowerTargetFilter defaults = towerPower != null ? towerPower.getDefaultTargets() : TowerTargetFilter.EMPTY;
+        if (!TowerSettings.isTargetingUnlocked(this::isSettingUnlocked)) {
+            return defaults;
+        }
+        TowerTargetFilter filter = targetFilters.getOrDefault(power, defaults);
+        return filter.onlyAllowed(this::isSettingUnlocked);
+    }
+
+    public void setTargetFilter(Identifier power, TowerTargetFilter filter) {
+        targetFilters.put(power, filter);
+        markDirty();
+    }
+
+    @Override
+    public Text getDisplayName() {
+        return Text.translatable("container.sreversupermod.tower_base");
+    }
+
+    @Override
+    public ScreenHandler createMenu(int syncId, PlayerInventory inventory, PlayerEntity player) {
+        return new TowerBaseScreenHandler(syncId, getScreenData(), ScreenHandlerContext.create(world, pos), properties);
+    }
+
+    @Override
+    public TowerBaseScreenHandler.Data getScreenOpeningData(ServerPlayerEntity player) {
+        return getScreenData();
+    }
+
+    private TowerBaseScreenHandler.Data getScreenData() {
+        List<Identifier> available = new ArrayList<>(availablePowers);
+        available.sort(Identifier::compareTo);
+        return new TowerBaseScreenHandler.Data(pos, available, List.copyOf(selectedPowers), Map.copyOf(targetFilters),
+                List.copyOf(unlockedSettings), activeModules.values().stream().map(TowerModuleBlock::getId).distinct().toList());
+    }
+
     @Override
     protected void writeNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registryLookup) {
         super.writeNbt(nbt, registryLookup);
@@ -278,6 +364,9 @@ public class TowerBaseBlockEntity extends BlockEntity {
             powers.add(NbtString.of(power.toString()));
         }
         nbt.put("selected_powers", powers);
+        NbtCompound filters = new NbtCompound();
+        targetFilters.forEach((power, filter) -> filters.put(power.toString(), filter.toNbt()));
+        nbt.put("target_filters", filters);
     }
 
     @Override
@@ -289,6 +378,14 @@ public class TowerBaseBlockEntity extends BlockEntity {
             Identifier power = Identifier.tryParse(powers.getString(i));
             if (power != null) {
                 selectedPowers.add(power);
+            }
+        }
+        targetFilters.clear();
+        NbtCompound filters = nbt.getCompound("target_filters");
+        for (String key : filters.getKeys()) {
+            Identifier power = Identifier.tryParse(key);
+            if (power != null) {
+                targetFilters.put(power, TowerTargetFilter.fromNbt(filters.getCompound(key)));
             }
         }
     }

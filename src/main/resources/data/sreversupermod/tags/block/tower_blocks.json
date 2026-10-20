@@ -6,6 +6,11 @@
     "sreversupermod:test_module",
     "sreversupermod:simple_harming_module",
     "sreversupermod:pig_control_module",
+    "sreversupermod:name_targeting_module",
+    "sreversupermod:tag_targeting_module",
+    "sreversupermod:entity_targeting_module",
+    "sreversupermod:negation_targeting_module",
+    "sreversupermod:advanced_targeting_module",
     "sreversupermod:antenna",
     "sreversupermod:antenna_small",
     "sreversupermod:antenna_big"

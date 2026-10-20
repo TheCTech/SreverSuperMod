@@ -6,4 +6,7 @@ public interface TowerControllable {
     void sreversupermod$setControlledUntil(long time);
 
     boolean sreversupermod$isControlled();
+
+    // Which mobs it attacks while controlled, refreshed together with the control time
+    void sreversupermod$setTargetFilter(TowerTargetFilter filter);
 }

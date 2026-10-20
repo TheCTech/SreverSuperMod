@@ -6,6 +6,7 @@ import net.minecraft.util.Identifier;
 
 import net.ramslayer.sreversupermod.block.ModBlockEntities;
 import net.ramslayer.sreversupermod.block.ModBlocks;
+import net.ramslayer.sreversupermod.block.tower.gui.TowerTargetFilterPayload;
 import net.ramslayer.sreversupermod.entity.ModEntities;
 import net.ramslayer.sreversupermod.item.ModItemGroups;
 import net.ramslayer.sreversupermod.item.ModItems;
@@ -16,6 +17,7 @@ import net.ramslayer.sreversupermod.power.FakeDiamonds;
 import net.ramslayer.sreversupermod.power.Paranoia;
 import net.ramslayer.sreversupermod.power.RedArmorRestriction;
 import net.ramslayer.sreversupermod.power.RoutineBreak;
+import net.ramslayer.sreversupermod.screen.ModScreenHandlers;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -33,6 +35,8 @@ public class SreverSuperMod implements ModInitializer {
         ModBlocks.registerModBlocks();
         ModBlockEntities.registerModBlockEntities();
         ModEntities.registerModEntities();
+        ModScreenHandlers.registerModScreenHandlers();
+        TowerTargetFilterPayload.register();
 
         PotatoHarvest.register();
         RedArmorRestriction.register();

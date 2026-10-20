@@ -1,0 +1,300 @@
+package net.ramslayer.sreversupermod.block.tower.gui;
+
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.minecraft.block.Block;
+import net.minecraft.entity.EntityType;
+import net.minecraft.registry.Registries;
+import net.ramslayer.sreversupermod.block.tower.abstracts.TowerModuleBlock;
+import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.gui.widget.ButtonWidget;
+import net.minecraft.client.gui.widget.TextFieldWidget;
+import net.minecraft.screen.ScreenTexts;
+import net.minecraft.text.Text;
+import net.minecraft.util.Formatting;
+import net.minecraft.util.Identifier;
+import net.minecraft.util.math.MathHelper;
+import net.ramslayer.sreversupermod.block.tower.power.utils.TowerPower;
+import net.ramslayer.sreversupermod.block.tower.power.utils.TowerPowers;
+import net.ramslayer.sreversupermod.block.tower.power.utils.TowerSettings;
+import net.ramslayer.sreversupermod.block.tower.power.utils.TowerTargetFilter;
+import org.jetbrains.annotations.Nullable;
+import org.lwjgl.glfw.GLFW;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
+
+// Settings are always shown, but stay grayed out at their default until a module on the tower unlocks them
+public class TowerPowerEditScreen extends Screen {
+    // Layout
+    private static final int PANEL_WIDTH = 176;
+    private static final int PANEL_HEIGHT = 200;
+    private static final int BACKGROUND_COLOR = 0xE0202020;
+    private static final int BORDER_COLOR = 0xFF5A5A5A;
+    private static final int TITLE_COLOR = 0xFFFFFF;
+    private static final int TEXT_COLOR = 0xA0A0A0;
+    private static final int LOCKED_COLOR = 0x606060;
+    private static final int ERROR_COLOR = 0xFF5555;
+    private static final int MARGIN = 8;
+    private static final int TITLE_Y = 6;
+    private static final int ACTIVE_Y = 20;
+    private static final int TARGETING_Y = 46;
+    private static final int INPUT_Y = 58;
+    private static final int HINT_Y = 82;
+    private static final int LIST_TOP = 94;
+    private static final int VISIBLE_ENTRIES = 5;
+    private static final int ENTRY_HEIGHT = 14;
+    private static final int BUTTON_HEIGHT = 20;
+    private static final int REMOVE_BUTTON_SIZE = 12;
+    private static final int ADD_BUTTON_WIDTH = 30;
+    private static final int SPACING = 2;
+    // Hovering it lists the modules that unlock the setting
+    private static final String INFO_ICON = "ⓘ";
+    private static final int DONE_Y = PANEL_HEIGHT - MARGIN - BUTTON_HEIGHT;
+
+    private final TowerBaseScreen parent;
+    private final TowerBaseScreenHandler handler;
+    private final Identifier power;
+    private final boolean usesTargets;
+    private final Set<EntityType<?>> alwaysExcluded;
+    private final boolean targetingUnlocked;
+    private int x;
+    private int y;
+    private int scroll;
+    @Nullable
+    private TextFieldWidget input;
+    @Nullable
+    private Text error;
+
+    public TowerPowerEditScreen(TowerBaseScreen parent, TowerBaseScreenHandler handler, Identifier power) {
+        super(TowerBaseScreen.powerName(power));
+        this.parent = parent;
+        this.handler = handler;
+        this.power = power;
+        TowerPower towerPower = TowerPowers.get(power);
+        this.usesTargets = towerPower != null && towerPower.usesTargets();
+        this.alwaysExcluded = towerPower != null ? towerPower.getAlwaysExcluded() : Set.of();
+        this.targetingUnlocked = TowerSettings.isTargetingUnlocked(handler::isSettingUnlocked);
+    }
+
+    @Override
+    protected void init() {
+        x = (width - PANEL_WIDTH) / 2;
+        y = (height - PANEL_HEIGHT) / 2;
+        int fullWidth = PANEL_WIDTH - 2 * MARGIN;
+        addDrawableChild(ButtonWidget.builder(activeText(), button -> {
+                    parent.togglePower(handler.getAvailablePowers().indexOf(power), power);
+                    button.setMessage(activeText());
+                })
+                .dimensions(x + MARGIN, y + ACTIVE_Y, fullWidth, BUTTON_HEIGHT)
+                .build());
+        if (usesTargets) {
+            initTargets(fullWidth);
+        }
+        addDrawableChild(ButtonWidget.builder(ScreenTexts.DONE, button -> close())
+                .dimensions(x + MARGIN, y + DONE_Y, fullWidth, BUTTON_HEIGHT)
+                .build());
+    }
+
+    private void initTargets(int fullWidth) {
+        int inputWidth = fullWidth - ADD_BUTTON_WIDTH - SPACING;
+        String text = input != null ? input.getText() : "";
+        input = new TextFieldWidget(textRenderer, x + MARGIN, y + INPUT_Y, inputWidth, BUTTON_HEIGHT,
+                Text.translatable("container.sreversupermod.tower_power.input"));
+        input.setMaxLength(64);
+        input.setText(text);
+        input.setEditable(targetingUnlocked);
+        input.active = targetingUnlocked;
+        addDrawableChild(input);
+        ButtonWidget add = addDrawableChild(ButtonWidget.builder(Text.translatable("container.sreversupermod.tower_power.add"), button -> addEntry())
+                .dimensions(x + MARGIN + inputWidth + SPACING, y + INPUT_Y, ADD_BUTTON_WIDTH, BUTTON_HEIGHT)
+                .build());
+        add.active = targetingUnlocked;
+
+        List<String> entries = handler.getTargetFilter(power).entries();
+        scroll = MathHelper.clamp(scroll, 0, Math.max(0, entries.size() - VISIBLE_ENTRIES));
+        for (int i = 0; i < Math.min(VISIBLE_ENTRIES, entries.size() - scroll); i++) {
+            String entry = entries.get(scroll + i);
+            ButtonWidget remove = addDrawableChild(ButtonWidget.builder(Text.literal("x"), button -> removeEntry(entry))
+                    .dimensions(x + PANEL_WIDTH - MARGIN - REMOVE_BUTTON_SIZE, y + LIST_TOP + i * ENTRY_HEIGHT, REMOVE_BUTTON_SIZE, REMOVE_BUTTON_SIZE)
+                    .build());
+            remove.active = targetingUnlocked;
+        }
+        if (targetingUnlocked) {
+            setInitialFocus(input);
+        }
+    }
+
+    private Text activeText() {
+        boolean selected = handler.isSelected(power);
+        return Text.translatable("container.sreversupermod.tower_power.active",
+                Text.literal(selected ? "ON" : "OFF").formatted(selected ? Formatting.GREEN : Formatting.RED));
+    }
+
+    private void addEntry() {
+        if (!targetingUnlocked || input == null || input.getText().isBlank()) {
+            return;
+        }
+        List<String> entries = new ArrayList<>(handler.getTargetFilter(power).entries());
+        String entry = TowerTargetFilter.normalize(input.getText());
+        if (entry == null) {
+            error = Text.translatable(TowerTargetFilter.isUntargetableMob(input.getText())
+                    ? "container.sreversupermod.tower_power.not_living" : "container.sreversupermod.tower_power.invalid");
+        } else if (!TowerTargetFilter.isAllowed(entry, handler::isSettingUnlocked)) {
+            error = Text.translatable("container.sreversupermod.tower_power.needs_module",
+                    Text.translatable(TowerSettings.translationKey(missingSetting(entry))));
+        } else if (TowerTargetFilter.namesAny(entry, alwaysExcluded)) {
+            error = Text.translatable("container.sreversupermod.tower_power.not_living");
+        } else if (entries.contains(entry)) {
+            error = Text.translatable("container.sreversupermod.tower_power.duplicate");
+        } else if (entries.contains(TowerTargetFilter.opposite(entry))) {
+            // x and !x cancel out
+            error = null;
+            input.setText("");
+            entries.set(entries.indexOf(TowerTargetFilter.opposite(entry)), entry);
+            send(new TowerTargetFilter(entries));
+        } else if (entries.size() >= TowerTargetFilter.MAX_ENTRIES) {
+            error = Text.translatable("container.sreversupermod.tower_power.full");
+        } else {
+            error = null;
+            input.setText("");
+            entries.add(entry);
+            send(new TowerTargetFilter(entries));
+        }
+    }
+
+    private Identifier missingSetting(String entry) {
+        Identifier setting = TowerTargetFilter.requiredSetting(entry);
+        return setting != null && !handler.isSettingUnlocked(setting) ? setting : TowerSettings.NEGATION;
+    }
+
+    private Text hintText() {
+        List<String> parts = new ArrayList<>();
+        if (handler.isSettingUnlocked(TowerSettings.ENTITY_TARGETING)) {
+            parts.add("mob");
+        }
+        if (handler.isSettingUnlocked(TowerSettings.TAG_TARGETING)) {
+            parts.add("#tag");
+        }
+        if (handler.isSettingUnlocked(TowerSettings.NAME_TARGETING)) {
+            parts.add("@name");
+        }
+        parts.add(TowerTargetFilter.ALL);
+        if (handler.isSettingUnlocked(TowerSettings.NEGATION)) {
+            parts.add("!not");
+        }
+        return Text.literal(String.join(", ", parts));
+    }
+
+    private void removeEntry(String entry) {
+        if (!targetingUnlocked) {
+            return;
+        }
+        List<String> entries = new ArrayList<>(handler.getTargetFilter(power).entries());
+        entries.remove(entry);
+        send(new TowerTargetFilter(entries));
+    }
+
+
+    private void send(TowerTargetFilter filter) {
+        handler.setTargetFilterLocally(power, filter);
+        ClientPlayNetworking.send(new TowerTargetFilterPayload(power, filter));
+        clearAndInit();
+    }
+
+    @Override
+    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        if (input != null && input.isFocused() && (keyCode == GLFW.GLFW_KEY_ENTER || keyCode == GLFW.GLFW_KEY_KP_ENTER)) {
+            addEntry();
+            return true;
+        }
+        return super.keyPressed(keyCode, scanCode, modifiers);
+    }
+
+    @Override
+    public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
+        if (usesTargets && verticalAmount != 0) {
+            scroll -= (int) Math.signum(verticalAmount);
+            clearAndInit();
+            return true;
+        }
+        return super.mouseScrolled(mouseX, mouseY, horizontalAmount, verticalAmount);
+    }
+
+    @Override
+    public void renderBackground(DrawContext context, int mouseX, int mouseY, float delta) {
+        super.renderBackground(context, mouseX, mouseY, delta);
+        context.fill(x, y, x + PANEL_WIDTH, y + PANEL_HEIGHT, BACKGROUND_COLOR);
+        context.drawBorder(x, y, PANEL_WIDTH, PANEL_HEIGHT, BORDER_COLOR);
+    }
+
+    @Override
+    public void render(DrawContext context, int mouseX, int mouseY, float delta) {
+        super.render(context, mouseX, mouseY, delta);
+        context.drawText(textRenderer, title, x + MARGIN, y + TITLE_Y, TITLE_COLOR, false);
+        if (!usesTargets) {
+            context.drawText(textRenderer, Text.translatable("container.sreversupermod.tower_power.no_settings"),
+                    x + MARGIN, y + TARGETING_Y, TEXT_COLOR, false);
+            return;
+        }
+        renderTargeting(context, mouseX, mouseY);
+    }
+
+    private void renderTargeting(DrawContext context, int mouseX, int mouseY) {
+        context.drawText(textRenderer, Text.translatable("container.sreversupermod.tower_power.targeting"),
+                x + MARGIN, y + TARGETING_Y, targetingUnlocked ? TEXT_COLOR : LOCKED_COLOR, false);
+        int iconWidth = textRenderer.getWidth(INFO_ICON);
+        int iconX = x + PANEL_WIDTH - MARGIN - iconWidth;
+        int iconY = y + TARGETING_Y;
+        context.drawText(textRenderer, INFO_ICON, iconX, iconY, targetingUnlocked ? TITLE_COLOR : ERROR_COLOR, false);
+        if (!targetingUnlocked) {
+            Text noModule = Text.translatable("container.sreversupermod.tower_power.no_module");
+            context.drawText(textRenderer, noModule, iconX - SPACING - textRenderer.getWidth(noModule), iconY, ERROR_COLOR, false);
+        }
+
+        if (targetingUnlocked) {
+            context.drawText(textRenderer, error != null ? error : hintText(),
+                    x + MARGIN, y + HINT_Y, error != null ? ERROR_COLOR : TEXT_COLOR, false);
+        }
+        List<String> entries = handler.getTargetFilter(power).entries();
+        if (entries.stream().noneMatch(entry -> !entry.startsWith("!"))) {
+            context.drawText(textRenderer, Text.translatable("container.sreversupermod.tower_power.no_targets"),
+                    x + MARGIN, y + LIST_TOP + Math.min(VISIBLE_ENTRIES, entries.size()) * ENTRY_HEIGHT + 2,
+                    targetingUnlocked ? TEXT_COLOR : LOCKED_COLOR, false);
+        }
+        int textWidth = PANEL_WIDTH - 2 * MARGIN - REMOVE_BUTTON_SIZE - SPACING;
+        for (int i = 0; i < Math.min(VISIBLE_ENTRIES, entries.size() - scroll); i++) {
+            String entry = entries.get(scroll + i);
+            int color = !targetingUnlocked ? LOCKED_COLOR : entry.startsWith("!") ? ERROR_COLOR : TITLE_COLOR;
+            context.drawText(textRenderer, textRenderer.trimToWidth(entry, textWidth),
+                    x + MARGIN, y + LIST_TOP + i * ENTRY_HEIGHT + 2, color, false);
+        }
+
+        if (mouseX >= iconX && mouseX < iconX + iconWidth && mouseY >= iconY - 1 && mouseY < iconY + textRenderer.fontHeight) {
+            context.drawTooltip(textRenderer, moduleTooltip(TowerSettings.ALL_TARGETING), mouseX, mouseY);
+        }
+    }
+
+    private List<Text> moduleTooltip(Set<Identifier> settings) {
+        List<Text> lines = new ArrayList<>();
+        lines.add(Text.translatable("container.sreversupermod.tower_power.compatible_modules"));
+        for (Block block : Registries.BLOCK) {
+            if (block instanceof TowerModuleBlock module && module.getDefinition().unlocksSettings().stream().anyMatch(settings::contains)) {
+                lines.add(module.getName().copy().formatted(handler.hasModule(module.getId()) ? Formatting.WHITE : Formatting.DARK_GRAY));
+            }
+        }
+        return lines;
+    }
+
+    @Override
+    public void close() {
+        client.setScreen(parent);
+        parent.refresh();
+    }
+
+    @Override
+    public boolean shouldPause() {
+        return false;
+    }
+}
