@@ -52,6 +52,7 @@ public abstract class TowerBlock extends Block {
 
     @Override
     public void appendTooltip(ItemStack stack, Item.TooltipContext context, List<Text> tooltip, TooltipType options) {
+        tooltip.add(Text.translatable("tooltip.sreversupermod.tower.conspiracy_only").formatted(Formatting.RED));
         List<Text> lines = new ArrayList<>();
         addStatTooltip(lines);
         for (Text line : lines) {

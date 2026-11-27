@@ -15,6 +15,7 @@ import net.ramslayer.sreversupermod.power.BuildingRecipeBadges;
 import net.ramslayer.sreversupermod.power.Dyslexia;
 import net.ramslayer.sreversupermod.power.FakeDiamonds;
 import net.ramslayer.sreversupermod.power.Paranoia;
+import net.ramslayer.sreversupermod.power.TowerAccess;
 import net.ramslayer.sreversupermod.power.RedArmorRestriction;
 import net.ramslayer.sreversupermod.power.RoutineBreak;
 import net.ramslayer.sreversupermod.screen.ModScreenHandlers;
@@ -45,6 +46,7 @@ public class SreverSuperMod implements ModInitializer {
         Dyslexia.register();
         Paranoia.register();
         FakeDiamonds.register();
+        TowerAccess.register();
 	}
 
 	public static Identifier id(String path) {

@@ -27,6 +27,8 @@
 
   "message.sreversupermod.tower.part_limit": "A tower can only have %s %s",
   "message.sreversupermod.tower.antenna_min_height": "%s must be at least %s blocks above the tower base",
+  "message.sreversupermod.tower.no_access": "You have no idea how this 5G stuff works",
+  "tooltip.sreversupermod.tower.conspiracy_only": "Only Conspiracy Theorists can use this",
   "tooltip.sreversupermod.tower.range": "Range: +%s",
   "tooltip.sreversupermod.tower.min_height": "Min height: %s",
   "tooltip.sreversupermod.tower.max_per_tower": "Max per tower: %s",
@@ -50,7 +52,7 @@
   "container.sreversupermod.tower_power.not_living": "Can't target that",
   "container.sreversupermod.tower_power.duplicate": "Already listed",
   "container.sreversupermod.tower_power.full": "List is full",
-  "container.sreversupermod.tower_power.no_settings": "No settings for this power yet",
+  "container.sreversupermod.tower_power.no_settings": "No settings for this power",
   "tower_power.sreversupermod.test": "Test Power",
   "tower_power.sreversupermod.simple_harming": "Simple Harming Power",
   "tower_power.sreversupermod.pig_control": "Pig Control",
@@ -58,7 +60,6 @@
   "tower_setting.sreversupermod.tag_targeting": "Tag Targeting",
   "tower_setting.sreversupermod.entity_targeting": "Entity Targeting",
   "tower_setting.sreversupermod.negation": "Negation Targeting",
-
   "origin.sreversupermod.mario.name": "Mario",
   "origin.sreversupermod.mario.description": "Master of arithmetic, enjoyer of apple juice and proud owner of Delta and Limes.",
   "power.sreversupermod.mario.basketball_speed.name": "Basketball master",
@@ -176,6 +177,12 @@
   "origin.sreversupermod.conspiracy_theorist.description": "###TODO###",
   "power.sreversupermod.conspiracy_theorist.paranoia.name": "Paranoia",
   "power.sreversupermod.conspiracy_theorist.paranoia.description": "They are watching you.",
+  "power.sreversupermod.conspiracy_theorist.hunger_saturation.name": "Hungry N' Saturated",
+  "power.sreversupermod.conspiracy_theorist.hunger_saturation.description": "When you wake up you either get up full, and don't feel the need to eat for a while, or ready to devour food.",
+  "power.sreversupermod.conspiracy_theorist.weak_lungs.name": "Weak Lungs",
+  "power.sreversupermod.conspiracy_theorist.weak_lungs.description": "Your lungs aren't what they used to be. You can't hold your breath as long, and running on land slowly takes your breath away.",
+  "power.sreversupermod.conspiracy_theorist.5g_technician.name": "5G Technician",
+  "power.sreversupermod.conspiracy_theorist.5g_technician.description": "You know exactly what the towers are really for. You are the only one who can build and configure them.",
 
   "power.sreversupermod.shared.sensory_overload.name": "Autism",
   "power.sreversupermod.shared.sensory_overload.description": "Crowds, loud noises and broken routines are too much. Coming near 5 villagers or 2 players, or using a different bed or crafting table than last time, gives you 30 seconds of nausea. Explosions, thunder, note blocks and roars nearby slow and blind you for a moment.",

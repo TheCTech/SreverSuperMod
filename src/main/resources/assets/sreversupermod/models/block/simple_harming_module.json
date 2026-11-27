@@ -1,8 +1,9 @@
 {
-	"credit": "Made with Blockbench",
+	"parent": "minecraft:block/block",
+	"texture_size": [32, 32],
 	"textures": {
-		"0": "sreversupermod:block/placeholder_module",
-		"particle": "sreversupermod:block/placeholder_module"
+		"0": "sreversupermod:block/simple_harming_module",
+		"particle": "sreversupermod:block/simple_harming_module"
 	},
 	"elements": [
 		{
@@ -10,12 +11,12 @@
 			"from": [5, 4, 15],
 			"to": [11, 12, 16],
 			"faces": {
-				"north": {"uv": [0, 2, 6, 10], "texture": "#0"},
-				"east": {"uv": [0, 2, 1, 10], "texture": "#0"},
-				"south": {"uv": [0, 2, 6, 10], "texture": "#0"},
-				"west": {"uv": [2, 2, 3, 10], "texture": "#0"},
-				"up": {"uv": [0, 2, 6, 3], "texture": "#0"},
-				"down": {"uv": [0, 0, 6, 1], "texture": "#0"}
+				"north": {"uv": [11.0, 0.0, 14.0, 4.0], "texture": "#0"},
+				"east": {"uv": [14.0, 0.0, 14.5, 4.0], "texture": "#0"},
+				"south": {"uv": [0.0, 5.0, 3.0, 9.0], "texture": "#0"},
+				"west": {"uv": [3.0, 5.0, 3.5, 9.0], "texture": "#0"},
+				"up": {"uv": [1.5, 9.0, 4.5, 9.5], "texture": "#0"},
+				"down": {"uv": [4.5, 9.0, 7.5, 9.5], "texture": "#0"}
 			}
 		},
 		{
@@ -23,12 +24,61 @@
 			"from": [4, 3, 12],
 			"to": [12, 13, 15],
 			"faces": {
-				"north": {"uv": [0, 1, 8, 11], "texture": "#0"},
-				"east": {"uv": [2, 1, 5, 11], "texture": "#0"},
-				"south": {"uv": [0, 1, 8, 11], "texture": "#0"},
-				"west": {"uv": [0, 1, 3, 11], "texture": "#0"},
-				"up": {"uv": [0, 0, 8, 3], "texture": "#0"},
-				"down": {"uv": [0, 2, 8, 5], "texture": "#0"}
+				"north": {"uv": [0.0, 0.0, 4.0, 5.0], "texture": "#0"},
+				"east": {"uv": [4.0, 0.0, 5.5, 5.0], "texture": "#0"},
+				"south": {"uv": [5.5, 0.0, 9.5, 5.0], "texture": "#0"},
+				"west": {"uv": [9.5, 0.0, 11.0, 5.0], "texture": "#0"},
+				"up": {"uv": [7.5, 5.0, 11.5, 6.5], "texture": "#0"},
+				"down": {"uv": [11.5, 5.0, 15.5, 6.5], "texture": "#0"}
+			}
+		},
+		{
+			"name": "screen",
+			"from": [5, 5, 11],
+			"to": [11, 11, 12],
+			"faces": {
+				"north": {"uv": [3.5, 5.0, 6.5, 8.0], "texture": "#0"},
+				"east": {"uv": [6.5, 5.0, 7.0, 8.0], "texture": "#0"},
+				"west": {"uv": [7.0, 5.0, 7.5, 8.0], "texture": "#0"},
+				"up": {"uv": [7.5, 9.0, 10.5, 9.5], "texture": "#0"},
+				"down": {"uv": [10.5, 9.0, 13.5, 9.5], "texture": "#0"}
+			}
+		},
+		{
+			"name": "led_a",
+			"from": [5, 3.5, 11.5],
+			"to": [6, 4.5, 12],
+			"faces": {
+				"north": {"uv": [13.5, 9.0, 14.0, 9.5], "texture": "#0"},
+				"east": {"uv": [14.0, 9.0, 14.5, 9.5], "texture": "#0"},
+				"west": {"uv": [14.5, 9.0, 15.0, 9.5], "texture": "#0"},
+				"up": {"uv": [15.0, 9.0, 15.5, 9.5], "texture": "#0"},
+				"down": {"uv": [15.5, 9.0, 16.0, 9.5], "texture": "#0"}
+			}
+		},
+		{
+			"name": "led_b",
+			"from": [10, 3.5, 11.5],
+			"to": [11, 4.5, 12],
+			"faces": {
+				"north": {"uv": [0.0, 10.5, 0.5, 11.0], "texture": "#0"},
+				"east": {"uv": [0.5, 10.5, 1.0, 11.0], "texture": "#0"},
+				"west": {"uv": [1.0, 10.5, 1.5, 11.0], "texture": "#0"},
+				"up": {"uv": [1.5, 10.5, 2.0, 11.0], "texture": "#0"},
+				"down": {"uv": [2.0, 10.5, 2.5, 11.0], "texture": "#0"}
+			}
+		},
+		{
+			"name": "spike",
+			"from": [7.5, 13, 12.5],
+			"to": [8.5, 16, 13.5],
+			"faces": {
+				"north": {"uv": [15.5, 5.0, 16.0, 6.5], "texture": "#0"},
+				"east": {"uv": [0.0, 9.0, 0.5, 10.5], "texture": "#0"},
+				"south": {"uv": [0.5, 9.0, 1.0, 10.5], "texture": "#0"},
+				"west": {"uv": [1.0, 9.0, 1.5, 10.5], "texture": "#0"},
+				"up": {"uv": [2.5, 10.5, 3.0, 11.0], "texture": "#0"},
+				"down": {"uv": [3.0, 10.5, 3.5, 11.0], "texture": "#0"}
 			}
 		}
 	]

@@ -1,8 +1,8 @@
 {
   "variants": {
-    "facing=north": { "model": "sreversupermod:block/test_module" },
-    "facing=east": { "model": "sreversupermod:block/test_module", "y": 90 },
-    "facing=south": { "model": "sreversupermod:block/test_module", "y": 180 },
-    "facing=west": { "model": "sreversupermod:block/test_module", "y": 270 }
+    "facing=north": { "model": "sreversupermod:block/simple_harming_module" },
+    "facing=east": { "model": "sreversupermod:block/simple_harming_module", "y": 90 },
+    "facing=south": { "model": "sreversupermod:block/simple_harming_module", "y": 180 },
+    "facing=west": { "model": "sreversupermod:block/simple_harming_module", "y": 270 }
   }
 }

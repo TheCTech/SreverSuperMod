@@ -1,0 +1,113 @@
+{
+  "type": "origins:multiple",
+
+  "out_of_breath": {
+    "type": "origins:resource",
+    "min": 0,
+    "max": 600
+  },
+
+  "last_bubble": {
+    "type": "origins:action_over_time",
+    "interval": 20,
+    "condition": {
+      "type": "origins:and",
+      "conditions": [
+        {
+          "type": "origins:air",
+          "comparison": "<=",
+          "compare_to": 22
+        },
+        {
+          "type": "origins:submerged_in",
+          "fluid": "minecraft:water",
+          "inverted": true
+        }
+      ]
+    },
+    "entity_action": {
+      "type": "origins:apply_effect",
+      "effect": {
+        "id": "minecraft:blindness",
+        "duration": 60,
+        "amplifier": 0,
+        "is_ambient": true,
+        "show_particles": false,
+        "show_icon": true
+      }
+    }
+  },
+
+  "breathless": {
+    "type": "origins:action_over_time",
+    "interval": 1,
+    "condition": {
+      "type": "origins:and",
+      "conditions": [
+        {
+          "type": "origins:air",
+          "comparison": "<=",
+          "compare_to": 0
+        },
+        {
+          "type": "origins:submerged_in",
+          "fluid": "minecraft:water",
+          "inverted": true
+        },
+        {
+          "type": "origins:resource",
+          "resource": "sreversupermod:conspiracy_theorist/weak_lungs_out_of_breath",
+          "comparison": "==",
+          "compare_to": 0
+        }
+      ]
+    },
+    "entity_action": {
+      "type": "origins:and",
+      "actions": [
+        {
+          "type": "origins:apply_effect",
+          "effect": {
+            "id": "minecraft:wither",
+            "duration": 200,
+            "amplifier": 0,
+            "is_ambient": true,
+            "show_particles": true,
+            "show_icon": true
+          }
+        },
+        {
+          "type": "origins:set_resource",
+          "resource": "sreversupermod:conspiracy_theorist/weak_lungs_out_of_breath",
+          "value": 200
+        }
+      ]
+    }
+  },
+
+  "recover": {
+    "type": "origins:action_over_time",
+    "interval": 1,
+    "condition": {
+      "type": "origins:resource",
+      "resource": "sreversupermod:conspiracy_theorist/weak_lungs_out_of_breath",
+      "comparison": ">",
+      "compare_to": 0
+    },
+    "entity_action": {
+      "type": "origins:change_resource",
+      "resource": "sreversupermod:conspiracy_theorist/weak_lungs_out_of_breath",
+      "change": -1
+    }
+  },
+
+  "no_sprint": {
+    "type": "origins:prevent_sprinting",
+    "condition": {
+      "type": "origins:resource",
+      "resource": "sreversupermod:conspiracy_theorist/weak_lungs_out_of_breath",
+      "comparison": ">",
+      "compare_to": 0
+    }
+  }
+}

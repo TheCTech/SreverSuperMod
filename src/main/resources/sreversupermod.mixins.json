@@ -12,7 +12,9 @@
     "FakeBlockResyncMixin",
     "TowerClimbMixin",
     "ModuleSpaceMixin",
-    "PigControlMixin"
+    "PigControlMixin",
+    "WeakLungsMaxAirMixin",
+    "WeakLungsSprintDrainMixin"
   ],
   "injectors": {
     "defaultRequire": 1

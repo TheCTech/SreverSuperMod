@@ -18,6 +18,7 @@ import net.ramslayer.sreversupermod.block.tower.power.utils.TowerPower;
 import net.ramslayer.sreversupermod.block.tower.power.utils.TowerPowers;
 import net.ramslayer.sreversupermod.block.tower.power.utils.TowerSettings;
 import net.ramslayer.sreversupermod.block.tower.power.utils.TowerTargetFilter;
+import net.ramslayer.sreversupermod.power.TowerAccess;
 import net.ramslayer.sreversupermod.screen.ModScreenHandlers;
 
 import java.util.Collections;
@@ -147,7 +148,7 @@ public class TowerBaseScreenHandler extends ScreenHandler {
 
     @Override
     public boolean canUse(PlayerEntity player) {
-        return canUse(context, player, ModBlocks.TOWER_BASE);
+        return TowerAccess.canUse(player) && canUse(context, player, ModBlocks.TOWER_BASE);
     }
 
     @Override

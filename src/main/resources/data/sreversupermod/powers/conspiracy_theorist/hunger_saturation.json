@@ -1,0 +1,36 @@
+{
+  "type": "origins:action_on_wake_up",
+  "entity_action": {
+    "type": "origins:choice",
+    "actions": [
+      {
+        "element": {
+          "type": "origins:apply_effect",
+          "effect": {
+            "id": "minecraft:saturation",
+            "duration": 1200,
+            "amplifier": 0,
+            "is_ambient": true,
+            "show_particles": true,
+            "show_icon": false
+          }
+        },
+        "weight": 50
+      },
+      {
+        "element": {
+          "type": "origins:apply_effect",
+          "effect": {
+            "id": "minecraft:hunger",
+            "duration": 6000,
+            "amplifier": 1,
+            "is_ambient": true,
+            "show_particles": true,
+            "show_icon": false
+          }
+        },
+        "weight": 50
+      }
+    ]
+  }
+}
