@@ -14,6 +14,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 import java.util.Set;
+import java.util.UUID;
 
 // Pigs in range attack other mobs like wolves, the target filter picks which mobs they go for (never other pigs)
 public class PigControlPower implements TowerPower {
@@ -25,6 +26,7 @@ public class PigControlPower implements TowerPower {
     @Override
     public void apply(ServerWorld world, TowerBaseBlockEntity base) {
         TowerTargetFilter filter = base.getTargetFilter(TowerPowers.PIG_CONTROL);
+        UUID killCredit = base.getKillCredit(TowerPowers.PIG_CONTROL);
         List<PigEntity> pigs = base.getEntitiesInRange(world, PigEntity.class, PigEntity::isAlive);
         // Pigs that are already controlled stay controlled, new ones fill up the rest
         Collections.shuffle(pigs, new Random(world.getRandom().nextLong()));
@@ -33,12 +35,18 @@ public class PigControlPower implements TowerPower {
             TowerControllable controllable = (TowerControllable) pig;
             controllable.sreversupermod$setControlledUntil(world.getTime() + CONTROL_TICKS);
             controllable.sreversupermod$setTargetFilter(filter);
+            controllable.sreversupermod$setKillCredit(killCredit);
             world.spawnParticles(ParticleTypes.ELECTRIC_SPARK, pig.getX(), pig.getEyeY() + 0.3, pig.getZ(), 3, 0.2, 0.1, 0.2, 0);
         }
     }
 
     @Override
     public boolean usesTargets() {
+        return true;
+    }
+
+    @Override
+    public boolean usesKillCredit() {
         return true;
     }
 

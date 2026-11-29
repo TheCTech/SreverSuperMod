@@ -1,3 +1,797 @@
 {
-  "type": "origins:simple"
+  "type": "origins:multiple",
+  "tower_segment_recipe": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "pattern": [
+        "IWI",
+        " W ",
+        "IWI"
+      ],
+      "key": {
+        "I": {
+          "item": "minecraft:iron_ingot"
+        },
+        "W": {
+          "item": "sreversupermod:wire"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:tower_segment"
+      }
+    }
+  },
+  "advanced_glowing_module_recipe": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "GWG",
+        "GLG",
+        "GCG"
+      ],
+      "key": {
+        "G": {
+          "item": "sreversupermod:glow_powder"
+        },
+        "W": {
+          "item": "sreversupermod:wire"
+        },
+        "L": {
+          "item": "sreversupermod:glowing_module"
+        },
+        "C": {
+          "item": "sreversupermod:circuit_board"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:advanced_glowing_module"
+      }
+    }
+  },
+  "advanced_harming_module_recipe": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "WNW",
+        "CSC",
+        "WOW"
+      ],
+      "key": {
+        "W": {
+          "item": "sreversupermod:wire"
+        },
+        "N": {
+          "item": "minecraft:netherite_ingot"
+        },
+        "C": {
+          "item": "sreversupermod:circuit_board"
+        },
+        "S": {
+          "item": "sreversupermod:simple_harming_module"
+        },
+        "O": {
+          "item": "minecraft:ominous_trial_key"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:advanced_harming_module"
+      }
+    }
+  },
+  "advanced_healing_module_recipe": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "PCO",
+        "CHC",
+        "ONP"
+      ],
+      "key": {
+        "P": {
+          "fabric:type": "fabric:components",
+          "base": {
+            "item": "minecraft:potion"
+          },
+          "components": {
+            "minecraft:potion_contents": {
+              "potion": "minecraft:strong_regeneration"
+            }
+          }
+        },
+        "C": {
+          "item": "sreversupermod:circuit_board"
+        },
+        "O": {
+          "fabric:type": "fabric:components",
+          "base": {
+            "item": "minecraft:potion"
+          },
+          "components": {
+            "minecraft:potion_contents": {
+              "potion": "minecraft:strong_healing"
+            }
+          }
+        },
+        "H": {
+          "item": "sreversupermod:healing_module"
+        },
+        "N": {
+          "item": "minecraft:netherite_ingot"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:advanced_healing_module"
+      }
+    }
+  },
+  "advanced_repair_module_recipe": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "WIW",
+        "ARS",
+        "WIW"
+      ],
+      "key": {
+        "W": {
+          "item": "sreversupermod:wire"
+        },
+        "I": {
+          "item": "minecraft:iron_block"
+        },
+        "A": {
+          "item": "minecraft:anvil"
+        },
+        "R": {
+          "item": "sreversupermod:repair_module"
+        },
+        "S": {
+          "item": "minecraft:smithing_table"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:advanced_repair_module"
+      }
+    }
+  },
+  "advanced_targeting_module_recipe": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "TIX",
+        "I I",
+        "EIN"
+      ],
+      "key": {
+        "T": {
+          "item": "sreversupermod:tag_targeting_module"
+        },
+        "X": {
+          "item": "sreversupermod:negation_targeting_module"
+        },
+        "E": {
+          "item": "sreversupermod:entity_targeting_module"
+        },
+        "N": {
+          "item": "sreversupermod:name_targeting_module"
+        },
+        "I": {
+          "item": "minecraft:iron_nugget"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:advanced_targeting_module"
+      }
+    }
+  },
+  "antenna_recipe": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "A A",
+        "III",
+        " C "
+      ],
+      "key": {
+        "A": {
+          "item": "sreversupermod:antenna_small"
+        },
+        "I": {
+          "item": "minecraft:iron_ingot"
+        },
+        "C": {
+          "item": "sreversupermod:circuit_board"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:antenna"
+      }
+    }
+  },
+  "antenna_big_recipe": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "CAC",
+        "CAC",
+        "CAC"
+      ],
+      "key": {
+        "C": {
+          "item": "sreversupermod:circuit_board"
+        },
+        "A": {
+          "item": "sreversupermod:antenna"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:antenna_big"
+      }
+    }
+  },
+  "antenna_small_recipe": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        " L ",
+        "III",
+        "QWQ"
+      ],
+      "key": {
+        "L": {
+          "item": "minecraft:lightning_rod"
+        },
+        "I": {
+          "item": "minecraft:iron_ingot"
+        },
+        "Q": {
+          "item": "minecraft:quartz"
+        },
+        "W": {
+          "item": "sreversupermod:wire"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:antenna_small"
+      }
+    }
+  },
+  "blank_module_recipe": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shapeless",
+      "category": "misc",
+      "ingredients": [
+        {
+          "item": "minecraft:iron_ingot"
+        },
+        {
+          "item": "minecraft:iron_ingot"
+        },
+        {
+          "item": "sreversupermod:circuit_board"
+        },
+        {
+          "item": "sreversupermod:wire"
+        }
+      ],
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:blank_module"
+      }
+    }
+  },
+  "entity_targeting_module_recipe": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "EST",
+        "GBR",
+        "PCO"
+      ],
+      "key": {
+        "E": {
+          "item": "minecraft:ender_pearl"
+        },
+        "S": {
+          "item": "minecraft:spyglass"
+        },
+        "T": {
+          "item": "minecraft:string"
+        },
+        "G": {
+          "item": "minecraft:gunpowder"
+        },
+        "B": {
+          "item": "sreversupermod:blank_module"
+        },
+        "R": {
+          "item": "minecraft:rotten_flesh"
+        },
+        "P": {
+          "item": "minecraft:spider_eye"
+        },
+        "C": {
+          "item": "sreversupermod:circuit_board"
+        },
+        "O": {
+          "item": "minecraft:bone"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:entity_targeting_module"
+      }
+    }
+  },
+  "glowing_module_recipe": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        " G ",
+        "GBG",
+        " G "
+      ],
+      "key": {
+        "G": {
+          "item": "sreversupermod:glow_powder"
+        },
+        "B": {
+          "item": "sreversupermod:blank_module"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:glowing_module"
+      }
+    }
+  },
+  "healing_module_recipe": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "GWO",
+        "WBW",
+        "OWG"
+      ],
+      "key": {
+        "G": {
+          "item": "minecraft:golden_apple"
+        },
+        "W": {
+          "item": "sreversupermod:wire"
+        },
+        "O": {
+          "item": "minecraft:golden_carrot"
+        },
+        "B": {
+          "item": "sreversupermod:blank_module"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:healing_module"
+      }
+    }
+  },
+  "name_targeting_module_recipe": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "WSW",
+        "NBN",
+        "WCW"
+      ],
+      "key": {
+        "W": {
+          "item": "sreversupermod:wire"
+        },
+        "S": {
+          "item": "minecraft:spyglass"
+        },
+        "N": {
+          "item": "minecraft:name_tag"
+        },
+        "B": {
+          "item": "sreversupermod:blank_module"
+        },
+        "C": {
+          "item": "sreversupermod:circuit_board"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:name_targeting_module"
+      }
+    }
+  },
+  "negation_targeting_module_recipe": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "WRW",
+        "RBR",
+        "WRW"
+      ],
+      "key": {
+        "W": {
+          "item": "sreversupermod:wire"
+        },
+        "R": {
+          "item": "minecraft:redstone_torch"
+        },
+        "B": {
+          "item": "sreversupermod:blank_module"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:negation_targeting_module"
+      }
+    }
+  },
+  "pig_control_module_recipe": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "WCW",
+        "IBI",
+        "WHW"
+      ],
+      "key": {
+        "W": {
+          "item": "sreversupermod:wire"
+        },
+        "C": {
+          "item": "minecraft:carrot_on_a_stick"
+        },
+        "I": {
+          "item": "sreversupermod:circuit_board"
+        },
+        "B": {
+          "item": "sreversupermod:blank_module"
+        },
+        "H": {
+          "item": "minecraft:heart_of_the_sea"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:pig_control_module"
+      }
+    }
+  },
+  "kill_credit_module_recipe": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "WCW",
+        "IBI",
+        "WHW"
+      ],
+      "key": {
+        "W": {
+          "item": "sreversupermod:wire"
+        },
+        "C": {
+          "item": "minecraft:recovery_compass"
+        },
+        "I": {
+          "item": "sreversupermod:circuit_board"
+        },
+        "B": {
+          "item": "sreversupermod:blank_module"
+        },
+        "H": {
+          "item": "minecraft:writable_book"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:kill_credit_module"
+      }
+    }
+  },
+  "repair_module_recipe": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "IRI",
+        "ABS",
+        "IRI"
+      ],
+      "key": {
+        "I": {
+          "item": "minecraft:iron_nugget"
+        },
+        "R": {
+          "item": "minecraft:iron_ingot"
+        },
+        "A": {
+          "item": "minecraft:anvil"
+        },
+        "B": {
+          "item": "sreversupermod:blank_module"
+        },
+        "S": {
+          "item": "minecraft:smithing_table"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:repair_module"
+      }
+    }
+  },
+  "simple_harming_module_recipe": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "CNC",
+        "ABA",
+        "WIW"
+      ],
+      "key": {
+        "C": {
+          "item": "minecraft:crossbow"
+        },
+        "N": {
+          "item": "minecraft:netherite_scrap"
+        },
+        "A": {
+          "item": "minecraft:arrow"
+        },
+        "B": {
+          "item": "sreversupermod:blank_module"
+        },
+        "W": {
+          "item": "minecraft:wind_charge"
+        },
+        "I": {
+          "item": "sreversupermod:circuit_board"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:simple_harming_module"
+      }
+    }
+  },
+  "sophisticated_glowing_module_recipe": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "GCG",
+        "CAC",
+        "GCG"
+      ],
+      "key": {
+        "G": {
+          "item": "sreversupermod:glow_powder"
+        },
+        "C": {
+          "item": "sreversupermod:circuit_board"
+        },
+        "A": {
+          "item": "sreversupermod:advanced_glowing_module"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:sophisticated_glowing_module"
+      }
+    }
+  },
+  "sophisticated_harming_module_recipe": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "NEN",
+        "CAC",
+        "NSN"
+      ],
+      "key": {
+        "N": {
+          "item": "minecraft:netherite_ingot"
+        },
+        "E": {
+          "item": "minecraft:nether_star"
+        },
+        "C": {
+          "item": "sreversupermod:circuit_board"
+        },
+        "A": {
+          "item": "sreversupermod:advanced_harming_module"
+        },
+        "S": {
+          "item": "minecraft:sculk_catalyst"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:sophisticated_harming_module"
+      }
+    }
+  },
+  "sophisticated_healing_module_recipe": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "DED",
+        "CAC",
+        "DTD"
+      ],
+      "key": {
+        "D": {
+          "item": "minecraft:diamond_block"
+        },
+        "E": {
+          "item": "minecraft:enchanted_golden_apple"
+        },
+        "C": {
+          "item": "sreversupermod:circuit_board"
+        },
+        "A": {
+          "item": "sreversupermod:advanced_healing_module"
+        },
+        "T": {
+          "item": "minecraft:totem_of_undying"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:sophisticated_healing_module"
+      }
+    }
+  },
+  "sophisticated_repair_module_recipe": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "WCW",
+        "ADS",
+        "WCW"
+      ],
+      "key": {
+        "W": {
+          "item": "sreversupermod:wire"
+        },
+        "C": {
+          "item": "sreversupermod:circuit_board"
+        },
+        "A": {
+          "item": "minecraft:anvil"
+        },
+        "D": {
+          "item": "sreversupermod:advanced_repair_module"
+        },
+        "S": {
+          "item": "minecraft:smithing_table"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:sophisticated_repair_module"
+      }
+    }
+  },
+  "tag_targeting_module_recipe": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "WSW",
+        "PBP",
+        "WCW"
+      ],
+      "key": {
+        "W": {
+          "item": "sreversupermod:wire"
+        },
+        "S": {
+          "item": "minecraft:spyglass"
+        },
+        "P": {
+          "item": "minecraft:player_head"
+        },
+        "B": {
+          "item": "sreversupermod:blank_module"
+        },
+        "C": {
+          "item": "sreversupermod:circuit_board"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:tag_targeting_module"
+      }
+    }
+  },
+  "tower_base_recipe": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "IRI",
+        "CPC",
+        "SCS"
+      ],
+      "key": {
+        "I": {
+          "item": "minecraft:iron_ingot"
+        },
+        "R": {
+          "item": "minecraft:iron_nugget"
+        },
+        "C": {
+          "item": "sreversupermod:circuit_board"
+        },
+        "P": {
+          "item": "sreversupermod:power_core"
+        },
+        "S": {
+          "item": "minecraft:smooth_stone"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:tower_base"
+      }
+    }
+  }
 }

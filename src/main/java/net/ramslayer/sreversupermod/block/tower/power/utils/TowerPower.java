@@ -19,6 +19,9 @@ public interface TowerPower {
     // Shows the targeting settings in the power edit screen, the power reads them with base.getTargetFilter
     default boolean usesTargets() {return false;}
 
+    // Shows the kill credit switch in the power edit screen, the power gives the credit with TowerKillCredit
+    default boolean usesKillCredit() {return false;}
+
     // Used while no module unlocks targeting, and the list editing starts from once one does (empty targets nothing)
     default TowerTargetFilter getDefaultTargets() {return TowerTargetFilter.EMPTY;}
 

@@ -13,6 +13,7 @@ import net.ramslayer.sreversupermod.SreverSuperMod;
 import net.ramslayer.sreversupermod.block.tower.antenas.BigAntennaBlock;
 import net.ramslayer.sreversupermod.block.tower.antenas.BasicAntennaBlock;
 import net.ramslayer.sreversupermod.block.tower.antenas.SmallAntennaBlock;
+import net.ramslayer.sreversupermod.block.tower.modules.KillCreditModuleBlock;
 import net.ramslayer.sreversupermod.block.tower.modules.PigControlModuleBlock;
 import net.ramslayer.sreversupermod.block.tower.modules.TargetingModuleBlock;
 import net.ramslayer.sreversupermod.block.tower.power.utils.TowerSettings;
@@ -23,6 +24,7 @@ import net.ramslayer.sreversupermod.block.tower.power.utils.TowerPowers;
 import net.ramslayer.sreversupermod.block.tower.modules.GlowingModuleBlock;
 import net.ramslayer.sreversupermod.block.tower.TowerSegmentBlock;
 import net.ramslayer.sreversupermod.block.tower.TowerBaseBlock;
+import net.ramslayer.sreversupermod.block.tower.TowerChunkLoader;
 import net.ramslayer.sreversupermod.block.tower.abstracts.TowerBlock;
 
 import java.util.Set;
@@ -56,6 +58,7 @@ public class ModBlocks {
     public static final Block SOPHISTICATED_REPAIR_MODULE = registerBlock("sophisticated_repair_module", new RepairModuleBlock(towerSettings().nonOpaque(),
             TowerPowers.SOPHISTICATED_REPAIR, Set.of(SreverSuperMod.id("repair_module"), SreverSuperMod.id("advanced_repair_module"))));
     public static final Block PIG_CONTROL_MODULE = registerBlock("pig_control_module", new PigControlModuleBlock(towerSettings().nonOpaque()));
+    public static final Block KILL_CREDIT_MODULE = registerBlock("kill_credit_module", new KillCreditModuleBlock(towerSettings().nonOpaque()));
     public static final Block NAME_TARGETING_MODULE = registerBlock("name_targeting_module", new TargetingModuleBlock(towerSettings().nonOpaque(), TowerSettings.NAME_TARGETING));
     public static final Block TAG_TARGETING_MODULE = registerBlock("tag_targeting_module", new TargetingModuleBlock(towerSettings().nonOpaque(), TowerSettings.TAG_TARGETING));
     public static final Block ENTITY_TARGETING_MODULE = registerBlock("entity_targeting_module", new TargetingModuleBlock(towerSettings().nonOpaque(), TowerSettings.ENTITY_TARGETING));
@@ -84,6 +87,7 @@ public class ModBlocks {
     public static void registerModBlocks() {
         SreverSuperMod.LOGGER.info("Registering blocks");
         TowerBlock.register();
+        TowerChunkLoader.register();
 
 //        ItemGroupEvents.modifyEntriesEvent(ItemGroups.BUILDING_BLOCKS).register(entries -> {
 //            entries.add(ModBlocks.TOWER_SEGMENT);

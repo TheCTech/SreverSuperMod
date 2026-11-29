@@ -6,6 +6,7 @@ import net.minecraft.item.PickaxeItem;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.util.Identifier;
+import net.minecraft.util.Rarity;
 import net.ramslayer.sreversupermod.SreverSuperMod;
 import net.ramslayer.sreversupermod.item.potatohoe.PotatoHoeItem;
 import net.ramslayer.sreversupermod.item.scrap.ScrapItem;
@@ -34,8 +35,10 @@ public class ModItems {
     public static final Item BATTERY = registerItem("battery", new Item(new Item.Settings()));
     public static final Item WIRE = registerItem("wire", new Item(new Item.Settings()));
     public static final Item CIRCUIT_BOARD = registerItem("circuit_board", new Item(new Item.Settings()));
-    public static final Item REINFORCEMENT_KIT = registerItem("reinforcement_kit", new Item(new Item.Settings()));
-    public static final Item POWER_CORE = registerItem("power_core", new Item(new Item.Settings()));
+    public static final Item REINFORCEMENT_KIT = registerItem("reinforcement_kit", new Item(new Item.Settings().rarity(Rarity.EPIC)));
+    public static final Item POWER_CORE = registerItem("power_core", new Item(new Item.Settings().rarity(Rarity.EPIC)));
+    public static final Item GLOW_POWDER = registerItem("glow_powder", new Item(new Item.Settings()));
+    public static final Item BLANK_MODULE = registerItem("blank_module", new Item(new Item.Settings()));
 
     public static final Item ALUMINIUM_FOIL = registerItem("aluminium_foil", new AluminiumFoilItem(new Item.Settings().maxCount(16)));
     public static final Item TIN_FOIL_HAT = registerItem("tin_foil_hat", new TinFoilHatItem(new Item.Settings().maxDamage(32)));

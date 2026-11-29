@@ -41,6 +41,15 @@ public class TowerBaseBlock extends TowerBlock implements BlockEntityProvider {
         }
     }
 
+    // Lets the tower's chunk unload again once the base is gone (broken, collapsed or replaced)
+    @Override
+    protected void onStateReplaced(BlockState state, World world, BlockPos pos, BlockState newState, boolean moved) {
+        if (!state.isOf(newState.getBlock()) && world instanceof ServerWorld serverWorld) {
+            TowerChunkLoader.release(serverWorld, pos);
+        }
+        super.onStateReplaced(state, world, pos, newState, moved);
+    }
+
     @Override
     protected ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, BlockHitResult hit) {
         if (!canEdit(world, pos, player)) {

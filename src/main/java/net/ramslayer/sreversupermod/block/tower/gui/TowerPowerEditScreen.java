@@ -7,6 +7,7 @@ import net.minecraft.registry.Registries;
 import net.ramslayer.sreversupermod.block.tower.abstracts.TowerModuleBlock;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.gui.tooltip.Tooltip;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.client.gui.widget.TextFieldWidget;
 import net.minecraft.screen.ScreenTexts;
@@ -40,6 +41,9 @@ public class TowerPowerEditScreen extends Screen {
     private static final int MARGIN = 8;
     private static final int TITLE_Y = 6;
     private static final int ACTIVE_Y = 20;
+    // Kill credit switch under the Active one, it pushes everything below it down
+    private static final int KILL_CREDIT_Y = 44;
+    private static final int KILL_CREDIT_ROW_HEIGHT = 24;
     private static final int TARGETING_Y = 46;
     private static final int INPUT_Y = 58;
     private static final int HINT_Y = 82;
@@ -63,13 +67,16 @@ public class TowerPowerEditScreen extends Screen {
     private final TowerBaseScreenHandler handler;
     private final Identifier power;
     private final boolean usesTargets;
+    private final boolean usesKillCredit;
     private final Set<EntityType<?>> alwaysExcluded;
     private final boolean targetingUnlocked;
     // Lists by name with their swatch color, empty for powers with one list
     private final Map<String, Integer> colorLists;
     // The target list being edited, the power's id or power/<color>
     private Identifier listKey;
-    // Moves the target list down to make room for the swatches
+    // Moves everything under the Active switch down to make room for the kill credit switch
+    private final int top;
+    // Moves the target list down to make room for the kill credit switch and the swatches
     private final int offset;
     private int x;
     private int y;
@@ -86,11 +93,13 @@ public class TowerPowerEditScreen extends Screen {
         this.power = power;
         TowerPower towerPower = TowerPowers.get(power);
         this.usesTargets = towerPower != null && towerPower.usesTargets();
+        this.usesKillCredit = towerPower != null && towerPower.usesKillCredit();
         this.alwaysExcluded = towerPower != null ? towerPower.getAlwaysExcluded() : Set.of();
         this.targetingUnlocked = TowerSettings.isTargetingUnlocked(handler::isSettingUnlocked);
         this.colorLists = towerPower != null ? towerPower.getColorLists() : Map.of();
         this.listKey = colorLists.isEmpty() ? power : TowerPowers.listKey(power, colorLists.keySet().iterator().next());
-        this.offset = colorLists.isEmpty() ? 0 : SWATCH_ROW_HEIGHT;
+        this.top = usesKillCredit ? KILL_CREDIT_ROW_HEIGHT : 0;
+        this.offset = top + (colorLists.isEmpty() ? 0 : SWATCH_ROW_HEIGHT);
     }
 
     private int panelHeight() {
@@ -108,6 +117,9 @@ public class TowerPowerEditScreen extends Screen {
                 })
                 .dimensions(x + MARGIN, y + ACTIVE_Y, fullWidth, BUTTON_HEIGHT)
                 .build());
+        if (usesKillCredit) {
+            initKillCredit(fullWidth);
+        }
         if (usesTargets) {
             initTargets(fullWidth);
         }
@@ -143,6 +155,30 @@ public class TowerPowerEditScreen extends Screen {
         if (targetingUnlocked) {
             setInitialFocus(input);
         }
+    }
+
+    // Grayed out at off until a Kill Credit Module is on the tower
+    private void initKillCredit(int fullWidth) {
+        boolean unlocked = handler.isSettingUnlocked(TowerSettings.KILL_CREDIT);
+        ButtonWidget button = addDrawableChild(ButtonWidget.builder(killCreditText(), b -> {
+                    handler.setKillCreditLocally(power, !handler.isKillCreditOn(power));
+                    client.interactionManager.clickButton(handler.syncId,
+                            TowerBaseScreenHandler.killCreditButton(handler.getAvailablePowers().indexOf(power)));
+                    b.setMessage(killCreditText());
+                })
+                .dimensions(x + MARGIN, y + KILL_CREDIT_Y, fullWidth, BUTTON_HEIGHT)
+                .build());
+        button.active = unlocked;
+        // Only says why it's grayed out, no tooltip once the module is there
+        if (!unlocked) {
+            button.setTooltip(Tooltip.of(Text.translatable("container.sreversupermod.tower_power.kill_credit.locked")));
+        }
+    }
+
+    private Text killCreditText() {
+        boolean on = handler.isKillCreditOn(power);
+        return Text.translatable("container.sreversupermod.tower_power.kill_credit",
+                Text.literal(on ? "ON" : "OFF").formatted(on ? Formatting.GREEN : Formatting.RED));
     }
 
     private Text activeText() {
@@ -254,7 +290,7 @@ public class TowerPowerEditScreen extends Screen {
         context.drawText(textRenderer, title, x + MARGIN, y + TITLE_Y, TITLE_COLOR, false);
         if (!usesTargets) {
             context.drawText(textRenderer, Text.translatable("container.sreversupermod.tower_power.no_settings"),
-                    x + MARGIN, y + TARGETING_Y, TEXT_COLOR, false);
+                    x + MARGIN, y + top + TARGETING_Y, TEXT_COLOR, false);
             return;
         }
         renderTargeting(context, mouseX, mouseY);
@@ -262,10 +298,10 @@ public class TowerPowerEditScreen extends Screen {
 
     private void renderTargeting(DrawContext context, int mouseX, int mouseY) {
         context.drawText(textRenderer, Text.translatable("container.sreversupermod.tower_power.targeting"),
-                x + MARGIN, y + TARGETING_Y, targetingUnlocked ? TEXT_COLOR : LOCKED_COLOR, false);
+                x + MARGIN, y + top + TARGETING_Y, targetingUnlocked ? TEXT_COLOR : LOCKED_COLOR, false);
         int iconWidth = textRenderer.getWidth(INFO_ICON);
         int iconX = x + PANEL_WIDTH - MARGIN - iconWidth;
-        int iconY = y + TARGETING_Y;
+        int iconY = y + top + TARGETING_Y;
         context.drawText(textRenderer, INFO_ICON, iconX, iconY, targetingUnlocked ? TITLE_COLOR : ERROR_COLOR, false);
         if (!targetingUnlocked) {
             Text noModule = Text.translatable("container.sreversupermod.tower_power.no_module");
@@ -300,7 +336,7 @@ public class TowerPowerEditScreen extends Screen {
         int i = 0;
         for (Map.Entry<String, Integer> list : colorLists.entrySet()) {
             int swatchX = swatchX(i++);
-            int swatchY = y + SWATCH_Y;
+            int swatchY = y + top + SWATCH_Y;
             boolean selected = TowerPowers.listKey(power, list.getKey()).equals(listKey);
             context.fill(swatchX, swatchY, swatchX + SWATCH_SIZE, swatchY + SWATCH_SIZE, selected ? SELECTED_COLOR : SWATCH_BORDER_COLOR);
             context.fill(swatchX + 1, swatchY + 1, swatchX + SWATCH_SIZE - 1, swatchY + SWATCH_SIZE - 1, 0xFF000000 | list.getValue());
@@ -324,7 +360,7 @@ public class TowerPowerEditScreen extends Screen {
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
         int i = 0;
         for (String list : colorLists.keySet()) {
-            if (isOver(mouseX, mouseY, swatchX(i++), y + SWATCH_Y)) {
+            if (isOver(mouseX, mouseY, swatchX(i++), y + top + SWATCH_Y)) {
                 listKey = TowerPowers.listKey(power, list);
                 scroll = 0;
                 error = null;

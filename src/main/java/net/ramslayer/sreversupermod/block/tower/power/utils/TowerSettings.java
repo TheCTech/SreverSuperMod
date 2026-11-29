@@ -16,6 +16,9 @@ public class TowerSettings {
     // ! (not) entries, on top of the others
     public static final Identifier NEGATION = SreverSuperMod.id("negation");
 
+    // The tower owner gets the kills of the powers that have it switched on
+    public static final Identifier KILL_CREDIT = SreverSuperMod.id("kill_credit");
+
     public static final Set<Identifier> TARGETING = Set.of(NAME_TARGETING, TAG_TARGETING, ENTITY_TARGETING);
     // Everything shown in the targeting section's module list
     public static final Set<Identifier> ALL_TARGETING = Set.of(NAME_TARGETING, TAG_TARGETING, ENTITY_TARGETING, NEGATION);
@@ -26,7 +29,7 @@ public class TowerSettings {
     }
 
     // Order settings are listed in (module tooltips), unknown ones go last
-    private static final List<Identifier> ORDER = List.of(ENTITY_TARGETING, TAG_TARGETING, NAME_TARGETING, NEGATION);
+    private static final List<Identifier> ORDER = List.of(ENTITY_TARGETING, TAG_TARGETING, NAME_TARGETING, NEGATION, KILL_CREDIT);
 
     public static int sortIndex(Identifier setting) {
         int index = ORDER.indexOf(setting);

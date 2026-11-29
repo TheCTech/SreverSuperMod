@@ -40,6 +40,9 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.util.UserCache;
+import com.mojang.authlib.GameProfile;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
@@ -66,7 +69,7 @@ import java.util.function.Predicate;
 public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenHandlerFactory<TowerBaseScreenHandler.Data> {
     private static final int TICK_INTERVAL = 20;
     private static final int BASE_RANGE = 0;
-    private static final double RANGE_VERTICAL_CAP = 16;
+    private static final double RANGE_VERTICAL_CAP = 32;
     private static final int RESCAN_INTERVAL = 200;
 
     private int tickCounter;
@@ -106,6 +109,8 @@ public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenH
     // Saved
     private final Set<Identifier> selectedPowers = new LinkedHashSet<>();
     private final Map<Identifier, TowerTargetFilter> targetFilters = new HashMap<>();
+    // Powers with kill credit switched off, it is on by default once a module unlocks it
+    private final Set<Identifier> killCreditOff = new HashSet<>();
     // Range outline particles, toggled in the menu
     private boolean showRange = true;
 
@@ -320,6 +325,11 @@ public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenH
         // Without a targeting module the edited lists are dropped, so a new module starts from the defaults
         if (!TowerSettings.isTargetingUnlocked(unlockedSettings::contains) && !targetFilters.isEmpty()) {
             targetFilters.clear();
+            markDirty();
+        }
+        // Without the kill credit module the switches go back to on for the next one
+        if (!unlockedSettings.contains(TowerSettings.KILL_CREDIT) && !killCreditOff.isEmpty()) {
+            killCreditOff.clear();
             markDirty();
         }
         // Entries whose module is gone (names, tags, mobs, !) are dropped
@@ -649,9 +659,49 @@ public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenH
         markDirty();
     }
 
+    public boolean isKillCreditOn(Identifier power) {
+        TowerPower towerPower = TowerPowers.get(power);
+        return towerPower != null && towerPower.usesKillCredit() && isSettingUnlocked(TowerSettings.KILL_CREDIT) && !killCreditOff.contains(power);
+    }
+
+    public void setKillCreditOn(Identifier power, boolean on) {
+        if (on ? killCreditOff.remove(power) : killCreditOff.add(power)) {
+            markDirty();
+        }
+    }
+
+    // Who gets the power's kills, null if kill credit is off or the tower has no owner (TowerKillCredit skips offline owners)
+    @Nullable public UUID getKillCredit(Identifier power) {
+        return isKillCreditOn(power) ? owner : null;
+    }
+
     @Override
     public Text getDisplayName() {
-        return Text.translatable("container.sreversupermod.tower_base");
+        String ownerName = getOwnerName();
+        if (ownerName == null) {
+            return Text.translatable("container.sreversupermod.tower_base.rogue");
+        }
+        return Text.translatable("container.sreversupermod.tower_base", ownerName);
+    }
+
+    // Online player first, then the server's name cache for offline owners
+    @Nullable private String getOwnerName() {
+        if (owner == null || world == null || world.getServer() == null) {
+            return null;
+        }
+        MinecraftServer server = world.getServer();
+        ServerPlayerEntity online = server.getPlayerManager().getPlayer(owner);
+        if (online != null) {
+            return online.getGameProfile().getName();
+        }
+        UserCache cache = server.getUserCache();
+        if (cache != null) {
+            Optional<GameProfile> profile = cache.getByUuid(owner);
+            if (profile.isPresent()) {
+                return profile.get().getName();
+            }
+        }
+        return null;
     }
 
     @Override
@@ -668,7 +718,8 @@ public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenH
         List<Identifier> available = new ArrayList<>(availablePowers);
         available.sort(Identifier::compareTo);
         return new TowerBaseScreenHandler.Data(pos, available, List.copyOf(selectedPowers), Map.copyOf(targetFilters),
-                List.copyOf(unlockedSettings), activeModules.values().stream().map(TowerModuleBlock::getId).distinct().toList());
+                List.copyOf(unlockedSettings), activeModules.values().stream().map(TowerModuleBlock::getId).distinct().toList(),
+                List.copyOf(killCreditOff));
     }
 
     @Override
@@ -692,6 +743,11 @@ public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenH
         NbtCompound filters = new NbtCompound();
         targetFilters.forEach((power, filter) -> filters.put(power.toString(), filter.toNbt()));
         nbt.put("target_filters", filters);
+        NbtList noCredit = new NbtList();
+        for (Identifier power : killCreditOff) {
+            noCredit.add(NbtString.of(power.toString()));
+        }
+        nbt.put("kill_credit_off", noCredit);
         nbt.putBoolean("show_range", showRange);
         nbt.putInt("damage", damage);
         nbt.putInt("collapse_ticks", collapseTicks);
@@ -707,6 +763,14 @@ public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenH
             Identifier power = Identifier.tryParse(powers.getString(i));
             if (power != null) {
                 selectedPowers.add(power);
+            }
+        }
+        killCreditOff.clear();
+        NbtList noCredit = nbt.getList("kill_credit_off", NbtElement.STRING_TYPE);
+        for (int i = 0; i < noCredit.size(); i++) {
+            Identifier power = Identifier.tryParse(noCredit.getString(i));
+            if (power != null) {
+                killCreditOff.add(power);
             }
         }
         showRange = !nbt.contains("show_range") || nbt.getBoolean("show_range");
