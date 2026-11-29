@@ -14,7 +14,9 @@
     "ModuleSpaceMixin",
     "PigControlMixin",
     "WeakLungsMaxAirMixin",
-    "WeakLungsSprintDrainMixin"
+    "WeakLungsSprintDrainMixin",
+    "TinFoilHatItemEntityMixin",
+    "GlowColorMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -2,11 +2,15 @@ package net.ramslayer.sreversupermod;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
+import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.screen.ingame.HandledScreens;
 import net.minecraft.client.render.RenderLayer;
 import net.ramslayer.sreversupermod.block.ModBlocks;
+import net.ramslayer.sreversupermod.block.tower.abstracts.TowerBlock;
 import net.ramslayer.sreversupermod.block.tower.gui.TowerBaseScreen;
+import net.ramslayer.sreversupermod.block.tower.power.glow.GlowColorsClient;
 import net.ramslayer.sreversupermod.item.potatohoe.PotatoHoeClient;
+import net.ramslayer.sreversupermod.power.TowerAccess;
 import net.ramslayer.sreversupermod.screen.ModScreenHandlers;
 
 public class SreverSuperModClient implements ClientModInitializer {
@@ -17,5 +21,11 @@ public class SreverSuperModClient implements ClientModInitializer {
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.TOWER_SEGMENT, RenderLayer.getCutout());
 
         HandledScreens.register(ModScreenHandlers.TOWER_BASE, TowerBaseScreen::new);
+        GlowColorsClient.register();
+
+        TowerBlock.setViewerHasAccess(() -> {
+            var player = MinecraftClient.getInstance().player;
+            return player != null && TowerAccess.hasPower(player);
+        });
     }
 }

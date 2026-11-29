@@ -13,6 +13,7 @@ import net.minecraft.screen.ScreenHandlerContext;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
 import net.ramslayer.sreversupermod.block.ModBlocks;
+import net.ramslayer.sreversupermod.block.tower.abstracts.TowerBlock;
 import net.ramslayer.sreversupermod.block.tower.TowerBaseBlockEntity;
 import net.ramslayer.sreversupermod.block.tower.power.utils.TowerPower;
 import net.ramslayer.sreversupermod.block.tower.power.utils.TowerPowers;
@@ -30,9 +31,12 @@ import java.util.Set;
 
 // Slotless menu of the tower base, used to pick which of the available tower powers are active
 public class TowerBaseScreenHandler extends ScreenHandler {
+    // onButtonClick id of the range outline toggle, power toggles use their index
+    public static final int TOGGLE_RANGE_BUTTON = -1;
+
     private final BlockPos pos;
     private final ScreenHandlerContext context;
-    // Range and height, kept in sync by the server
+    // Range, height and whether the range outline is shown, kept in sync by the server
     private final PropertyDelegate properties;
     // Copies of the tower's state at the time the menu was opened
     private final List<Identifier> availablePowers;
@@ -43,7 +47,7 @@ public class TowerBaseScreenHandler extends ScreenHandler {
 
     // Client
     public TowerBaseScreenHandler(int syncId, PlayerInventory inventory, Data data) {
-        this(syncId, data, ScreenHandlerContext.EMPTY, new ArrayPropertyDelegate(2));
+        this(syncId, data, ScreenHandlerContext.EMPTY, new ArrayPropertyDelegate(5));
     }
 
     // Server
@@ -70,6 +74,18 @@ public class TowerBaseScreenHandler extends ScreenHandler {
 
     public int getHeight() {
         return properties.get(1);
+    }
+
+    public int getHealth() {
+        return properties.get(3);
+    }
+
+    public int getMaxHealth() {
+        return properties.get(4);
+    }
+
+    public boolean isRangeShown() {
+        return properties.get(2) != 0;
     }
 
     public List<Identifier> getAvailablePowers() {
@@ -101,8 +117,8 @@ public class TowerBaseScreenHandler extends ScreenHandler {
     }
 
     public TowerTargetFilter getTargetFilter(Identifier power) {
-        TowerPower towerPower = TowerPowers.get(power);
-        TowerTargetFilter defaults = towerPower != null ? towerPower.getDefaultTargets() : TowerTargetFilter.EMPTY;
+        TowerPower towerPower = TowerPowers.get(TowerPowers.owner(power));
+        TowerTargetFilter defaults = towerPower != null ? towerPower.getDefaultTargets(power) : TowerTargetFilter.EMPTY;
         if (!TowerSettings.isTargetingUnlocked(this::isSettingUnlocked)) {
             return defaults;
         }
@@ -114,23 +130,33 @@ public class TowerBaseScreenHandler extends ScreenHandler {
         targetFilters.put(power, filter);
     }
 
-    public void applyTargetFilter(Identifier power, TowerTargetFilter filter) {
+    // key is the power's id, or power/<list> for one of its color lists
+    public void applyTargetFilter(Identifier key, TowerTargetFilter filter) {
+        Identifier power = TowerPowers.owner(key);
         TowerPower towerPower = TowerPowers.get(power);
-        if (!availablePowers.contains(power) || towerPower == null || !towerPower.usesTargets() || !filter.isValid()
+        if (!TowerPowers.isListKey(key) || !availablePowers.contains(power) || towerPower == null || !towerPower.usesTargets() || !filter.isValid()
                 || filter.namesAny(towerPower.getAlwaysExcluded())) {
             return;
         }
         context.run((world, blockPos) -> {
             if (world.getBlockEntity(blockPos) instanceof TowerBaseBlockEntity base && TowerSettings.isTargetingUnlocked(base::isSettingUnlocked)
                     && filter.isAllowed(base::isSettingUnlocked)) {
-                base.setTargetFilter(power, filter);
-                setTargetFilterLocally(power, filter);
+                base.setTargetFilter(key, filter);
+                setTargetFilterLocally(key, filter);
             }
         });
     }
 
     @Override
     public boolean onButtonClick(PlayerEntity player, int id) {
+        if (id == TOGGLE_RANGE_BUTTON) {
+            context.run((world, blockPos) -> {
+                if (world.getBlockEntity(blockPos) instanceof TowerBaseBlockEntity base) {
+                    base.setRangeShown(!base.isRangeShown());
+                }
+            });
+            return true;
+        }
         if (id < 0 || id >= availablePowers.size()) {
             return false;
         }
@@ -148,7 +174,8 @@ public class TowerBaseScreenHandler extends ScreenHandler {
 
     @Override
     public boolean canUse(PlayerEntity player) {
-        return TowerAccess.canUse(player) && canUse(context, player, ModBlocks.TOWER_BASE);
+        return TowerAccess.canUse(player) && canUse(context, player, ModBlocks.TOWER_BASE)
+                && context.get((world, pos) -> TowerBlock.canEdit(world, pos, player), true);
     }
 
     @Override

@@ -39,9 +39,10 @@ public class TowerAccess {
     }
 
     public static boolean canUse(PlayerEntity player) {
-        if (player.isCreative()) {
-            return true;
-        }
+        return player.isCreative() || hasPower(player);
+    }
+
+    public static boolean hasPower(PlayerEntity player) {
         PowerHolderComponent component = PowerHolderComponent.getNullable(player);
         if (component == null) {
             return false;

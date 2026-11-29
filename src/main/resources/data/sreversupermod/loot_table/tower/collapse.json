@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "sreversupermod:metal_scrap",
+          "weight": 50
+        },
+        {
+          "type": "minecraft:item",
+          "name": "sreversupermod:rich_metal_scrap",
+          "weight": 20
+        },
+        {
+          "type": "minecraft:item",
+          "name": "sreversupermod:government_grade_metal_scrap",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 26
+        }
+      ]
+    }
+  ]
+}

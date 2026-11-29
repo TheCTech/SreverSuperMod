@@ -23,6 +23,7 @@ import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 // Settings are always shown, but stay grayed out at their default until a module on the tower unlocks them
@@ -51,7 +52,12 @@ public class TowerPowerEditScreen extends Screen {
     private static final int SPACING = 2;
     // Hovering it lists the modules that unlock the setting
     private static final String INFO_ICON = "ⓘ";
-    private static final int DONE_Y = PANEL_HEIGHT - MARGIN - BUTTON_HEIGHT;
+    // Color swatches of powers with several target lists, under the Targeting line
+    private static final int SWATCH_Y = 58;
+    private static final int SWATCH_SIZE = 12;
+    private static final int SWATCH_ROW_HEIGHT = 16;
+    private static final int SELECTED_COLOR = 0xFFFFFFFF;
+    private static final int SWATCH_BORDER_COLOR = 0xFF000000;
 
     private final TowerBaseScreen parent;
     private final TowerBaseScreenHandler handler;
@@ -59,6 +65,12 @@ public class TowerPowerEditScreen extends Screen {
     private final boolean usesTargets;
     private final Set<EntityType<?>> alwaysExcluded;
     private final boolean targetingUnlocked;
+    // Lists by name with their swatch color, empty for powers with one list
+    private final Map<String, Integer> colorLists;
+    // The target list being edited, the power's id or power/<color>
+    private Identifier listKey;
+    // Moves the target list down to make room for the swatches
+    private final int offset;
     private int x;
     private int y;
     private int scroll;
@@ -76,12 +88,19 @@ public class TowerPowerEditScreen extends Screen {
         this.usesTargets = towerPower != null && towerPower.usesTargets();
         this.alwaysExcluded = towerPower != null ? towerPower.getAlwaysExcluded() : Set.of();
         this.targetingUnlocked = TowerSettings.isTargetingUnlocked(handler::isSettingUnlocked);
+        this.colorLists = towerPower != null ? towerPower.getColorLists() : Map.of();
+        this.listKey = colorLists.isEmpty() ? power : TowerPowers.listKey(power, colorLists.keySet().iterator().next());
+        this.offset = colorLists.isEmpty() ? 0 : SWATCH_ROW_HEIGHT;
+    }
+
+    private int panelHeight() {
+        return PANEL_HEIGHT + offset;
     }
 
     @Override
     protected void init() {
         x = (width - PANEL_WIDTH) / 2;
-        y = (height - PANEL_HEIGHT) / 2;
+        y = (height - panelHeight()) / 2;
         int fullWidth = PANEL_WIDTH - 2 * MARGIN;
         addDrawableChild(ButtonWidget.builder(activeText(), button -> {
                     parent.togglePower(handler.getAvailablePowers().indexOf(power), power);
@@ -93,14 +112,14 @@ public class TowerPowerEditScreen extends Screen {
             initTargets(fullWidth);
         }
         addDrawableChild(ButtonWidget.builder(ScreenTexts.DONE, button -> close())
-                .dimensions(x + MARGIN, y + DONE_Y, fullWidth, BUTTON_HEIGHT)
+                .dimensions(x + MARGIN, y + panelHeight() - MARGIN - BUTTON_HEIGHT, fullWidth, BUTTON_HEIGHT)
                 .build());
     }
 
     private void initTargets(int fullWidth) {
         int inputWidth = fullWidth - ADD_BUTTON_WIDTH - SPACING;
         String text = input != null ? input.getText() : "";
-        input = new TextFieldWidget(textRenderer, x + MARGIN, y + INPUT_Y, inputWidth, BUTTON_HEIGHT,
+        input = new TextFieldWidget(textRenderer, x + MARGIN, y + INPUT_Y + offset, inputWidth, BUTTON_HEIGHT,
                 Text.translatable("container.sreversupermod.tower_power.input"));
         input.setMaxLength(64);
         input.setText(text);
@@ -108,16 +127,16 @@ public class TowerPowerEditScreen extends Screen {
         input.active = targetingUnlocked;
         addDrawableChild(input);
         ButtonWidget add = addDrawableChild(ButtonWidget.builder(Text.translatable("container.sreversupermod.tower_power.add"), button -> addEntry())
-                .dimensions(x + MARGIN + inputWidth + SPACING, y + INPUT_Y, ADD_BUTTON_WIDTH, BUTTON_HEIGHT)
+                .dimensions(x + MARGIN + inputWidth + SPACING, y + INPUT_Y + offset, ADD_BUTTON_WIDTH, BUTTON_HEIGHT)
                 .build());
         add.active = targetingUnlocked;
 
-        List<String> entries = handler.getTargetFilter(power).entries();
+        List<String> entries = handler.getTargetFilter(listKey).entries();
         scroll = MathHelper.clamp(scroll, 0, Math.max(0, entries.size() - VISIBLE_ENTRIES));
         for (int i = 0; i < Math.min(VISIBLE_ENTRIES, entries.size() - scroll); i++) {
             String entry = entries.get(scroll + i);
             ButtonWidget remove = addDrawableChild(ButtonWidget.builder(Text.literal("x"), button -> removeEntry(entry))
-                    .dimensions(x + PANEL_WIDTH - MARGIN - REMOVE_BUTTON_SIZE, y + LIST_TOP + i * ENTRY_HEIGHT, REMOVE_BUTTON_SIZE, REMOVE_BUTTON_SIZE)
+                    .dimensions(x + PANEL_WIDTH - MARGIN - REMOVE_BUTTON_SIZE, y + LIST_TOP + offset + i * ENTRY_HEIGHT, REMOVE_BUTTON_SIZE, REMOVE_BUTTON_SIZE)
                     .build());
             remove.active = targetingUnlocked;
         }
@@ -136,7 +155,7 @@ public class TowerPowerEditScreen extends Screen {
         if (!targetingUnlocked || input == null || input.getText().isBlank()) {
             return;
         }
-        List<String> entries = new ArrayList<>(handler.getTargetFilter(power).entries());
+        List<String> entries = new ArrayList<>(handler.getTargetFilter(listKey).entries());
         String entry = TowerTargetFilter.normalize(input.getText());
         if (entry == null) {
             error = Text.translatable(TowerTargetFilter.isUntargetableMob(input.getText())
@@ -191,15 +210,15 @@ public class TowerPowerEditScreen extends Screen {
         if (!targetingUnlocked) {
             return;
         }
-        List<String> entries = new ArrayList<>(handler.getTargetFilter(power).entries());
+        List<String> entries = new ArrayList<>(handler.getTargetFilter(listKey).entries());
         entries.remove(entry);
         send(new TowerTargetFilter(entries));
     }
 
 
     private void send(TowerTargetFilter filter) {
-        handler.setTargetFilterLocally(power, filter);
-        ClientPlayNetworking.send(new TowerTargetFilterPayload(power, filter));
+        handler.setTargetFilterLocally(listKey, filter);
+        ClientPlayNetworking.send(new TowerTargetFilterPayload(listKey, filter));
         clearAndInit();
     }
 
@@ -225,8 +244,8 @@ public class TowerPowerEditScreen extends Screen {
     @Override
     public void renderBackground(DrawContext context, int mouseX, int mouseY, float delta) {
         super.renderBackground(context, mouseX, mouseY, delta);
-        context.fill(x, y, x + PANEL_WIDTH, y + PANEL_HEIGHT, BACKGROUND_COLOR);
-        context.drawBorder(x, y, PANEL_WIDTH, PANEL_HEIGHT, BORDER_COLOR);
+        context.fill(x, y, x + PANEL_WIDTH, y + panelHeight(), BACKGROUND_COLOR);
+        context.drawBorder(x, y, PANEL_WIDTH, panelHeight(), BORDER_COLOR);
     }
 
     @Override
@@ -253,14 +272,15 @@ public class TowerPowerEditScreen extends Screen {
             context.drawText(textRenderer, noModule, iconX - SPACING - textRenderer.getWidth(noModule), iconY, ERROR_COLOR, false);
         }
 
+        renderSwatches(context, mouseX, mouseY);
         if (targetingUnlocked) {
             context.drawText(textRenderer, error != null ? error : hintText(),
-                    x + MARGIN, y + HINT_Y, error != null ? ERROR_COLOR : TEXT_COLOR, false);
+                    x + MARGIN, y + HINT_Y + offset, error != null ? ERROR_COLOR : TEXT_COLOR, false);
         }
-        List<String> entries = handler.getTargetFilter(power).entries();
+        List<String> entries = handler.getTargetFilter(listKey).entries();
         if (entries.stream().noneMatch(entry -> !entry.startsWith("!"))) {
             context.drawText(textRenderer, Text.translatable("container.sreversupermod.tower_power.no_targets"),
-                    x + MARGIN, y + LIST_TOP + Math.min(VISIBLE_ENTRIES, entries.size()) * ENTRY_HEIGHT + 2,
+                    x + MARGIN, y + LIST_TOP + offset + Math.min(VISIBLE_ENTRIES, entries.size()) * ENTRY_HEIGHT + 2,
                     targetingUnlocked ? TEXT_COLOR : LOCKED_COLOR, false);
         }
         int textWidth = PANEL_WIDTH - 2 * MARGIN - REMOVE_BUTTON_SIZE - SPACING;
@@ -268,12 +288,51 @@ public class TowerPowerEditScreen extends Screen {
             String entry = entries.get(scroll + i);
             int color = !targetingUnlocked ? LOCKED_COLOR : entry.startsWith("!") ? ERROR_COLOR : TITLE_COLOR;
             context.drawText(textRenderer, textRenderer.trimToWidth(entry, textWidth),
-                    x + MARGIN, y + LIST_TOP + i * ENTRY_HEIGHT + 2, color, false);
+                    x + MARGIN, y + LIST_TOP + offset + i * ENTRY_HEIGHT + 2, color, false);
         }
 
         if (mouseX >= iconX && mouseX < iconX + iconWidth && mouseY >= iconY - 1 && mouseY < iconY + textRenderer.fontHeight) {
             context.drawTooltip(textRenderer, moduleTooltip(TowerSettings.ALL_TARGETING), mouseX, mouseY);
         }
+    }
+
+    private void renderSwatches(DrawContext context, int mouseX, int mouseY) {
+        int i = 0;
+        for (Map.Entry<String, Integer> list : colorLists.entrySet()) {
+            int swatchX = swatchX(i++);
+            int swatchY = y + SWATCH_Y;
+            boolean selected = TowerPowers.listKey(power, list.getKey()).equals(listKey);
+            context.fill(swatchX, swatchY, swatchX + SWATCH_SIZE, swatchY + SWATCH_SIZE, selected ? SELECTED_COLOR : SWATCH_BORDER_COLOR);
+            context.fill(swatchX + 1, swatchY + 1, swatchX + SWATCH_SIZE - 1, swatchY + SWATCH_SIZE - 1, 0xFF000000 | list.getValue());
+            if (isOver(mouseX, mouseY, swatchX, swatchY)) {
+                int count = handler.getTargetFilter(TowerPowers.listKey(power, list.getKey())).entries().size();
+                context.drawTooltip(textRenderer, List.of(Text.translatable("color.minecraft." + list.getKey()),
+                        Text.translatable("container.sreversupermod.tower_power.color_entries", count).formatted(Formatting.GRAY)), mouseX, mouseY);
+            }
+        }
+    }
+
+    private int swatchX(int index) {
+        return x + MARGIN + index * (SWATCH_SIZE + SPACING * 2);
+    }
+
+    private boolean isOver(double mouseX, double mouseY, int swatchX, int swatchY) {
+        return mouseX >= swatchX && mouseX < swatchX + SWATCH_SIZE && mouseY >= swatchY && mouseY < swatchY + SWATCH_SIZE;
+    }
+
+    @Override
+    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        int i = 0;
+        for (String list : colorLists.keySet()) {
+            if (isOver(mouseX, mouseY, swatchX(i++), y + SWATCH_Y)) {
+                listKey = TowerPowers.listKey(power, list);
+                scroll = 0;
+                error = null;
+                clearAndInit();
+                return true;
+            }
+        }
+        return super.mouseClicked(mouseX, mouseY, button);
     }
 
     private List<Text> moduleTooltip(Set<Identifier> settings) {

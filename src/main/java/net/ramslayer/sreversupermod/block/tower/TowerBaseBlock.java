@@ -5,8 +5,10 @@ import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.block.entity.BlockEntityTicker;
 import net.minecraft.block.entity.BlockEntityType;
+import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
+import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
 import net.minecraft.util.ItemActionResult;
@@ -30,20 +32,21 @@ public class TowerBaseBlock extends TowerBlock implements BlockEntityProvider {
         return pos;
     }
 
-    // TODO: Remove test item debug info
     @Override
-    protected ItemActionResult onUseWithItem(ItemStack stack, BlockState state, World world, BlockPos pos, PlayerEntity player, Hand hand, BlockHitResult hit) {
-        if (!stack.isOf(ModItems.TEST_ITEM)) {
-            return super.onUseWithItem(stack, state, world, pos, player, hand, hit);
+    public void onPlaced(World world, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack itemStack) {
+        super.onPlaced(world, pos, state, placer, itemStack);
+
+        if (!world.isClient && placer instanceof PlayerEntity player && world.getBlockEntity(pos) instanceof TowerBaseBlockEntity base) {
+            base.setOwner(player.getUuid());
         }
-        if (!world.isClient && world.getBlockEntity(pos) instanceof TowerBaseBlockEntity base) {
-            base.sendDebugInfo(player);
-        }
-        return ItemActionResult.success(world.isClient);
     }
 
     @Override
     protected ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, BlockHitResult hit) {
+        if (!canEdit(world, pos, player)) {
+            sendNotOwnerMessage(world, player);
+            return ActionResult.success(world.isClient);
+        }
         if (!world.isClient && world.getBlockEntity(pos) instanceof TowerBaseBlockEntity base) {
             base.scanNow();
             player.openHandledScreen(base);
@@ -51,6 +54,12 @@ public class TowerBaseBlock extends TowerBlock implements BlockEntityProvider {
         return ActionResult.success(world.isClient);
     }
 
+
+    // Only once all segments are gone
+    @Override
+    protected boolean isExposed(BlockView world, BlockPos pos, BlockState state) {
+        return !(world.getBlockState(pos.up()).getBlock() instanceof TowerSegmentBlock);
+    }
 
     @Override
     public BlockEntity createBlockEntity(BlockPos pos, BlockState state) {

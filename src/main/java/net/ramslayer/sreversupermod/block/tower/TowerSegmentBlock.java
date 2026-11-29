@@ -105,6 +105,10 @@ public class TowerSegmentBlock extends TowerBlock {
     @Override
     public BlockState getPlacementState(ItemPlacementContext ctx) {
         BlockPos base = findBase(ctx.getWorld(), ctx.getBlockPos());
+        if (!canEdit(ctx.getWorld(), base, ctx.getPlayer())) {
+            sendNotOwnerMessage(ctx.getWorld(), ctx.getPlayer());
+            return null;
+        }
         if (base != null && ctx.getBlockPos().getY() - base.getY() > MAX_SEGMENTS) {
             sendLimitMessage(ctx, this, MAX_SEGMENTS);
             return null;
@@ -116,6 +120,20 @@ public class TowerSegmentBlock extends TowerBlock {
             state = state.with(propertyFor(direction), connected);
         }
         return state;
+    }
+
+    // Only the top segment, once nothing is attached to it
+    @Override
+    protected boolean isExposed(BlockView world, BlockPos pos, BlockState state) {
+        if (world.getBlockState(pos.up()).getBlock() instanceof TowerSegmentBlock) {
+            return false;
+        }
+        for (Direction direction : Direction.Type.HORIZONTAL) {
+            if (world.getBlockState(pos.offset(direction)).getBlock() instanceof TowerModuleBlock) {
+                return false;
+            }
+        }
+        return true;
     }
 
     @Override

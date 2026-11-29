@@ -17,7 +17,7 @@ import java.util.Set;
 
 // Pigs in range attack other mobs like wolves, the target filter picks which mobs they go for (never other pigs)
 public class PigControlPower implements TowerPower {
-    private static final int MAX_PIGS = 1600;
+    private static final int MAX_PIGS = 128;
     // How long control lasts after the last refresh, a bit longer than the interval so it does not flicker
     private static final int CONTROL_TICKS = 60;
     private static final TowerTargetFilter DEFAULT_TARGETS = new TowerTargetFilter(List.of(TowerTargetFilter.ALL));

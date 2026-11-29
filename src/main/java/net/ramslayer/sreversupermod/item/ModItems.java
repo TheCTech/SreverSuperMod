@@ -8,6 +8,9 @@ import net.minecraft.registry.Registry;
 import net.minecraft.util.Identifier;
 import net.ramslayer.sreversupermod.SreverSuperMod;
 import net.ramslayer.sreversupermod.item.potatohoe.PotatoHoeItem;
+import net.ramslayer.sreversupermod.item.scrap.ScrapItem;
+import net.ramslayer.sreversupermod.item.tinfoil.AluminiumFoilItem;
+import net.ramslayer.sreversupermod.item.tinfoil.TinFoilHatItem;
 
 public class ModItems {
     public static final Item TEST_ITEM = registerItem("test_item", new Item(new Item.Settings()));
@@ -23,6 +26,19 @@ public class ModItems {
     public static final Item ONE_HIT_WONDER = registerItem("one_hit_wonder",
             new OneHitWonderItem(ModToolMaterials.ONE_HIT_WONDER, new Item.Settings()
                     .attributeModifiers(PickaxeItem.createAttributeModifiers(ModToolMaterials.ONE_HIT_WONDER, 1.0F, -2.8F))));
+
+    public static final Item METAL_SCRAP = registerItem("metal_scrap", new ScrapItem("metal_scrap", new Item.Settings()));
+    public static final Item RICH_METAL_SCRAP = registerItem("rich_metal_scrap", new ScrapItem("rich_metal_scrap", new Item.Settings()));
+    public static final Item GOVERNMENT_GRADE_METAL_SCRAP = registerItem("government_grade_metal_scrap", new ScrapItem("government_grade_metal_scrap", new Item.Settings()));
+
+    public static final Item BATTERY = registerItem("battery", new Item(new Item.Settings()));
+    public static final Item WIRE = registerItem("wire", new Item(new Item.Settings()));
+    public static final Item CIRCUIT_BOARD = registerItem("circuit_board", new Item(new Item.Settings()));
+    public static final Item REINFORCEMENT_KIT = registerItem("reinforcement_kit", new Item(new Item.Settings()));
+    public static final Item POWER_CORE = registerItem("power_core", new Item(new Item.Settings()));
+
+    public static final Item ALUMINIUM_FOIL = registerItem("aluminium_foil", new AluminiumFoilItem(new Item.Settings().maxCount(16)));
+    public static final Item TIN_FOIL_HAT = registerItem("tin_foil_hat", new TinFoilHatItem(new Item.Settings().maxDamage(32)));
 
     private static Item registerItem(String name, Item item) {
         return Registry.register(Registries.ITEM, Identifier.of(SreverSuperMod.MOD_ID, name), item);

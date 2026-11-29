@@ -2,6 +2,26 @@ package net.ramslayer.sreversupermod.block.tower;
 
 import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
 import net.minecraft.block.BlockState;
+import net.minecraft.entity.boss.BossBar;
+import net.minecraft.entity.boss.ServerBossBar;
+import net.minecraft.network.listener.ClientPlayPacketListener;
+import net.minecraft.network.packet.Packet;
+import net.minecraft.network.packet.s2c.play.BlockEntityUpdateS2CPacket;
+import net.minecraft.block.Block;
+import net.minecraft.item.ItemStack;
+import net.minecraft.loot.LootTable;
+import net.minecraft.loot.context.LootContextParameterSet;
+import net.minecraft.loot.context.LootContextParameters;
+import net.minecraft.loot.context.LootContextTypes;
+import net.minecraft.particle.ParticleTypes;
+import net.minecraft.registry.RegistryKey;
+import net.minecraft.registry.RegistryKeys;
+import net.ramslayer.sreversupermod.SreverSuperMod;
+import net.ramslayer.sreversupermod.block.tower.abstracts.TowerBlock;
+import net.ramslayer.sreversupermod.item.ModItems;
+
+import java.util.*;
+
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.PlayerEntity;
@@ -37,18 +57,9 @@ import net.ramslayer.sreversupermod.block.tower.power.utils.TowerPowers;
 import net.ramslayer.sreversupermod.block.tower.power.utils.TowerSettings;
 import net.ramslayer.sreversupermod.block.tower.power.utils.TowerTargetFilter;
 
+import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
 import java.util.function.Predicate;
 
 
@@ -68,7 +79,13 @@ public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenH
     private final PropertyDelegate properties = new PropertyDelegate() {
         @Override
         public int get(int index) {
-            return index == 0 ? range : height;
+            return switch (index) {
+                case 0 -> range;
+                case 1 -> height;
+                case 2 -> showRange ? 1 : 0;
+                case 3 -> Math.max(0, getMaxHealth() - damage);
+                default -> getMaxHealth();
+            };
         }
 
         @Override
@@ -77,24 +94,75 @@ public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenH
 
         @Override
         public int size() {
-            return 2;
+            return 5;
         }
     };
     private final Map<BlockPos, TowerModuleBlock> activeModules = new HashMap<>();
     private final Set<Identifier> availablePowers = new HashSet<>();
     private final Set<Identifier> unlockedSettings = new HashSet<>();
+    // Modules that are switched off because another module on the tower is incompatible with them
+    private final Set<BlockPos> conflictingModules = new HashSet<>();
 
     // Saved
     private final Set<Identifier> selectedPowers = new LinkedHashSet<>();
     private final Map<Identifier, TowerTargetFilter> targetFilters = new HashMap<>();
+    // Range outline particles, toggled in the menu
+    private boolean showRange = true;
+
+    // Breaking: hits from a diamond pickaxe or better add damage, it never heals automatically
+    private static final int BASE_HEALTH = 5;
+    private static final int SEGMENTS_PER_EXTRA_HIT = 2;
+    private static final int COLLAPSE_EXPLOSION_TICKS = 60;
+    private static final int COLLAPSE_EXPLOSION_INTERVAL = 6;
+    private static final int COLLAPSE_LAYER_INTERVAL = 3;
+    private static final int COLLAPSE_MAX_BLOCKS = 1024;
+    private static final RegistryKey<LootTable> COLLAPSE_LOOT = RegistryKey.of(RegistryKeys.LOOT_TABLE, SreverSuperMod.id("tower/collapse"));
+    // Saved
+    private int damage;
+    private int collapseTicks = -1;
+    // Health bar for players who recently hit the tower, not saved
+    private static final int BOSS_BAR_SHOW_TICKS = 1200; // 60s, a single hit can take over 30s with a weak pickaxe
+    private static final double BOSS_BAR_MAX_DISTANCE = 16;
+    private ServerBossBar bossBar;
+    private final Map<UUID, Long> recentAttackers = new HashMap<>();
+    @Nullable private UUID owner; // TODO: What if the owner changes the origin
+    // Not saved, collected again when the collapse resumes after loading
+    private List<List<BlockPos>> collapseLayers;
 
     public TowerBaseBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.TOWER_BASE, pos, state);
     }
 
+    public void setOwner(@Nullable UUID owner) {
+        this.owner = owner;
+        markDirty();
+        // The client needs the owner to predict the fast dismantle breaking
+        if (world != null) {
+            world.updateListeners(pos, getCachedState(), getCachedState(), Block.NOTIFY_LISTENERS);
+        }
+    }
+
+    @Nullable public UUID getOwner() {
+        return owner;
+    }
+
+    public boolean isPlayerMade() {
+        return owner != null;
+    }
+
     public static void tick(World world, BlockPos pos, BlockState state, TowerBaseBlockEntity base) {
         if (base.needsScan || world.getTime() % RESCAN_INTERVAL == 0) {
             base.scan(world);
+        }
+        if (world.getTime() % 5 == 0) {
+            base.updateBossBar((ServerWorld) world);
+        }
+        if (base.collapseTicks >= 0) {
+            base.collapseTick((ServerWorld) world);
+            return;
+        }
+        if (base.isSmoking() && world.getTime() % 4 == 0) {
+            base.spawnSmoke((ServerWorld) world, base.getSmokeLevel());
         }
         base.applyPowers((ServerWorld) world);
         if (++base.tickCounter < TICK_INTERVAL) {
@@ -108,30 +176,37 @@ public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenH
     private void applyPowers(ServerWorld world) {
         for (Identifier id : selectedPowers) {
             TowerPower power = TowerPowers.get(id);
-            if (power != null && availablePowers.contains(id) && world.getTime() % power.getInterval() == 0) {
+            if (power != null && availablePowers.contains(id) && world.getTime() % power.getInterval(this) == 0) {
                 power.apply(world, this);
             }
         }
     }
 
     private void towerTick(World world) {
-        if (DEBUG_SHOW_RANGE) {
+        for (BlockPos modulePos : conflictingModules) {
+            ((ServerWorld) world).spawnParticles(ParticleTypes.ANGRY_VILLAGER,
+                    modulePos.getX() + 0.5, modulePos.getY() + 0.8, modulePos.getZ() + 0.5, 1, 0.2, 0.2, 0.2, 0);
+        }
+        if (showRange) {
             showRange((ServerWorld) world);
         }
     }
 
-
-    // TODO: Remove, or not?
-    private static final boolean DEBUG_SHOW_RANGE = true;
-    private static final DustParticleEffect RANGE_PARTICLE = new DustParticleEffect(new Vector3f(0.2f, 0.8f, 1f), 2f);
+    private static final DustParticleEffect PLAYER_RANGE_PARTICLE = new DustParticleEffect(new Vector3f(0.2f, 0.8f, 1f), 2f);
+    private static final DustParticleEffect ROGUE_RANGE_PARTICLE = new DustParticleEffect(new Vector3f(0.8f, 0.2f, 0.2f), 2f);
 
     private static final double RANGE_PARTICLE_MIN_SPACING = 2;
     private static final int RANGE_RING_MAX_POINTS = 512;
     private static final int RANGE_MERIDIANS = 8;
+    private static final double RANGE_VIEW_DISTANCE = 256;
 
     private void showRange(ServerWorld world) {
-        List<ServerPlayerEntity> viewers = world.getPlayers();
-        if (range <= 0 || viewers.isEmpty()) {
+        if (range <= 0) {
+            return;
+        }
+        // Only players near enough to see it, so idle loaded towers don't build or send any particles
+        List<ServerPlayerEntity> viewers = world.getPlayers(player -> isNearTower(player.getPos(), RANGE_VIEW_DISTANCE));
+        if (viewers.isEmpty()) {
             return;
         }
         Vec3d bottom = pos.toCenterPos();
@@ -167,6 +242,8 @@ public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenH
                 points.add(bottom.add(cos * range, i * spacing, sin * range));
             }
         }
+
+        DustParticleEffect RANGE_PARTICLE = isPlayerMade() ? PLAYER_RANGE_PARTICLE : ROGUE_RANGE_PARTICLE;
 
         for (ServerPlayerEntity player : viewers) {
             for (Vec3d point : points) {
@@ -223,8 +300,12 @@ public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenH
         availablePowers.clear();
         unlockedSettings.clear();
         range = BASE_RANGE;
+        conflictingModules.clear();
         for (Map.Entry<BlockPos, TowerModuleBlock> entry : found.entrySet()) {
             TowerModuleBlock module = entry.getValue();
+            if (conflictsWithOther(module, found.values())) {
+                conflictingModules.add(entry.getKey());
+            }
             if (!isActive(module, entry.getKey(), foundIds, found.values())) {
                 continue;
             }
@@ -249,18 +330,241 @@ public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenH
     }
 
 
+    private static boolean conflictsWithOther(TowerModuleBlock module, Collection<TowerModuleBlock> found) {
+        for (TowerModuleBlock other : found) {
+            if (other != module && (module.getDefinition().incompatible().contains(other.getId())
+                    || other.getDefinition().incompatible().contains(module.getId()))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     private boolean isActive(TowerModuleBlock module, BlockPos modulePos, Set<Identifier> foundIds, Collection<TowerModuleBlock> found) {
         ModuleDefinition definition = module.getDefinition();
         if (!foundIds.containsAll(definition.requires())) {
             return false;
         }
-        for (TowerModuleBlock other : found) {
-            if (other != module && (definition.incompatible().contains(other.getId())
-                    || other.getDefinition().incompatible().contains(module.getId()))) {
-                return false;
-            }
+        if (conflictsWithOther(module, found)) {
+            return false;
         }
         return !(module instanceof AntennaBlock antenna) || modulePos.getY() - pos.getY() >= antenna.getMinHeight();
+    }
+
+    public int getMaxHealth() {
+        int health = BASE_HEALTH + height / SEGMENTS_PER_EXTRA_HIT;
+        return isPlayerMade() ? health * 2 : health;
+    }
+
+    public int getDamage() {
+        return damage;
+    }
+
+    // 0 = fine, 1 = half health left, 2 = a quarter left, every level doubles the smoke
+    public int getSmokeLevel() {
+        int max = getMaxHealth();
+        if (damage * 4 >= max * 3) {
+            return 2;
+        }
+        return damage * 2 >= max ? 1 : 0;
+    }
+
+    public boolean isSmoking() {
+        return getSmokeLevel() > 0;
+    }
+
+    public boolean isCollapsing() {
+        return collapseTicks >= 0;
+    }
+
+    public void damage(ServerWorld world, PlayerEntity player, BlockPos hitPos) {
+        if (player.getUuid().equals(owner)) {
+            return;
+        }
+        if (isCollapsing()) {
+            return;
+        }
+        if (needsScan) {
+            scan(world);
+        }
+        int oldSmokeLevel = getSmokeLevel();
+        damage++;
+        if (player instanceof ServerPlayerEntity serverPlayer) {
+            trackAttacker(world, serverPlayer);
+        }
+        markDirty();
+        Vec3d hit = hitPos.toCenterPos();
+        world.playSound(null, hitPos, SoundEvents.BLOCK_ANVIL_LAND, SoundCategory.BLOCKS, 0.6f, 0.5f + world.random.nextFloat() * 0.3f);
+        world.spawnParticles(ParticleTypes.ELECTRIC_SPARK, hit.x, hit.y, hit.z, 15, 0.4, 0.4, 0.4, 0.3);
+        player.sendMessage(Text.translatable("message.sreversupermod.tower.damage", damage, getMaxHealth()), true);
+        if (getSmokeLevel() > oldSmokeLevel) {
+            world.playSound(null, pos, SoundEvents.BLOCK_FIRE_EXTINGUISH, SoundCategory.BLOCKS, 1f, 0.6f);
+        }
+        if (damage >= getMaxHealth()) {
+            startCollapse(world);
+        }
+    }
+
+    private ServerBossBar getBossBar() {
+        if (bossBar == null) {
+            bossBar = new ServerBossBar(Text.translatable("bossbar.sreversupermod.tower"), BossBar.Color.GREEN, BossBar.Style.NOTCHED_10);
+        }
+        return bossBar;
+    }
+
+    // Shows the health bar to a player attacking the tower, from their first punch on
+    public void trackAttacker(ServerWorld world, ServerPlayerEntity player) {
+        if (player.getUuid().equals(owner) || isCollapsing()) {
+            return;
+        }
+        boolean added = recentAttackers.put(player.getUuid(), world.getTime()) == null;
+        getBossBar().addPlayer(player);
+        if (added) {
+            updateBossBar(world);
+        }
+    }
+
+    // Distance to the tower's column, so standing next to the top of a tall tower counts too
+    private boolean isNearTower(Vec3d point, double distance) {
+        Vec3d bottom = pos.toCenterPos();
+        Vec3d closest = new Vec3d(bottom.x, MathHelper.clamp(point.y, bottom.y, bottom.y + height), bottom.z);
+        return point.isInRange(closest, distance);
+    }
+
+    private void updateBossBar(ServerWorld world) {
+        if (bossBar == null) {
+            return;
+        }
+        long now = world.getTime();
+        recentAttackers.entrySet().removeIf(entry -> {
+            ServerPlayerEntity player = world.getServer().getPlayerManager().getPlayer(entry.getKey());
+            boolean keep = player != null && player.getWorld() == world && now - entry.getValue() <= BOSS_BAR_SHOW_TICKS
+                    && isNearTower(player.getPos(), BOSS_BAR_MAX_DISTANCE);
+            if (!keep && player != null) {
+                bossBar.removePlayer(player);
+            }
+            return !keep;
+        });
+        float health = 1f - Math.min(1f, (float) damage / getMaxHealth());
+        bossBar.setPercent(health);
+        bossBar.setColor(switch (getSmokeLevel()) {
+            case 0 -> BossBar.Color.GREEN;
+            case 1 -> BossBar.Color.YELLOW;
+            default -> BossBar.Color.RED;
+        });
+    }
+
+    @Override
+    public void markRemoved() {
+        super.markRemoved();
+        if (bossBar != null) {
+            bossBar.clearPlayers();
+        }
+    }
+
+    public void repair(ServerWorld world, int amount) {
+        if (damage <= 0 || isCollapsing()) return;
+        damage = Math.max(0, damage - amount);
+        markDirty();
+
+        world.spawnParticles(ParticleTypes.HAPPY_VILLAGER, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, 6, 0.3, height / 2.0, 0.3, 0);
+        world.playSound(null, pos, SoundEvents.ENTITY_VILLAGER_WORK_WEAPONSMITH, SoundCategory.BLOCKS, 0.6f, 0.5f + world.random.nextFloat() * 0.3f);
+    }
+
+    // Finishes the tower off right away, for C4 later
+    public void startCollapse(ServerWorld world) {
+        if (isCollapsing()) {
+            return;
+        }
+        collapseTicks = 0;
+        collapseLayers = null;
+        markDirty();
+        world.playSound(null, pos, SoundEvents.BLOCK_BEACON_DEACTIVATE, SoundCategory.BLOCKS, 3f, 0.5f);
+    }
+
+    private void spawnSmoke(ServerWorld world, int level) {
+        int amount = 1 << (level - 1);
+        for (int i = 0; i < amount; i++) {
+            double y = pos.getY() + 0.5 + world.random.nextInt(height + 1);
+            world.spawnParticles(ParticleTypes.LARGE_SMOKE, pos.getX() + 0.5, y, pos.getZ() + 0.5, 2, 0.3, 0.3, 0.3, 0.01);
+        }
+        if (world.random.nextInt(3) < amount) {
+            world.spawnParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, pos.getX() + 0.5, pos.getY() + height + 1.2, pos.getZ() + 0.5, 1, 0.1, 0, 0.1, 0.02);
+        }
+    }
+
+    private void collapseTick(ServerWorld world) {
+        collapseTicks++;
+        if (collapseTicks <= COLLAPSE_EXPLOSION_TICKS) {
+            spawnSmoke(world, 2);
+            if (collapseTicks % COLLAPSE_EXPLOSION_INTERVAL == 0) {
+                double x = pos.getX() + 0.5 + (world.random.nextDouble() - 0.5) * 2;
+                double y = pos.getY() + 0.5 + world.random.nextInt(height + 1);
+                double z = pos.getZ() + 0.5 + (world.random.nextDouble() - 0.5) * 2;
+                world.spawnParticles(ParticleTypes.EXPLOSION, x, y, z, 1, 0, 0, 0, 0);
+                world.spawnParticles(ParticleTypes.LAVA, x, y, z, 4, 0.3, 0.3, 0.3, 0);
+                world.playSound(null, x, y, z, SoundEvents.ENTITY_GENERIC_EXPLODE.value(), SoundCategory.BLOCKS,
+                        1.5f, 0.8f + world.random.nextFloat() * 0.4f);
+            }
+            return;
+        }
+        if ((collapseTicks - COLLAPSE_EXPLOSION_TICKS) % COLLAPSE_LAYER_INTERVAL != 0) {
+            return;
+        }
+        if (collapseLayers == null) {
+            collapseLayers = collectCollapseLayers(world);
+        }
+        if (!collapseLayers.isEmpty()) {
+            for (BlockPos blockPos : collapseLayers.remove(0)) {
+                if (world.getBlockState(blockPos).getBlock() instanceof TowerBlock) {
+                    dropCollapseLoot(world, blockPos);
+                    world.breakBlock(blockPos, false);
+                }
+            }
+            return;
+        }
+        // The base goes last, it runs the collapse
+        world.spawnParticles(ParticleTypes.EXPLOSION_EMITTER, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 1, 0, 0, 0, 0);
+        world.playSound(null, pos, SoundEvents.ENTITY_GENERIC_EXPLODE.value(), SoundCategory.BLOCKS, 3f, 0.7f);
+        dropCollapseLoot(world, pos);
+        Block.dropStack(world, pos, new ItemStack(ModItems.POWER_CORE));
+        world.breakBlock(pos, false);
+    }
+
+    // Every tower block connected to this base except the base itself, top layer first
+    private List<List<BlockPos>> collectCollapseLayers(World world) {
+        Set<BlockPos> visited = new HashSet<>();
+        ArrayDeque<BlockPos> queue = new ArrayDeque<>();
+        visited.add(pos);
+        queue.add(pos);
+        TreeMap<Integer, List<BlockPos>> layers = new TreeMap<>(Comparator.reverseOrder());
+        while (!queue.isEmpty() && visited.size() < COLLAPSE_MAX_BLOCKS) {
+            BlockPos current = queue.poll();
+            for (Direction direction : Direction.values()) {
+                BlockPos next = current.offset(direction);
+                if (visited.contains(next)) {
+                    continue;
+                }
+                Block block = world.getBlockState(next).getBlock();
+                // Stops at other towers' bases so touching towers don't fall together
+                if (block instanceof TowerBlock && !(block instanceof TowerBaseBlock)) {
+                    visited.add(next);
+                    queue.add(next);
+                    layers.computeIfAbsent(next.getY(), y -> new ArrayList<>()).add(next);
+                }
+            }
+        }
+        return new ArrayList<>(layers.values());
+    }
+
+    private void dropCollapseLoot(ServerWorld world, BlockPos blockPos) {
+        LootTable table = world.getServer().getReloadableRegistries().getLootTable(COLLAPSE_LOOT);
+        LootContextParameterSet params = new LootContextParameterSet.Builder(world)
+                .add(LootContextParameters.ORIGIN, blockPos.toCenterPos())
+                .build(LootContextTypes.CHEST);
+        for (ItemStack stack : table.generateLoot(params)) {
+            Block.dropStack(world, blockPos, stack);
+        }
     }
 
     public int getHeight() {
@@ -314,14 +618,25 @@ public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenH
         }
     }
 
+    public boolean isRangeShown() {
+        return showRange;
+    }
+
+    public void setRangeShown(boolean shown) {
+        if (showRange != shown) {
+            showRange = shown;
+            markDirty();
+        }
+    }
+
     public boolean isSettingUnlocked(Identifier setting) {
         return unlockedSettings.contains(setting);
     }
 
     // The filter the power should use, its default one until the player edits it with targeting unlocked
     public TowerTargetFilter getTargetFilter(Identifier power) {
-        TowerPower towerPower = TowerPowers.get(power);
-        TowerTargetFilter defaults = towerPower != null ? towerPower.getDefaultTargets() : TowerTargetFilter.EMPTY;
+        TowerPower towerPower = TowerPowers.get(TowerPowers.owner(power));
+        TowerTargetFilter defaults = towerPower != null ? towerPower.getDefaultTargets(power) : TowerTargetFilter.EMPTY;
         if (!TowerSettings.isTargetingUnlocked(this::isSettingUnlocked)) {
             return defaults;
         }
@@ -357,6 +672,16 @@ public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenH
     }
 
     @Override
+    public Packet<ClientPlayPacketListener> toUpdatePacket() {
+        return BlockEntityUpdateS2CPacket.create(this);
+    }
+
+    @Override
+    public NbtCompound toInitialChunkDataNbt(RegistryWrapper.WrapperLookup registryLookup) {
+        return createNbt(registryLookup);
+    }
+
+    @Override
     protected void writeNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registryLookup) {
         super.writeNbt(nbt, registryLookup);
         NbtList powers = new NbtList();
@@ -367,6 +692,10 @@ public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenH
         NbtCompound filters = new NbtCompound();
         targetFilters.forEach((power, filter) -> filters.put(power.toString(), filter.toNbt()));
         nbt.put("target_filters", filters);
+        nbt.putBoolean("show_range", showRange);
+        nbt.putInt("damage", damage);
+        nbt.putInt("collapse_ticks", collapseTicks);
+        if (owner != null) nbt.putUuid("owner", owner);
     }
 
     @Override
@@ -380,6 +709,10 @@ public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenH
                 selectedPowers.add(power);
             }
         }
+        showRange = !nbt.contains("show_range") || nbt.getBoolean("show_range");
+        damage = nbt.getInt("damage");
+        collapseTicks = nbt.contains("collapse_ticks") ? nbt.getInt("collapse_ticks") : -1;
+        owner = nbt.containsUuid("owner") ? nbt.getUuid("owner") : null;
         targetFilters.clear();
         NbtCompound filters = nbt.getCompound("target_filters");
         for (String key : filters.getKeys()) {

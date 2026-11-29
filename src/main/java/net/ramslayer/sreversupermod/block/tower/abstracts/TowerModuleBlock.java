@@ -102,6 +102,10 @@ public abstract class TowerModuleBlock extends TowerBlock {
         Direction side = ctx.getSide();
         Direction facing = side.getAxis().isHorizontal() ? side : ctx.getHorizontalPlayerFacing().getOpposite();
         BlockPos base = findBase(ctx.getWorld(), ctx.getBlockPos());
+        if (!canEdit(ctx.getWorld(), base, ctx.getPlayer())) {
+            sendNotOwnerMessage(ctx.getWorld(), ctx.getPlayer());
+            return null;
+        }
         if (base != null && countInTower(ctx.getWorld(), base) >= getMaxPerTower()) {
             sendLimitMessage(ctx, this, getMaxPerTower());
             return null;

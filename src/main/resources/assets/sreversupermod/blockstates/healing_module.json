@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "sreversupermod:block/healing_module" },
+    "facing=east": { "model": "sreversupermod:block/healing_module", "y": 90 },
+    "facing=south": { "model": "sreversupermod:block/healing_module", "y": 180 },
+    "facing=west": { "model": "sreversupermod:block/healing_module", "y": 270 }
+  }
+}

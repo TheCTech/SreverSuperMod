@@ -7,9 +7,11 @@ import net.minecraft.util.Identifier;
 import net.ramslayer.sreversupermod.block.ModBlockEntities;
 import net.ramslayer.sreversupermod.block.ModBlocks;
 import net.ramslayer.sreversupermod.block.tower.gui.TowerTargetFilterPayload;
+import net.ramslayer.sreversupermod.block.tower.power.glow.GlowColorPayload;
 import net.ramslayer.sreversupermod.entity.ModEntities;
 import net.ramslayer.sreversupermod.item.ModItemGroups;
 import net.ramslayer.sreversupermod.item.ModItems;
+import net.ramslayer.sreversupermod.item.tinfoil.TinFoilHat;
 import net.ramslayer.sreversupermod.item.potatohoe.PotatoHarvest;
 import net.ramslayer.sreversupermod.power.BuildingRecipeBadges;
 import net.ramslayer.sreversupermod.power.Dyslexia;
@@ -38,6 +40,7 @@ public class SreverSuperMod implements ModInitializer {
         ModEntities.registerModEntities();
         ModScreenHandlers.registerModScreenHandlers();
         TowerTargetFilterPayload.register();
+        GlowColorPayload.register();
 
         PotatoHarvest.register();
         RedArmorRestriction.register();
@@ -47,6 +50,7 @@ public class SreverSuperMod implements ModInitializer {
         Paranoia.register();
         FakeDiamonds.register();
         TowerAccess.register();
+        TinFoilHat.register();
 	}
 
 	public static Identifier id(String path) {

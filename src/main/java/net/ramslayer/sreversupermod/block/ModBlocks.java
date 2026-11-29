@@ -16,18 +16,45 @@ import net.ramslayer.sreversupermod.block.tower.antenas.SmallAntennaBlock;
 import net.ramslayer.sreversupermod.block.tower.modules.PigControlModuleBlock;
 import net.ramslayer.sreversupermod.block.tower.modules.TargetingModuleBlock;
 import net.ramslayer.sreversupermod.block.tower.power.utils.TowerSettings;
-import net.ramslayer.sreversupermod.block.tower.modules.SimpleHarmingModuleBlock;
-import net.ramslayer.sreversupermod.block.tower.modules.TestModuleBlock;
+import net.ramslayer.sreversupermod.block.tower.modules.HarmingModuleBlock;
+import net.ramslayer.sreversupermod.block.tower.modules.HealingModuleBlock;
+import net.ramslayer.sreversupermod.block.tower.modules.RepairModuleBlock;
+import net.ramslayer.sreversupermod.block.tower.power.utils.TowerPowers;
+import net.ramslayer.sreversupermod.block.tower.modules.GlowingModuleBlock;
 import net.ramslayer.sreversupermod.block.tower.TowerSegmentBlock;
 import net.ramslayer.sreversupermod.block.tower.TowerBaseBlock;
 import net.ramslayer.sreversupermod.block.tower.abstracts.TowerBlock;
 
+import java.util.Set;
+
 public class ModBlocks {
 
-    public static final Block TOWER_BASE = registerBlock("tower_base", new TowerBaseBlock(towerSettings()));
+    public static final Block TOWER_BASE = registerBlock("tower_base", new TowerBaseBlock(towerSettings().nonOpaque()));
     public static final Block TOWER_SEGMENT = registerBlock("tower_segment", new TowerSegmentBlock(towerSettings().nonOpaque()));
-    public static final Block TEST_MODULE = registerBlock("test_module", new TestModuleBlock(towerSettings().nonOpaque()));
-    public static final Block SIMPLE_HARMING_MODULE = registerBlock("simple_harming_module", new SimpleHarmingModuleBlock(towerSettings().nonOpaque()));
+    public static final Block GLOWING_MODULE = registerBlock("glowing_module", new GlowingModuleBlock(towerSettings().nonOpaque(),
+            TowerPowers.GLOWING, Set.of(SreverSuperMod.id("advanced_glowing_module"), SreverSuperMod.id("sophisticated_glowing_module"))));
+    public static final Block ADVANCED_GLOWING_MODULE = registerBlock("advanced_glowing_module", new GlowingModuleBlock(towerSettings().nonOpaque(),
+            TowerPowers.ADVANCED_GLOWING, Set.of(SreverSuperMod.id("glowing_module"), SreverSuperMod.id("sophisticated_glowing_module"))));
+    public static final Block SOPHISTICATED_GLOWING_MODULE = registerBlock("sophisticated_glowing_module", new GlowingModuleBlock(towerSettings().nonOpaque(),
+            TowerPowers.SOPHISTICATED_GLOWING, Set.of(SreverSuperMod.id("glowing_module"), SreverSuperMod.id("advanced_glowing_module"))));
+    public static final Block SIMPLE_HARMING_MODULE = registerBlock("simple_harming_module", new HarmingModuleBlock(towerSettings().nonOpaque(),
+            TowerPowers.SIMPLE_HARMING, Set.of(SreverSuperMod.id("advanced_harming_module"), SreverSuperMod.id("sophisticated_harming_module"))));
+    public static final Block ADVANCED_HARMING_MODULE = registerBlock("advanced_harming_module", new HarmingModuleBlock(towerSettings().nonOpaque(),
+            TowerPowers.ADVANCED_HARMING, Set.of(SreverSuperMod.id("simple_harming_module"), SreverSuperMod.id("sophisticated_harming_module"))));
+    public static final Block SOPHISTICATED_HARMING_MODULE = registerBlock("sophisticated_harming_module", new HarmingModuleBlock(towerSettings().nonOpaque(),
+            TowerPowers.SOPHISTICATED_HARMING, Set.of(SreverSuperMod.id("simple_harming_module"), SreverSuperMod.id("advanced_harming_module"))));
+    public static final Block HEALING_MODULE = registerBlock("healing_module", new HealingModuleBlock(towerSettings().nonOpaque(),
+            TowerPowers.HEALING, Set.of(SreverSuperMod.id("advanced_healing_module"), SreverSuperMod.id("sophisticated_healing_module"))));
+    public static final Block ADVANCED_HEALING_MODULE = registerBlock("advanced_healing_module", new HealingModuleBlock(towerSettings().nonOpaque(),
+            TowerPowers.ADVANCED_HEALING, Set.of(SreverSuperMod.id("healing_module"), SreverSuperMod.id("sophisticated_healing_module"))));
+    public static final Block SOPHISTICATED_HEALING_MODULE = registerBlock("sophisticated_healing_module", new HealingModuleBlock(towerSettings().nonOpaque(),
+            TowerPowers.SOPHISTICATED_HEALING, Set.of(SreverSuperMod.id("healing_module"), SreverSuperMod.id("advanced_healing_module"))));
+    public static final Block REPAIR_MODULE = registerBlock("repair_module", new RepairModuleBlock(towerSettings().nonOpaque(),
+            TowerPowers.REPAIR, Set.of(SreverSuperMod.id("advanced_repair_module"), SreverSuperMod.id("sophisticated_repair_module"))));
+    public static final Block ADVANCED_REPAIR_MODULE = registerBlock("advanced_repair_module", new RepairModuleBlock(towerSettings().nonOpaque(),
+            TowerPowers.ADVANCED_REPAIR, Set.of(SreverSuperMod.id("repair_module"), SreverSuperMod.id("sophisticated_repair_module"))));
+    public static final Block SOPHISTICATED_REPAIR_MODULE = registerBlock("sophisticated_repair_module", new RepairModuleBlock(towerSettings().nonOpaque(),
+            TowerPowers.SOPHISTICATED_REPAIR, Set.of(SreverSuperMod.id("repair_module"), SreverSuperMod.id("advanced_repair_module"))));
     public static final Block PIG_CONTROL_MODULE = registerBlock("pig_control_module", new PigControlModuleBlock(towerSettings().nonOpaque()));
     public static final Block NAME_TARGETING_MODULE = registerBlock("name_targeting_module", new TargetingModuleBlock(towerSettings().nonOpaque(), TowerSettings.NAME_TARGETING));
     public static final Block TAG_TARGETING_MODULE = registerBlock("tag_targeting_module", new TargetingModuleBlock(towerSettings().nonOpaque(), TowerSettings.TAG_TARGETING));

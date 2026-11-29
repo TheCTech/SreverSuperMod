@@ -20,6 +20,10 @@ public abstract class FunctionModuleBlock extends TowerModuleBlock {
         return 1;
     }
 
+    // Stats of the granted power, shown under the Grants line
+    protected void addPowerStats(List<Text> lines) {
+    }
+
     @Override
     protected void addStatTooltip(List<Text> lines) {
         ModuleDefinition definition = getDefinition();
@@ -27,6 +31,7 @@ public abstract class FunctionModuleBlock extends TowerModuleBlock {
             lines.add(Text.translatable("tooltip.sreversupermod.tower.grants",
                     Text.translatable("tower_power." + power.getNamespace() + "." + power.getPath())));
         }
+        addPowerStats(lines);
         if (!definition.unlocksSettings().isEmpty()) {
             List<Text> names = definition.unlocksSettings().stream()
                     .sorted(Comparator.comparingInt(TowerSettings::sortIndex).thenComparing(Identifier::toString))
@@ -38,8 +43,12 @@ public abstract class FunctionModuleBlock extends TowerModuleBlock {
         for (Identifier module : definition.requires()) {
             lines.add(Text.translatable("tooltip.sreversupermod.tower.requires", Registries.BLOCK.get(module).getName()));
         }
-        for (Identifier module : definition.incompatible()) {
-            lines.add(Text.translatable("tooltip.sreversupermod.tower.incompatible", Registries.BLOCK.get(module).getName()));
+        if (!definition.incompatible().isEmpty()) {
+            List<Text> names = definition.incompatible().stream()
+                    .sorted(Comparator.comparing(Identifier::toString))
+                    .map(module -> (Text) Registries.BLOCK.get(module).getName())
+                    .toList();
+            lines.add(Text.translatable("tooltip.sreversupermod.tower.incompatible", Texts.join(names, Text.literal(", "))));
         }
         lines.add(Text.translatable("tooltip.sreversupermod.tower.max_per_tower", getMaxPerTower()));
     }

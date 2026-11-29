@@ -6,6 +6,8 @@ import net.minecraft.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.entity.ai.goal.PounceAtTargetGoal;
 import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.entity.mob.PathAwareEntity;
+import net.minecraft.util.Hand;
+import net.ramslayer.sreversupermod.item.tinfoil.TinFoilHat;
 
 import java.util.function.Predicate;
 
@@ -52,6 +54,17 @@ public class TowerControlledGoals {
         @Override
         public boolean shouldContinue() {
             return isControlled(mob) && super.shouldContinue();
+        }
+
+        // A bite on someone in a Tin Foil Hat only dents the hat
+        @Override
+        protected void attack(LivingEntity target) {
+            if (canAttack(target) && TinFoilHat.deflect(target)) {
+                resetCooldown();
+                mob.swingHand(Hand.MAIN_HAND);
+                return;
+            }
+            super.attack(target);
         }
     }
 
