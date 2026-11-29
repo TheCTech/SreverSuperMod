@@ -127,7 +127,7 @@
   "power.sreversupermod.mario.basketball_speed.name": "Basketball master",
   "power.sreversupermod.mario.basketball_speed.description": "You run faster and jump higher when holding a basketball",
   "power.sreversupermod.mario.no_nighttime_activities.name": "Wake up at 4, sleep at 9",
-  "power.sreversupermod.mario.no_nighttime_activities.description": "\"People who respect themselves go to sleep before 9pm\"\nYour capabilities are heavily reduced at night, you gain weakness and mining fatigue during nighttime.",
+  "power.sreversupermod.mario.no_nighttime_activities.description": "\"People who respect themselves go to sleep before 9pm\"\nYour capabilities are heavily reduced at night.",
   "power.sreversupermod.mario.mario_dogs_power_manager.name": "Delta and Limes",
   "power.sreversupermod.mario.mario_dogs_power_manager.description": "You are the proud owner of Delta and Limes. They are 2 buffed dogs both having 50 hp, 8 attack damage and boosted speed. They are summoned by default and respawn 120s after death.",
   "message.sreversupermod.mario.delta_died": "Delta died and will respawn in 120 seconds.",
@@ -245,6 +245,14 @@
   "power.sreversupermod.conspiracy_theorist.weak_lungs.description": "Your lungs aren't what they used to be. You can't hold your breath as long, and running on land slowly takes your breath away.",
   "power.sreversupermod.conspiracy_theorist.5g_technician.name": "5G Technician",
   "power.sreversupermod.conspiracy_theorist.5g_technician.description": "You know exactly what the towers are really for. You are the only one who can build and configure them.",
+
+  "origin.sreversupermod.speedrunner.name": "Speedrunner",
+  "origin.sreversupermod.speedrunner.description": "###TODO###",
+  "power.sreversupermod.speedrunner.human_jukebox.name": "Human Jukebox",
+  "power.sreversupermod.speedrunner.human_jukebox.description": "You constantly blast trance music for racing games. Everyone within 32 blocks can hear it.",
+  "subtitles.sreversupermod.racing_trance": "Trance music for racing game plays",
+  "power.sreversupermod.speedrunner.speedrun_timer.name": "Speedrun Timer",
+  "power.sreversupermod.speedrunner.speedrun_timer.description": "A timer in the corner of your screen counts how long you've been playing this session.",
 
   "power.sreversupermod.shared.sensory_overload.name": "Autism",
   "power.sreversupermod.shared.sensory_overload.description": "Crowds, loud noises and broken routines are too much. Coming near 5 villagers or 2 players, or using a different bed or crafting table than last time, gives you 30 seconds of nausea. Explosions, thunder, note blocks and roars nearby slow and blind you for a moment.",

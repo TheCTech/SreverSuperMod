@@ -1,0 +1,10 @@
+{
+  "powers": [
+    "sreversupermod:speedrunner/human_jukebox",
+    "sreversupermod:speedrunner/speedrun_timer"
+  ],
+  "icon": {
+    "id": "minecraft:clock"
+  },
+  "impact": 1
+}

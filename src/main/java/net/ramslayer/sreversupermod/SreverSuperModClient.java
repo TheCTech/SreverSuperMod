@@ -10,6 +10,8 @@ import net.ramslayer.sreversupermod.block.tower.abstracts.TowerBlock;
 import net.ramslayer.sreversupermod.block.tower.gui.TowerBaseScreen;
 import net.ramslayer.sreversupermod.block.tower.power.glow.GlowColorsClient;
 import net.ramslayer.sreversupermod.item.potatohoe.PotatoHoeClient;
+import net.ramslayer.sreversupermod.power.HumanJukeboxClient;
+import net.ramslayer.sreversupermod.power.SpeedrunTimerClient;
 import net.ramslayer.sreversupermod.power.TowerAccess;
 import net.ramslayer.sreversupermod.screen.ModScreenHandlers;
 
@@ -22,6 +24,8 @@ public class SreverSuperModClient implements ClientModInitializer {
 
         HandledScreens.register(ModScreenHandlers.TOWER_BASE, TowerBaseScreen::new);
         GlowColorsClient.register();
+        HumanJukeboxClient.register();
+        SpeedrunTimerClient.register();
 
         TowerBlock.setViewerHasAccess(() -> {
             var player = MinecraftClient.getInstance().player;

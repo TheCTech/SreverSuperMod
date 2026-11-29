@@ -18,11 +18,13 @@ import net.ramslayer.sreversupermod.item.potatohoe.PotatoHarvest;
 import net.ramslayer.sreversupermod.power.BuildingRecipeBadges;
 import net.ramslayer.sreversupermod.power.Dyslexia;
 import net.ramslayer.sreversupermod.power.FakeDiamonds;
+import net.ramslayer.sreversupermod.power.HumanJukebox;
 import net.ramslayer.sreversupermod.power.Paranoia;
 import net.ramslayer.sreversupermod.power.TowerAccess;
 import net.ramslayer.sreversupermod.power.RedArmorRestriction;
 import net.ramslayer.sreversupermod.power.RoutineBreak;
 import net.ramslayer.sreversupermod.screen.ModScreenHandlers;
+import net.ramslayer.sreversupermod.sound.ModSounds;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -40,6 +42,7 @@ public class SreverSuperMod implements ModInitializer {
         ModBlocks.registerModBlocks();
         ModBlockEntities.registerModBlockEntities();
         ModEntities.registerModEntities();
+        ModSounds.registerModSounds();
         ModScreenHandlers.registerModScreenHandlers();
         TowerTargetFilterPayload.register();
         GlowColorPayload.register();
@@ -55,6 +58,7 @@ public class SreverSuperMod implements ModInitializer {
         TinFoilHat.register();
         PowerCoreHum.register();
         PlayerHeadDrops.register();
+        HumanJukebox.register();
 	}
 
 	public static Identifier id(String path) {

@@ -1,0 +1,11 @@
+{
+  "racing_trance": {
+    "subtitle": "subtitles.sreversupermod.racing_trance",
+    "sounds": [
+      {
+        "name": "sreversupermod:racing_trance",
+        "stream": true
+      }
+    ]
+  }
+}

@@ -12,6 +12,7 @@ import net.ramslayer.sreversupermod.block.tower.TowerBaseBlockEntity;
 import net.ramslayer.sreversupermod.block.tower.power.utils.TowerEffects;
 import net.ramslayer.sreversupermod.block.tower.power.utils.TowerPower;
 import net.ramslayer.sreversupermod.block.tower.power.utils.TowerTargetFilter;
+import net.ramslayer.sreversupermod.item.tinfoil.TinFoilHat;
 
 import java.util.Collections;
 import java.util.List;
@@ -74,6 +75,9 @@ public class HealingPower implements TowerPower {
         Collections.shuffle(targets, new Random(world.getRandom().nextLong()));
         for (LivingEntity entity : targets.subList(0, Math.min(maxTargets, targets.size()))) {
             TowerEffects.drawBeam(world, start, TowerEffects.beamTarget(entity), ParticleTypes.HAPPY_VILLAGER);
+            if (TinFoilHat.deflect(entity)) {
+                continue;
+            }
             entity.heal(heal);
             world.spawnParticles(ParticleTypes.HEART, entity.getX(), entity.getEyeY() + 0.5, entity.getZ(), 2, 0.3, 0.2, 0.3, 0);
             world.playSound(null, entity.getBlockPos(), SoundEvents.BLOCK_AMETHYST_BLOCK_CHIME, SoundCategory.BLOCKS, 0.8f, 1.4f);

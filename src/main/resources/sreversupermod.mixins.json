@@ -20,6 +20,10 @@
     "GlowColorMixin",
     "LivingEntityAccessor"
   ],
+  "client": [
+    "InGameHudAccessor",
+    "ScreenBackgroundMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   },

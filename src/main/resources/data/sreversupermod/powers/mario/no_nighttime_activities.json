@@ -2,18 +2,11 @@
   "type": "origins:action_over_time",
   "entity_action": {
     "type": "origins:apply_effect",
-    "effects": [
-      {
-        "id": "minecraft:mining_fatigue",
-        "duration": 240,
-        "amplifier": 0
-      },
-      {
+    "effect": {
         "id": "minecraft:weakness",
         "duration": 240,
-        "amplifier": 0
+        "amplifier": 4
       }
-    ]
   },
   "rising_action": {
     "type": "origins:execute_command",
