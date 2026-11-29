@@ -1,7 +1,6 @@
 {
   "powers": [
-    "sreversupermod:redstone_sniffer/dyslexia",
-    "sreversupermod:shared/sensory_overload"
+    "sreversupermod:redstone_sniffer/dyslexia"
   ],
   "icon": {
     "id": "minecraft:redstone"

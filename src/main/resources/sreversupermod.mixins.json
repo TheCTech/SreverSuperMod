@@ -18,11 +18,16 @@
     "WeakLungsSprintDrainMixin",
     "TinFoilHatItemEntityMixin",
     "GlowColorMixin",
-    "LivingEntityAccessor"
+    "LivingEntityAccessor",
+    "HusbandryExhaustionMixin",
+    "SpeedrunnerAdvancementVisibilityMixin"
   ],
   "client": [
     "InGameHudAccessor",
-    "ScreenBackgroundMixin"
+    "ScreenBackgroundMixin",
+    "ClientAdvancementProgressAccessor",
+    "SpeedrunnerAdvancementWidgetMixin",
+    "SpeedrunnerAdvancementsScreenMixin"
   ],
   "injectors": {
     "defaultRequire": 1

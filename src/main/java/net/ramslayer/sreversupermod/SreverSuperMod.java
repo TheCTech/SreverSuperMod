@@ -15,6 +15,7 @@ import net.ramslayer.sreversupermod.item.ModItems;
 import net.ramslayer.sreversupermod.item.powercore.PowerCoreHum;
 import net.ramslayer.sreversupermod.item.tinfoil.TinFoilHat;
 import net.ramslayer.sreversupermod.item.potatohoe.PotatoHarvest;
+import net.ramslayer.sreversupermod.power.AdvancementCategories;
 import net.ramslayer.sreversupermod.power.BuildingRecipeBadges;
 import net.ramslayer.sreversupermod.power.Dyslexia;
 import net.ramslayer.sreversupermod.power.FakeDiamonds;
@@ -59,6 +60,7 @@ public class SreverSuperMod implements ModInitializer {
         PowerCoreHum.register();
         PlayerHeadDrops.register();
         HumanJukebox.register();
+        AdvancementCategories.register();
 	}
 
 	public static Identifier id(String path) {

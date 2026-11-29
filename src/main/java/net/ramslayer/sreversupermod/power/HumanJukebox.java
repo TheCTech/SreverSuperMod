@@ -22,7 +22,7 @@ import java.util.UUID;
 // Human jukebox: the player constantly plays a song that follows them around and everyone nearby hears it.
 // The song has one position per jukebox player, so someone walking into range joins in at that point instead of from the start.
 public class HumanJukebox {
-    public static final Identifier POWER = SreverSuperMod.id("speedrunner/human_jukebox");
+    public static final Identifier POWER = SreverSuperMod.id("speedrunner/speedrun_setup");
 
     // How far away other players can hear it (blocks). Volume above 1 is what extends the client's hearing range (16 blocks per 1.0).
     public static final float VOLUME = 1.0f;

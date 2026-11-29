@@ -20,7 +20,7 @@ import java.util.Deque;
 
 // Speedrun timer HUD for the Speedrunner origin, in the top-right corner, counting from when the player joined the world
 public class SpeedrunTimerClient {
-    public static final Identifier POWER = SreverSuperMod.id("speedrunner/speedrun_timer");
+    public static final Identifier POWER = SreverSuperMod.id("speedrunner/speedrun_setup");
 
     // GUI pixels per font pixel for the big digits at GUI scale 2 (other GUI scales are adjusted to look the same); the hundredths are drawn at SMALL_RATIO of that
     private static final float SCALE = 7.5f;

@@ -1,7 +1,7 @@
 {
   "powers": [
-    "sreversupermod:speedrunner/human_jukebox",
-    "sreversupermod:speedrunner/speedrun_timer"
+    "sreversupermod:speedrunner/speedrun_setup",
+    "sreversupermod:speedrunner/all_advancements"
   ],
   "icon": {
     "id": "minecraft:clock"
