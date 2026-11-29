@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NCN",
+    "LPL",
+    "NCN"
+  ],
+  "key": {
+    "N": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "C": {
+      "item": "sreversupermod:circuit_board"
+    },
+    "L": {
+      "item": "minecraft:lapis_lazuli"
+    },
+    "P": {
+      "item": "sreversupermod:power_core"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "sreversupermod:reinforcement_kit"
+  }
+}

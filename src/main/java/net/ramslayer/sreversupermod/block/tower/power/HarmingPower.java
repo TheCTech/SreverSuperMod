@@ -9,7 +9,9 @@ import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.Vec3d;
 import net.ramslayer.sreversupermod.block.tower.TowerBaseBlockEntity;
+import net.ramslayer.sreversupermod.block.tower.power.utils.TowerDamageSource;
 import net.ramslayer.sreversupermod.block.tower.power.utils.TowerEffects;
+import net.ramslayer.sreversupermod.block.tower.power.utils.TowerKillCredit;
 import net.ramslayer.sreversupermod.block.tower.power.utils.TowerPower;
 import net.ramslayer.sreversupermod.block.tower.power.utils.TowerTargetFilter;
 import net.ramslayer.sreversupermod.item.tinfoil.TinFoilHat;
@@ -17,6 +19,7 @@ import net.ramslayer.sreversupermod.item.tinfoil.TinFoilHat;
 import java.util.Collections;
 import java.util.List;
 import java.util.Random;
+import java.util.UUID;
 
 // Shared by all harming modules, the tiers differ in how many targets they hit and how hard
 public class HarmingPower implements TowerPower {
@@ -76,13 +79,16 @@ public class HarmingPower implements TowerPower {
                 && filter.test(e));
         Vec3d start = TowerEffects.beamStart(base);
         float damage = getDamage(base.getRange());
+        TowerDamageSource source = new TowerDamageSource(world, base);
+        UUID killCredit = base.getKillCredit(id);
         Collections.shuffle(targets, new Random(world.getRandom().nextLong()));
         for (LivingEntity entity : targets.subList(0, Math.min(maxTargets, targets.size()))) {
             TowerEffects.drawBeam(world, start, TowerEffects.beamTarget(entity), ParticleTypes.ELECTRIC_SPARK);
             if (TinFoilHat.deflect(entity)) {
                 continue;
             }
-            entity.damage(world.getDamageSources().magic(), damage);
+            TowerKillCredit.give(entity, killCredit);
+            entity.damage(source, damage);
             world.playSound(null, entity.getBlockPos(), SoundEvents.ENTITY_EVOKER_FANGS_ATTACK, SoundCategory.BLOCKS, 0.5f, 1.5f);
         }
     }
@@ -100,6 +106,11 @@ public class HarmingPower implements TowerPower {
 
     @Override
     public boolean usesTargets() {
+        return true;
+    }
+
+    @Override
+    public boolean usesKillCredit() {
         return true;
     }
 

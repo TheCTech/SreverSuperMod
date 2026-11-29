@@ -59,10 +59,16 @@ public class TowerControlledGoals {
         // A bite on someone in a Tin Foil Hat only dents the hat
         @Override
         protected void attack(LivingEntity target) {
-            if (canAttack(target) && TinFoilHat.deflect(target)) {
-                resetCooldown();
-                mob.swingHand(Hand.MAIN_HAND);
-                return;
+            if (canAttack(target)) {
+                if (TinFoilHat.deflect(target)) {
+                    resetCooldown();
+                    mob.swingHand(Hand.MAIN_HAND);
+                    return;
+                }
+                // The bite itself stays the mob's, only the kill goes to the tower's owner
+                if (mob instanceof TowerControllable controllable) {
+                    TowerKillCredit.give(target, controllable.sreversupermod$getKillCredit());
+                }
             }
             super.attack(target);
         }

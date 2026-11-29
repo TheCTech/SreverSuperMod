@@ -10,7 +10,9 @@ import net.ramslayer.sreversupermod.block.tower.gui.TowerTargetFilterPayload;
 import net.ramslayer.sreversupermod.block.tower.power.glow.GlowColorPayload;
 import net.ramslayer.sreversupermod.entity.ModEntities;
 import net.ramslayer.sreversupermod.item.ModItemGroups;
+import net.ramslayer.sreversupermod.event.PlayerHeadDrops;
 import net.ramslayer.sreversupermod.item.ModItems;
+import net.ramslayer.sreversupermod.item.powercore.PowerCoreHum;
 import net.ramslayer.sreversupermod.item.tinfoil.TinFoilHat;
 import net.ramslayer.sreversupermod.item.potatohoe.PotatoHarvest;
 import net.ramslayer.sreversupermod.power.BuildingRecipeBadges;
@@ -51,6 +53,8 @@ public class SreverSuperMod implements ModInitializer {
         FakeDiamonds.register();
         TowerAccess.register();
         TinFoilHat.register();
+        PowerCoreHum.register();
+        PlayerHeadDrops.register();
 	}
 
 	public static Identifier id(String path) {

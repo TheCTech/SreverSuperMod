@@ -1,0 +1,276 @@
+SreverSuperMod recipes
+========================================
+
+PUBLIC RECIPES (anyone can craft)
+----------------------------------------
+Circuit Board  (shaped)
+   | W | R | W |
+   | G | Q | G |
+   | W | R | W |
+   W = Wire
+   R = Redstone
+   G = Gold Ingot
+   Q = Quartz
+
+Glow Powder  (shapeless, any order)
+   1x Glow Berries
+   1x Glow Ink Sac
+   1x Glowstone Dust
+
+Golden Potato  (shaped)
+   | N | N | N |
+   | N | P | N |
+   | N | N | N |
+   N = Gold Nugget
+   P = Potato
+
+One Hit Wonder  (shaped)
+   | T | C | T |
+   |   | S |   |
+   |   | S |   |
+   T = Tinted Glass
+   C = Crying Obsidian
+   S = Stick
+
+Reinforcement Kit  (shaped)
+   | N | C | N |
+   | L | P | L |
+   | N | C | N |
+   N = Netherite Ingot
+   C = Circuit Board
+   L = Lapis Lazuli
+   P = Power Core
+
+Wire x3  (shaped)
+   | K | K | K |
+   | C | C | C |
+   | K | K | K |
+   K = Dried Kelp
+   C = Copper Ingot
+
+Reinforcement (Smithing Table): any tool/armor/weapon + Reinforcement Kit
+   -> same item with Unbreaking V and Mending (keeps other enchantments)
+
+CONSPIRACY THEORIST ONLY
+----------------------------------------
+Tower Segment  (shaped)
+   | I | W | I |
+   |   | W |   |
+   | I | W | I |
+   I = Iron Ingot
+   W = Wire
+
+Advanced Glowing Module  (shaped)
+   | G | W | G |
+   | G | L | G |
+   | G | C | G |
+   G = Glow Powder
+   W = Wire
+   L = Glowing Module
+   C = Circuit Board
+
+Advanced Harming Module  (shaped)
+   | W | N | W |
+   | C | S | C |
+   | W | O | W |
+   W = Wire
+   N = Netherite Ingot
+   C = Circuit Board
+   S = Simple Harming Module
+   O = Ominous Trial Key
+
+Advanced Healing Module  (shaped)
+   | P | C | O |
+   | C | H | C |
+   | O | N | P |
+   P = Potion of Regeneration II
+   C = Circuit Board
+   O = Potion of Healing II
+   H = Healing Module
+   N = Netherite Ingot
+
+Advanced Repair Module  (shaped)
+   | W | I | W |
+   | A | R | S |
+   | W | I | W |
+   W = Wire
+   I = Iron Block
+   A = Anvil
+   R = Repair Module
+   S = Smithing Table
+
+Advanced Targeting Module  (shaped)
+   | T | I | X |
+   | I |   | I |
+   | E | I | N |
+   T = Tag Targeting Module
+   X = Negation Targeting Module
+   E = Entity Targeting Module
+   N = Name Targeting Module
+   I = Iron Nugget
+
+Antenna  (shaped)
+   | A |   | A |
+   | I | I | I |
+   |   | C |   |
+   A = Small Antenna
+   I = Iron Ingot
+   C = Circuit Board
+
+Big Antenna  (shaped)
+   | C | A | C |
+   | C | A | C |
+   | C | A | C |
+   C = Circuit Board
+   A = Antenna
+
+Small Antenna  (shaped)
+   |   | L |   |
+   | I | I | I |
+   | Q | W | Q |
+   L = Lightning Rod
+   I = Iron Ingot
+   Q = Quartz
+   W = Wire
+
+Blank Module  (shapeless, any order)
+   2x Iron Ingot
+   1x Circuit Board
+   1x Wire
+
+Entity Targeting Module  (shaped)
+   | E | S | T |
+   | G | B | R |
+   | P | C | O |
+   E = Ender Pearl
+   S = Spyglass
+   T = String
+   G = Gunpowder
+   B = Blank Module
+   R = Rotten Flesh
+   P = Spider Eye
+   C = Circuit Board
+   O = Bone
+
+Glowing Module  (shaped)
+   |   | G |   |
+   | G | B | G |
+   |   | G |   |
+   G = Glow Powder
+   B = Blank Module
+
+Healing Module  (shaped)
+   | G | W | O |
+   | W | B | W |
+   | O | W | G |
+   G = Golden Apple
+   W = Wire
+   O = Golden Carrot
+   B = Blank Module
+
+Name Targeting Module  (shaped)
+   | W | S | W |
+   | N | B | N |
+   | W | C | W |
+   W = Wire
+   S = Spyglass
+   N = Name Tag
+   B = Blank Module
+   C = Circuit Board
+
+Negation Targeting Module  (shaped)
+   | W | R | W |
+   | R | B | R |
+   | W | R | W |
+   W = Wire
+   R = Redstone Torch
+   B = Blank Module
+
+Pig Control Module  (shaped)
+   | W | C | W |
+   | I | B | I |
+   | W | H | W |
+   W = Wire
+   C = Carrot On A Stick
+   I = Circuit Board
+   B = Blank Module
+   H = Heart Of The Sea
+
+Repair Module  (shaped)
+   | I | R | I |
+   | A | B | S |
+   | I | R | I |
+   I = Iron Nugget
+   R = Iron Ingot
+   A = Anvil
+   B = Blank Module
+   S = Smithing Table
+
+Simple Harming Module  (shaped)
+   | C | N | C |
+   | A | B | A |
+   | W | I | W |
+   C = Crossbow
+   N = Netherite Scrap
+   A = Arrow
+   B = Blank Module
+   W = Wind Charge
+   I = Circuit Board
+
+Sophisticated Glowing Module  (shaped)
+   | G | C | G |
+   | C | A | C |
+   | G | C | G |
+   G = Glow Powder
+   C = Circuit Board
+   A = Advanced Glowing Module
+
+Sophisticated Harming Module  (shaped)
+   | N | E | N |
+   | C | A | C |
+   | N | S | N |
+   N = Netherite Ingot
+   E = Nether Star
+   C = Circuit Board
+   A = Advanced Harming Module
+   S = Sculk Catalyst
+
+Sophisticated Healing Module  (shaped)
+   | D | E | D |
+   | C | A | C |
+   | D | T | D |
+   D = Diamond Block
+   E = Enchanted Golden Apple
+   C = Circuit Board
+   A = Advanced Healing Module
+   T = Totem Of Undying
+
+Sophisticated Repair Module  (shaped)
+   | W | C | W |
+   | A | D | S |
+   | W | C | W |
+   W = Wire
+   C = Circuit Board
+   A = Anvil
+   D = Advanced Repair Module
+   S = Smithing Table
+
+Tag Targeting Module  (shaped)
+   | W | S | W |
+   | P | B | P |
+   | W | C | W |
+   W = Wire
+   S = Spyglass
+   P = Player Head
+   B = Blank Module
+   C = Circuit Board
+
+Tower Base  (shaped)
+   | I | R | I |
+   | C | P | C |
+   | S | C | S |
+   I = Iron Ingot
+   R = Iron Nugget
+   C = Circuit Board
+   P = Power Core
+   S = Smooth Stone

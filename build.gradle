@@ -74,6 +74,10 @@ dependencies {
 
     // Origins
     modImplementation "io.github.apace100:origins-fabric:${project.origins_version}"
+
+    // REI, recipe viewer for the dev client only (not bundled or required)
+    modCompileOnly "me.shedaniel:RoughlyEnoughItems-api-fabric:${project.rei_version}"
+    modRuntimeOnly "me.shedaniel:RoughlyEnoughItems-fabric:${project.rei_version}"
 }
 
 processResources {

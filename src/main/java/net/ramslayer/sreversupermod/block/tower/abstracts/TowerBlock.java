@@ -31,8 +31,8 @@ import java.util.function.BooleanSupplier;
 public abstract class TowerBlock extends Block {
     // Set by the client, true when the player looking at the tooltip is a Conspiracy Theorist
     private static BooleanSupplier viewerHasAccess = () -> false;
-    // Per tick, 1 breaks instantly, 0.25 takes about 4 ticks
-    private static final float DISMANTLE_SPEED = 0.25f;
+    // How hard the owner's own tower counts as while dismantling it, 1.5 is stone
+    private static final float DISMANTLE_HARDNESS = 1.5f;
 
     public TowerBlock(Settings settings) {
         super(settings);
@@ -126,7 +126,8 @@ public abstract class TowerBlock extends Block {
     @Override
     protected float calcBlockBreakingDelta(BlockState state, PlayerEntity player, BlockView world, BlockPos pos) {
         if (canDismantle(world, pos, state, player)) {
-            return DISMANTLE_SPEED;
+            // Same formula as vanilla, so better pickaxes, Efficiency and Haste make it faster
+            return player.getBlockBreakingSpeed(state) / DISMANTLE_HARDNESS / 30f;
         }
         return super.calcBlockBreakingDelta(state, player, world, pos);
     }

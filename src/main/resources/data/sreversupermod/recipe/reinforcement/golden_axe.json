@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": [],
+  "base": {
+    "item": "minecraft:golden_axe"
+  },
+  "addition": {
+    "item": "sreversupermod:reinforcement_kit"
+  },
+  "result": {
+    "id": "minecraft:golden_axe",
+    "count": 1,
+    "components": {
+      "minecraft:enchantments": {
+        "levels": {
+          "minecraft:unbreaking": 5,
+          "minecraft:mending": 1
+        }
+      }
+    }
+  }
+}

@@ -10,6 +10,7 @@ import net.minecraft.world.World;
 import net.ramslayer.sreversupermod.block.tower.power.utils.TowerControllable;
 import net.ramslayer.sreversupermod.block.tower.power.utils.TowerControlledGoals;
 import net.ramslayer.sreversupermod.block.tower.power.utils.TowerTargetFilter;
+import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -17,12 +18,17 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import java.util.UUID;
+
 @Mixin(PigEntity.class)
 public abstract class PigControlMixin extends AnimalEntity implements TowerControllable {
     @Unique
     private long sreversupermod$controlledUntil;
     @Unique
     private TowerTargetFilter sreversupermod$targetFilter = TowerTargetFilter.EMPTY;
+    @Unique
+    @Nullable
+    private UUID sreversupermod$killCredit;
 
     protected PigControlMixin(EntityType<? extends AnimalEntity> entityType, World world) {
         super(entityType, world);
@@ -41,6 +47,17 @@ public abstract class PigControlMixin extends AnimalEntity implements TowerContr
     @Override
     public void sreversupermod$setTargetFilter(TowerTargetFilter filter) {
         sreversupermod$targetFilter = filter;
+    }
+
+    @Override
+    public void sreversupermod$setKillCredit(@Nullable UUID player) {
+        sreversupermod$killCredit = player;
+    }
+
+    @Override
+    @Nullable
+    public UUID sreversupermod$getKillCredit() {
+        return sreversupermod$killCredit;
     }
 
     // Pigs controlled by a tower attack other mobs like wolves, otherwise they stay normal pigs
