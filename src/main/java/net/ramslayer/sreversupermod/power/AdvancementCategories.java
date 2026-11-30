@@ -213,6 +213,16 @@ public class AdvancementCategories {
         if (amount != 0) instance.addPersistentModifier(new EntityAttributeModifier(id, amount, operation));
     }
 
+    // Modifier ids set in code here, so StaleModifierCleanup leaves them alone
+    public static Set<Identifier> modifierIds() {
+        Set<Identifier> ids = new HashSet<>();
+        for (Category category : Category.values()) {
+            ids.add(category.smallId);
+            ids.add(category.fullId);
+        }
+        return ids;
+    }
+
     public static boolean isSpeedrunner(Entity entity) {
         PowerHolderComponent component = PowerHolderComponent.getNullable(entity);
         return component != null && PowerManager.getOptional(POWER).map(component::hasPower).orElse(false);

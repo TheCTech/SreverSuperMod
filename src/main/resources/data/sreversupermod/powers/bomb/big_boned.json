@@ -1,0 +1,27 @@
+{
+  "type": "origins:multiple",
+
+  "health": {
+    "type": "origins:attribute",
+    "modifier": {
+      "id": "sreversupermod:bomb/big_boned_health",
+      "attribute": "minecraft:generic.max_health",
+      "amount": 80,
+      "operation": "add_value"
+    }
+  },
+
+  "full_stomach": {
+    "type": "origins:action_on_callback",
+    "entity_action_gained": {
+      "type": "origins:feed",
+      "nutrition": 40,
+      "saturation": 0.0625
+    },
+    "entity_action_respawned": {
+      "type": "origins:feed",
+      "nutrition": 40,
+      "saturation": 0.0625
+    }
+  }
+}

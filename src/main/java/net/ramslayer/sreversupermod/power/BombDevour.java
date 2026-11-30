@@ -20,7 +20,7 @@ import net.minecraft.util.math.MathHelper;
 import net.ramslayer.sreversupermod.SreverSuperMod;
 import net.ramslayer.sreversupermod.effect.ModEffects;
 
-// The Bomb, Devour: right-click a weak mob (or a very weak player) with an empty hand to eat it whole
+// The Bomb, Devour: right-click a weak mob (or a weak player) with an empty hand to eat it whole
 public class BombDevour {
     public static final Identifier POWER = SreverSuperMod.id("bomb/devour");
     // Mobs below this much health (3 = 1.5 hearts) can be eaten
@@ -28,8 +28,8 @@ public class BombDevour {
     // Each Appetite level adds this much (1 = half a heart), eating a mob gives one more level for 15 seconds
     public static final float HEALTH_PER_APPETITE_LEVEL = 1.0F;
     public static final int APPETITE_DURATION = 15 * 20;
-    // Appetite has no cap for mobs, but players always have to be this weak
-    public static final float MAX_PLAYER_HEALTH_TO_EAT = 2.5F;
+    // Players use the same limit (Appetite included), but it never goes above this (6 = 3 hearts)
+    public static final float MAX_PLAYER_HEALTH_TO_EAT = 6.0F;
     // Food gained is the mob's max health / this, between MIN and MAX food points
     public static final float HEALTH_PER_FOOD = 4.0F;
     public static final int MIN_FOOD = 2;

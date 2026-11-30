@@ -27,6 +27,7 @@ import net.ramslayer.sreversupermod.power.Paranoia;
 import net.ramslayer.sreversupermod.power.TowerAccess;
 import net.ramslayer.sreversupermod.power.RedArmorRestriction;
 import net.ramslayer.sreversupermod.power.RoutineBreak;
+import net.ramslayer.sreversupermod.power.StaleModifierCleanup;
 import net.ramslayer.sreversupermod.screen.ModScreenHandlers;
 import net.ramslayer.sreversupermod.sound.ModSounds;
 import org.slf4j.Logger;
@@ -67,6 +68,7 @@ public class SreverSuperMod implements ModInitializer {
         AdvancementCategories.register();
         BombLanding.register();
         BombDevour.register();
+        StaleModifierCleanup.register();
 	}
 
 	public static Identifier id(String path) {

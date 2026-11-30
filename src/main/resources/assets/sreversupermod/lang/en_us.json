@@ -289,10 +289,8 @@
 
   "origin.sreversupermod.bomb.name": "The Bomb",
   "origin.sreversupermod.bomb.description": "### TODO ###",
-  "power.sreversupermod.bomb.thick_shell.name": "Thick Shell",
-  "power.sreversupermod.bomb.thick_shell.description": "You have 100 health (50 hearts).",
-  "power.sreversupermod.bomb.big_stomach.name": "Big Stomach",
-  "power.sreversupermod.bomb.big_stomach.description": "Your hunger bar holds twice as much food, 2 full rows of drumsticks.",
+  "power.sreversupermod.bomb.big_boned.name": "Big Boned",
+  "power.sreversupermod.bomb.big_boned.description": "You have 100 health (50 hearts) and your hunger bar holds twice as much food, 2 full rows of drumsticks.",
   "power.sreversupermod.bomb.heavyweight.name": "Heavyweight",
   "power.sreversupermod.bomb.heavyweight.description": "Moving all that weight is tiring. You walk 25% slower, sprinting gives you Hunger, and every jump makes you hungrier.",
   "power.sreversupermod.bomb.wide_load.name": "Wide Load",
@@ -302,7 +300,7 @@
   "power.sreversupermod.bomb.fast_eater.name": "Fast Eater",
   "power.sreversupermod.bomb.fast_eater.description": "You eat everything twice as fast, as quick as dried kelp.",
   "power.sreversupermod.bomb.devour.name": "Devour",
-  "power.sreversupermod.bomb.devour.description": "Mobs under 1.5 hearts look like a snack. Right-click one with an empty hand to eat it whole, bigger mobs fill you up more. Every mob you eat gives you Appetite for 15 seconds, and each level lets you eat mobs with half a heart more health, with no limit. Players can be eaten too, but only under 1.25 hearts.",
+  "power.sreversupermod.bomb.devour.description": "Mobs under 1.5 hearts look like a snack. Right-click one with an empty hand to eat it whole, bigger mobs fill you up more. Every mob you eat gives you Appetite for 15 seconds, and each level lets you eat mobs with half a heart more health, with no limit. Players can be eaten too with the same limit, but it never goes above 3 hearts for them.",
   "effect.sreversupermod.appetite": "Appetite",
 
   "power.sreversupermod.shared.sensory_overload.name": "Autism",

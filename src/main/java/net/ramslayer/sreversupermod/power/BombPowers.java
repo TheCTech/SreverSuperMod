@@ -7,9 +7,9 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.Identifier;
 import net.ramslayer.sreversupermod.SreverSuperMod;
 
-// The Bomb, Big Stomach: 2 rows of food
+// The Bomb, Big Boned: 2 rows of food
 public class BombPowers {
-    public static final Identifier BIG_STOMACH = SreverSuperMod.id("bomb/big_stomach");
+    public static final Identifier BIG_STOMACH = SreverSuperMod.id("bomb/big_boned");
     public static final int VANILLA_MAX_FOOD = 20;
     public static final int BIG_STOMACH_MAX_FOOD = 40;
 
