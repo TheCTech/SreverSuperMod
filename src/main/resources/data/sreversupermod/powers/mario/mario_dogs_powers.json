@@ -158,6 +158,10 @@
           "resource": "sreversupermod:mario/mario_dogs_powers_spawn_delta_cooldown",
           "comparison": "<=",
           "compare_to": 0
+        },
+        {
+          "type": "origins:origin",
+          "origin": "sreversupermod:mario"
         }
       ]
     }
@@ -291,8 +295,12 @@
           "resource": "sreversupermod:mario/mario_dogs_powers_spawn_limes_cooldown",
           "comparison": "<=",
           "compare_to": 0
+        },
+        {
+          "type": "origins:origin",
+          "origin": "sreversupermod:mario"
         }
-      ]
+        ]
     }
   },
 

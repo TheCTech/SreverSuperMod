@@ -1,0 +1,79 @@
+{
+  "variants": {
+    "facing=north,powered=true": {
+      "model": "sreversupermod:block/pulse_counter_fire"
+    },
+    "facing=north,powered=false,ready=false,input=false": {
+      "model": "sreversupermod:block/pulse_counter_idle"
+    },
+    "facing=north,powered=false,ready=false,input=true": {
+      "model": "sreversupermod:block/pulse_counter_add"
+    },
+    "facing=north,powered=false,ready=true,input=false": {
+      "model": "sreversupermod:block/pulse_counter_ready"
+    },
+    "facing=north,powered=false,ready=true,input=true": {
+      "model": "sreversupermod:block/pulse_counter_ready_add"
+    },
+    "facing=east,powered=true": {
+      "model": "sreversupermod:block/pulse_counter_fire",
+      "y": 90
+    },
+    "facing=east,powered=false,ready=false,input=false": {
+      "model": "sreversupermod:block/pulse_counter_idle",
+      "y": 90
+    },
+    "facing=east,powered=false,ready=false,input=true": {
+      "model": "sreversupermod:block/pulse_counter_add",
+      "y": 90
+    },
+    "facing=east,powered=false,ready=true,input=false": {
+      "model": "sreversupermod:block/pulse_counter_ready",
+      "y": 90
+    },
+    "facing=east,powered=false,ready=true,input=true": {
+      "model": "sreversupermod:block/pulse_counter_ready_add",
+      "y": 90
+    },
+    "facing=south,powered=true": {
+      "model": "sreversupermod:block/pulse_counter_fire",
+      "y": 180
+    },
+    "facing=south,powered=false,ready=false,input=false": {
+      "model": "sreversupermod:block/pulse_counter_idle",
+      "y": 180
+    },
+    "facing=south,powered=false,ready=false,input=true": {
+      "model": "sreversupermod:block/pulse_counter_add",
+      "y": 180
+    },
+    "facing=south,powered=false,ready=true,input=false": {
+      "model": "sreversupermod:block/pulse_counter_ready",
+      "y": 180
+    },
+    "facing=south,powered=false,ready=true,input=true": {
+      "model": "sreversupermod:block/pulse_counter_ready_add",
+      "y": 180
+    },
+    "facing=west,powered=true": {
+      "model": "sreversupermod:block/pulse_counter_fire",
+      "y": 270
+    },
+    "facing=west,powered=false,ready=false,input=false": {
+      "model": "sreversupermod:block/pulse_counter_idle",
+      "y": 270
+    },
+    "facing=west,powered=false,ready=false,input=true": {
+      "model": "sreversupermod:block/pulse_counter_add",
+      "y": 270
+    },
+    "facing=west,powered=false,ready=true,input=false": {
+      "model": "sreversupermod:block/pulse_counter_ready",
+      "y": 270
+    },
+    "facing=west,powered=false,ready=true,input=true": {
+      "model": "sreversupermod:block/pulse_counter_ready_add",
+      "y": 270
+    }
+  }
+}

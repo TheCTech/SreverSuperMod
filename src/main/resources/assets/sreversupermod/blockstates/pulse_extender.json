@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,input=false,powered=false": {
+      "model": "sreversupermod:block/pulse_extender_idle"
+    },
+    "facing=north,input=false,powered=true": {
+      "model": "sreversupermod:block/pulse_extender_giving"
+    },
+    "facing=north,input=true,powered=false": {
+      "model": "sreversupermod:block/pulse_extender_on"
+    },
+    "facing=north,input=true,powered=true": {
+      "model": "sreversupermod:block/pulse_extender_on_giving"
+    },
+    "facing=east,input=false,powered=false": {
+      "model": "sreversupermod:block/pulse_extender_idle",
+      "y": 90
+    },
+    "facing=east,input=false,powered=true": {
+      "model": "sreversupermod:block/pulse_extender_giving",
+      "y": 90
+    },
+    "facing=east,input=true,powered=false": {
+      "model": "sreversupermod:block/pulse_extender_on",
+      "y": 90
+    },
+    "facing=east,input=true,powered=true": {
+      "model": "sreversupermod:block/pulse_extender_on_giving",
+      "y": 90
+    },
+    "facing=south,input=false,powered=false": {
+      "model": "sreversupermod:block/pulse_extender_idle",
+      "y": 180
+    },
+    "facing=south,input=false,powered=true": {
+      "model": "sreversupermod:block/pulse_extender_giving",
+      "y": 180
+    },
+    "facing=south,input=true,powered=false": {
+      "model": "sreversupermod:block/pulse_extender_on",
+      "y": 180
+    },
+    "facing=south,input=true,powered=true": {
+      "model": "sreversupermod:block/pulse_extender_on_giving",
+      "y": 180
+    },
+    "facing=west,input=false,powered=false": {
+      "model": "sreversupermod:block/pulse_extender_idle",
+      "y": 270
+    },
+    "facing=west,input=false,powered=true": {
+      "model": "sreversupermod:block/pulse_extender_giving",
+      "y": 270
+    },
+    "facing=west,input=true,powered=false": {
+      "model": "sreversupermod:block/pulse_extender_on",
+      "y": 270
+    },
+    "facing=west,input=true,powered=true": {
+      "model": "sreversupermod:block/pulse_extender_on_giving",
+      "y": 270
+    }
+  }
+}

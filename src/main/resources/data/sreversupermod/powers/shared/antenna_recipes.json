@@ -1,0 +1,85 @@
+{
+  "type": "origins:multiple",
+  "hidden": true,
+  "antenna_small_recipe": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        " L ",
+        "III",
+        "QWQ"
+      ],
+      "key": {
+        "L": {
+          "item": "minecraft:lightning_rod"
+        },
+        "I": {
+          "item": "minecraft:iron_ingot"
+        },
+        "Q": {
+          "item": "minecraft:quartz"
+        },
+        "W": {
+          "item": "sreversupermod:wire"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:antenna_small"
+      }
+    }
+  },
+  "antenna_recipe": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "A A",
+        "III",
+        " C "
+      ],
+      "key": {
+        "A": {
+          "item": "sreversupermod:antenna_small"
+        },
+        "I": {
+          "item": "minecraft:iron_ingot"
+        },
+        "C": {
+          "item": "sreversupermod:circuit_board"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:antenna"
+      }
+    }
+  },
+  "antenna_big_recipe": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "CAC",
+        "CAC",
+        "CAC"
+      ],
+      "key": {
+        "C": {
+          "item": "sreversupermod:circuit_board"
+        },
+        "A": {
+          "item": "sreversupermod:antenna"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:antenna_big"
+      }
+    }
+  }
+}

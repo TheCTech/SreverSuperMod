@@ -21,6 +21,12 @@ public class SreverSuperModClient implements ClientModInitializer {
         PotatoHoeClient.register();
 
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.TOWER_SEGMENT, RenderLayer.getCutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.FEEDBACK_COMPARATOR, RenderLayer.getCutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.REDSTONE_TIMER, RenderLayer.getCutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.PULSE_EXTENDER, RenderLayer.getCutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.PULSE_COUNTER, RenderLayer.getCutout());
+
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.CHUNK_LOADER, RenderLayer.getCutout());
 
         HandledScreens.register(ModScreenHandlers.TOWER_BASE, TowerBaseScreen::new);
         GlowColorsClient.register();
@@ -30,6 +36,10 @@ public class SreverSuperModClient implements ClientModInitializer {
         TowerBlock.setViewerHasAccess(() -> {
             var player = MinecraftClient.getInstance().player;
             return player != null && TowerAccess.hasPower(player);
+        });
+        TowerBlock.setViewerCraftsAntennas(() -> {
+            var player = MinecraftClient.getInstance().player;
+            return player != null && TowerAccess.craftsAntennas(player);
         });
     }
 }

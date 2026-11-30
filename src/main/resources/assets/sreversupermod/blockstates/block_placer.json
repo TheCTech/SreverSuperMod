@@ -1,0 +1,26 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "sreversupermod:block/block_placer_vertical",
+      "x": 180
+    },
+    "facing=up": {
+      "model": "sreversupermod:block/block_placer_vertical"
+    },
+    "facing=north": {
+      "model": "sreversupermod:block/block_placer"
+    },
+    "facing=east": {
+      "model": "sreversupermod:block/block_placer",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "sreversupermod:block/block_placer",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "sreversupermod:block/block_placer",
+      "y": 270
+    }
+  }
+}

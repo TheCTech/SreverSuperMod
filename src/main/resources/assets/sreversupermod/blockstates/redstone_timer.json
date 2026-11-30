@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=north,paused=true": {
+      "model": "sreversupermod:block/redstone_timer_paused"
+    },
+    "facing=north,paused=false,powered=false": {
+      "model": "sreversupermod:block/redstone_timer_running"
+    },
+    "facing=north,paused=false,powered=true": {
+      "model": "sreversupermod:block/redstone_timer_on"
+    },
+    "facing=east,paused=true": {
+      "model": "sreversupermod:block/redstone_timer_paused",
+      "y": 90
+    },
+    "facing=east,paused=false,powered=false": {
+      "model": "sreversupermod:block/redstone_timer_running",
+      "y": 90
+    },
+    "facing=east,paused=false,powered=true": {
+      "model": "sreversupermod:block/redstone_timer_on",
+      "y": 90
+    },
+    "facing=south,paused=true": {
+      "model": "sreversupermod:block/redstone_timer_paused",
+      "y": 180
+    },
+    "facing=south,paused=false,powered=false": {
+      "model": "sreversupermod:block/redstone_timer_running",
+      "y": 180
+    },
+    "facing=south,paused=false,powered=true": {
+      "model": "sreversupermod:block/redstone_timer_on",
+      "y": 180
+    },
+    "facing=west,paused=true": {
+      "model": "sreversupermod:block/redstone_timer_paused",
+      "y": 270
+    },
+    "facing=west,paused=false,powered=false": {
+      "model": "sreversupermod:block/redstone_timer_running",
+      "y": 270
+    },
+    "facing=west,paused=false,powered=true": {
+      "model": "sreversupermod:block/redstone_timer_on",
+      "y": 270
+    }
+  }
+}

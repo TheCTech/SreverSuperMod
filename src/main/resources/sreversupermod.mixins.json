@@ -20,7 +20,9 @@
     "GlowColorMixin",
     "LivingEntityAccessor",
     "HusbandryExhaustionMixin",
-    "SpeedrunnerAdvancementVisibilityMixin"
+    "SpeedrunnerAdvancementVisibilityMixin",
+    "FeedbackComparatorUpdateMixin",
+    "RedstoneWireConnectionMixin"
   ],
   "client": [
     "InGameHudAccessor",

@@ -1,0 +1,26 @@
+{
+  "type": "origins:prevent_entity_use",
+  "bientity_condition": {
+    "type": "origins:target_condition",
+    "condition": {
+      "type": "origins:or",
+      "conditions": [
+        {
+          "type": "origins:entity_type",
+          "entity_type": "minecraft:villager"
+        },
+        {
+          "type": "origins:entity_type",
+          "entity_type": "minecraft:wandering_trader"
+        }
+      ]
+    }
+  },
+  "bientity_action": {
+    "type": "origins:actor_action",
+    "action": {
+      "type": "origins:execute_command",
+      "command": "title @s actionbar {\"translate\":\"message.sreversupermod.redstone_sniffer.socially_awkward\"}"
+    }
+  }
+}

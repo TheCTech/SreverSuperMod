@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,powered=false": {
+      "model": "sreversupermod:block/feedback_comparator",
+      "y": 180
+    },
+    "facing=north,powered=true": {
+      "model": "sreversupermod:block/feedback_comparator_on",
+      "y": 180
+    },
+    "facing=east,powered=false": {
+      "model": "sreversupermod:block/feedback_comparator",
+      "y": 270
+    },
+    "facing=east,powered=true": {
+      "model": "sreversupermod:block/feedback_comparator_on",
+      "y": 270
+    },
+    "facing=south,powered=false": {
+      "model": "sreversupermod:block/feedback_comparator"
+    },
+    "facing=south,powered=true": {
+      "model": "sreversupermod:block/feedback_comparator_on"
+    },
+    "facing=west,powered=false": {
+      "model": "sreversupermod:block/feedback_comparator",
+      "y": 90
+    },
+    "facing=west,powered=true": {
+      "model": "sreversupermod:block/feedback_comparator_on",
+      "y": 90
+    }
+  }
+}

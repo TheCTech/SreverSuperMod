@@ -31,6 +31,8 @@ import java.util.function.BooleanSupplier;
 public abstract class TowerBlock extends Block {
     // Set by the client, true when the player looking at the tooltip is a Conspiracy Theorist
     private static BooleanSupplier viewerHasAccess = () -> false;
+    // Set by the client, true when the player looking at the tooltip can craft antennas but not use them (Redstone Sniffer)
+    private static BooleanSupplier viewerCraftsAntennas = () -> false;
     // How hard the owner's own tower counts as while dismantling it, 1.5 is stone
     private static final float DISMANTLE_HARDNESS = 1.5f;
 
@@ -40,6 +42,10 @@ public abstract class TowerBlock extends Block {
 
     public static void setViewerHasAccess(BooleanSupplier check) {
         viewerHasAccess = check;
+    }
+
+    public static void setViewerCraftsAntennas(BooleanSupplier check) {
+        viewerCraftsAntennas = check;
     }
 
 
@@ -137,11 +143,20 @@ public abstract class TowerBlock extends Block {
 
     @Override
     public void appendTooltip(ItemStack stack, Item.TooltipContext context, List<Text> tooltip, TooltipType options) {
+        List<Text> lines = new ArrayList<>();
+        addStatTooltip(lines);
+        // A Redstone Sniffer looking at an antenna: everything is crossed out, it's only a crafting ingredient to him
+        if (this instanceof AntennaBlock && !viewerHasAccess.getAsBoolean() && viewerCraftsAntennas.getAsBoolean()) {
+            tooltip.add(Text.translatable("tooltip.sreversupermod.tower.conspiracy_only").formatted(Formatting.DARK_GRAY, Formatting.STRIKETHROUGH));
+            for (Text line : lines) {
+                tooltip.add(line.copy().formatted(Formatting.DARK_GRAY, Formatting.STRIKETHROUGH));
+            }
+            tooltip.add(Text.translatable("tooltip.sreversupermod.tower.crafting_ingredient").formatted(Formatting.GREEN));
+            return;
+        }
         if (!viewerHasAccess.getAsBoolean()) {
             tooltip.add(Text.translatable("tooltip.sreversupermod.tower.conspiracy_only").formatted(Formatting.RED));
         }
-        List<Text> lines = new ArrayList<>();
-        addStatTooltip(lines);
         for (Text line : lines) {
             tooltip.add(line.copy().formatted(Formatting.GRAY));
         }

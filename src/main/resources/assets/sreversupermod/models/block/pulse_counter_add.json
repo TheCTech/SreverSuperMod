@@ -1,0 +1,7 @@
+{
+  "parent": "sreversupermod:block/pulse_counter",
+  "textures": {
+    "particle": "sreversupermod:block/pulse_counter_add",
+    "top": "sreversupermod:block/pulse_counter_add"
+  }
+}

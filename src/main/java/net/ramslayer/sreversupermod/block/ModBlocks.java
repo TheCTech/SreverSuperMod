@@ -2,6 +2,8 @@ package net.ramslayer.sreversupermod.block;
 
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
+import net.minecraft.block.Blocks;
+import net.minecraft.block.MapColor;
 import net.minecraft.block.piston.PistonBehavior;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
@@ -10,6 +12,12 @@ import net.minecraft.registry.Registry;
 import net.minecraft.sound.BlockSoundGroup;
 import net.minecraft.util.Identifier;
 import net.ramslayer.sreversupermod.SreverSuperMod;
+import net.ramslayer.sreversupermod.block.redstone.BlockPlacerBlock;
+import net.ramslayer.sreversupermod.block.redstone.ChunkLoaderBlock;
+import net.ramslayer.sreversupermod.block.redstone.PulseCounterBlock;
+import net.ramslayer.sreversupermod.block.redstone.PulseExtenderBlock;
+import net.ramslayer.sreversupermod.block.redstone.RedstoneTimerBlock;
+import net.ramslayer.sreversupermod.block.redstone.FeedbackComparatorBlock;
 import net.ramslayer.sreversupermod.block.tower.antenas.BigAntennaBlock;
 import net.ramslayer.sreversupermod.block.tower.antenas.BasicAntennaBlock;
 import net.ramslayer.sreversupermod.block.tower.antenas.SmallAntennaBlock;
@@ -67,6 +75,19 @@ public class ModBlocks {
     public static final Block ANTENNA =registerBlock("antenna", new BasicAntennaBlock(towerSettings().nonOpaque()));
     public static final Block ANTENNA_SMALL = registerBlock("antenna_small", new SmallAntennaBlock(towerSettings().nonOpaque()));
     public static final Block ANTENNA_BIG = registerBlock("antenna_big", new BigAntennaBlock(towerSettings().nonOpaque()));
+
+    public static final Block FEEDBACK_COMPARATOR = registerBlock("feedback_comparator",
+            new FeedbackComparatorBlock(AbstractBlock.Settings.copy(Blocks.COMPARATOR)));
+    public static final Block BLOCK_PLACER = registerBlock("block_placer",
+            new BlockPlacerBlock(AbstractBlock.Settings.copy(Blocks.DISPENSER).mapColor(MapColor.STONE_GRAY)));
+    public static final Block REDSTONE_TIMER = registerBlock("redstone_timer",
+            new RedstoneTimerBlock(AbstractBlock.Settings.copy(Blocks.REPEATER)));
+    public static final Block PULSE_EXTENDER = registerBlock("pulse_extender",
+            new PulseExtenderBlock(AbstractBlock.Settings.copy(Blocks.REPEATER)));
+    public static final Block PULSE_COUNTER = registerBlock("pulse_counter",
+            new PulseCounterBlock(AbstractBlock.Settings.copy(Blocks.COMPARATOR)));
+    public static final Block CHUNK_LOADER = registerBlock("chunk_loader",
+            new ChunkLoaderBlock(AbstractBlock.Settings.copy(Blocks.LODESTONE).nonOpaque().pistonBehavior(PistonBehavior.BLOCK)));
 
 
     private static AbstractBlock.Settings towerSettings() {

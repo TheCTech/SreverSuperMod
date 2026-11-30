@@ -4,12 +4,15 @@ import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.ramslayer.sreversupermod.SreverSuperMod;
+import net.ramslayer.sreversupermod.block.redstone.BlockPlacerBlockEntity;
 import net.ramslayer.sreversupermod.block.tower.TowerBaseBlockEntity;
 
 public class ModBlockEntities {
 
     public static final BlockEntityType<TowerBaseBlockEntity> TOWER_BASE = Registry.register(Registries.BLOCK_ENTITY_TYPE,
             SreverSuperMod.id("tower_base"), BlockEntityType.Builder.create(TowerBaseBlockEntity::new, ModBlocks.TOWER_BASE).build(null));
+    public static final BlockEntityType<BlockPlacerBlockEntity> BLOCK_PLACER = Registry.register(Registries.BLOCK_ENTITY_TYPE,
+            SreverSuperMod.id("block_placer"), BlockEntityType.Builder.create(BlockPlacerBlockEntity::new, ModBlocks.BLOCK_PLACER).build(null));
 
     public static void registerModBlockEntities() {
         SreverSuperMod.LOGGER.info("Registering block entities");

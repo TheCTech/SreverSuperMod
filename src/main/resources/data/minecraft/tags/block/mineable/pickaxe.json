@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "#sreversupermod:tower_blocks"
+    "#sreversupermod:tower_blocks",
+    "sreversupermod:block_placer",
+    "sreversupermod:chunk_loader"
   ]
 }

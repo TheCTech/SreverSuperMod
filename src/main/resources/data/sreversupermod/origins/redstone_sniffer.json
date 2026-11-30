@@ -1,6 +1,9 @@
 {
   "powers": [
-    "sreversupermod:redstone_sniffer/dyslexia"
+    "sreversupermod:redstone_sniffer/dyslexia",
+    "sreversupermod:redstone_sniffer/redstone_inventions",
+    "sreversupermod:redstone_sniffer/socially_awkward",
+    "sreversupermod:shared/antenna_recipes"
   ],
   "icon": {
     "id": "minecraft:redstone"

@@ -38,6 +38,14 @@ public class TowerAccess {
         });
     }
 
+    // Can craft antennas only as an ingredient
+    public static final Identifier ANTENNA_CRAFTER_POWER = SreverSuperMod.id("redstone_sniffer/redstone_inventions");
+
+    public static boolean craftsAntennas(PlayerEntity player) {
+        PowerHolderComponent component = PowerHolderComponent.getNullable(player);
+        return component != null && PowerManager.getOptional(ANTENNA_CRAFTER_POWER).map(component::hasPower).orElse(false);
+    }
+
     public static boolean canUse(PlayerEntity player) {
         return player.isCreative() || hasPower(player);
     }

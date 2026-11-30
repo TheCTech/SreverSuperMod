@@ -3,7 +3,8 @@
     "sreversupermod:conspiracy_theorist/5g_technician",
     "sreversupermod:conspiracy_theorist/paranoia",
     "sreversupermod:conspiracy_theorist/hunger_saturation",
-    "sreversupermod:conspiracy_theorist/weak_lungs"
+    "sreversupermod:conspiracy_theorist/weak_lungs",
+    "sreversupermod:shared/antenna_recipes"
   ],
   "icon": {
     "id": "minecraft:creeper_head"

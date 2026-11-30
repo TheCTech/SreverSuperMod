@@ -1,0 +1,30 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:redstone_torch",
+    "minecraft:repeater",
+    "minecraft:comparator",
+    "minecraft:target",
+    "minecraft:copper_bulb",
+    "minecraft:exposed_copper_bulb",
+    "minecraft:weathered_copper_bulb",
+    "minecraft:oxidized_copper_bulb",
+    "minecraft:lever",
+    "#minecraft:buttons",
+    "#minecraft:wooden_pressure_plates",
+    "minecraft:stone_pressure_plate",
+    "minecraft:polished_blackstone_pressure_plate",
+    "minecraft:light_weighted_pressure_plate",
+    "minecraft:heavy_weighted_pressure_plate",
+    "minecraft:tripwire_hook",
+    "minecraft:daylight_detector",
+    "minecraft:piston",
+    "minecraft:dispenser",
+    "minecraft:dropper",
+    "minecraft:crafter",
+    "minecraft:hopper",
+    "minecraft:observer",
+    "minecraft:note_block",
+    "minecraft:redstone_lamp"
+  ]
+}

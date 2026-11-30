@@ -1,0 +1,7 @@
+{
+  "parent": "sreversupermod:block/redstone_timer_lit",
+  "textures": {
+    "particle": "sreversupermod:block/redstone_timer_on",
+    "top": "sreversupermod:block/redstone_timer_on"
+  }
+}

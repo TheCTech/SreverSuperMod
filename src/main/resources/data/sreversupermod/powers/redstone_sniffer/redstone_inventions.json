@@ -1,0 +1,264 @@
+{
+  "type": "origins:multiple",
+  "bulk_single": {
+    "type": "origins:modify_crafting",
+    "item_condition": {
+      "type": "origins:and",
+      "conditions": [
+        {
+          "type": "origins:ingredient",
+          "ingredient": {
+            "tag": "sreversupermod:redstone_sniffer_bulk_craftable"
+          }
+        },
+        {
+          "type": "origins:amount",
+          "comparison": "==",
+          "compare_to": 1
+        }
+      ]
+    },
+    "item_action": {
+      "type": "origins:modify",
+      "modifier": "sreversupermod:redstone_sniffer/times_four_from_1"
+    }
+  },
+  "bulk_double": {
+    "type": "origins:modify_crafting",
+    "item_condition": {
+      "type": "origins:and",
+      "conditions": [
+        {
+          "type": "origins:ingredient",
+          "ingredient": {
+            "tag": "sreversupermod:redstone_sniffer_bulk_craftable"
+          }
+        },
+        {
+          "type": "origins:amount",
+          "comparison": "==",
+          "compare_to": 2
+        }
+      ]
+    },
+    "item_action": {
+      "type": "origins:modify",
+      "modifier": "sreversupermod:redstone_sniffer/times_four_from_2"
+    }
+  },
+  "bulk_quadruple": {
+    "type": "origins:modify_crafting",
+    "item_condition": {
+      "type": "origins:and",
+      "conditions": [
+        {
+          "type": "origins:ingredient",
+          "ingredient": {
+            "tag": "sreversupermod:redstone_sniffer_bulk_craftable"
+          }
+        },
+        {
+          "type": "origins:amount",
+          "comparison": "==",
+          "compare_to": 4
+        }
+      ]
+    },
+    "item_action": {
+      "type": "origins:modify",
+      "modifier": "sreversupermod:redstone_sniffer/times_four_from_4"
+    }
+  },
+  "slime_block": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shapeless",
+      "category": "redstone",
+      "ingredients": [
+        {
+          "item": "minecraft:honey_block"
+        },
+        {
+          "item": "minecraft:lime_dye"
+        }
+      ],
+      "result": {
+        "count": 1,
+        "id": "minecraft:slime_block"
+      }
+    }
+  },
+  "honey_block": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shapeless",
+      "category": "redstone",
+      "ingredients": [
+        {
+          "item": "minecraft:slime_block"
+        },
+        {
+          "item": "minecraft:yellow_dye"
+        }
+      ],
+      "result": {
+        "count": 1,
+        "id": "minecraft:honey_block"
+      }
+    }
+  },
+  "feedback_comparator": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shapeless",
+      "category": "redstone",
+      "ingredients": [
+        {
+          "item": "minecraft:comparator"
+        },
+        {
+          "item": "minecraft:repeater"
+        },
+        {
+          "item": "minecraft:redstone"
+        }
+      ],
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:feedback_comparator"
+      }
+    }
+  },
+  "block_placer": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "redstone",
+      "pattern": [
+        "CCC",
+        "CPC",
+        "CRC"
+      ],
+      "key": {
+        "C": {
+          "item": "minecraft:cobblestone"
+        },
+        "P": {
+          "item": "minecraft:piston"
+        },
+        "R": {
+          "item": "minecraft:redstone"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:block_placer"
+      }
+    }
+  },
+  "redstone_timer": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "redstone",
+      "pattern": [
+        "TRT",
+        "SSS"
+      ],
+      "key": {
+        "T": {
+          "item": "minecraft:redstone_torch"
+        },
+        "R": {
+          "item": "minecraft:clock"
+        },
+        "S": {
+          "item": "minecraft:stone"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:redstone_timer"
+      }
+    }
+  },
+  "pulse_extender": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "redstone",
+      "pattern": [
+        "TRT",
+        "SSS"
+      ],
+      "key": {
+        "T": {
+          "item": "minecraft:redstone_torch"
+        },
+        "R": {
+          "item": "minecraft:repeater"
+        },
+        "S": {
+          "item": "minecraft:stone"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:pulse_extender"
+      }
+    }
+  },
+  "pulse_counter": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "redstone",
+      "pattern": [
+        "TCT",
+        "SSS"
+      ],
+      "key": {
+        "T": {
+          "item": "minecraft:redstone_torch"
+        },
+        "C": {
+          "item": "minecraft:comparator"
+        },
+        "S": {
+          "item": "minecraft:stone"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:pulse_counter"
+      }
+    }
+  },
+  "chunk_loader": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "redstone",
+      "pattern": [
+        "OEO",
+        "ERE",
+        "OEO"
+      ],
+      "key": {
+        "O": {
+          "item": "minecraft:obsidian"
+        },
+        "E": {
+          "item": "minecraft:ender_pearl"
+        },
+        "R": {
+          "item": "minecraft:redstone_block"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:chunk_loader"
+      }
+    }
+  }
+}

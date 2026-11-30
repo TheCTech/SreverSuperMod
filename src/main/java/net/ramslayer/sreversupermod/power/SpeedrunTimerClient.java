@@ -18,7 +18,8 @@ import net.ramslayer.sreversupermod.SreverSuperMod;
 import java.util.ArrayDeque;
 import java.util.Deque;
 
-// Speedrun timer HUD for the Speedrunner origin, in the top-right corner, counting from when the player joined the world
+// Speedrun timer HUD for the Speedrunner origin, in the top-right corner, counting from when the player got the origin
+// (or joined the world with it). Nothing runs for players without it, so switching to Speedrunner starts at 0.0.
 public class SpeedrunTimerClient {
     public static final Identifier POWER = SreverSuperMod.id("speedrunner/speedrun_setup");
 
@@ -46,6 +47,7 @@ public class SpeedrunTimerClient {
     private static final double GROW_THRESHOLD = 1.5;
     private static final float GROW_SECONDS = 30;
 
+    // -1 while the timer isn't running (no player, or the player doesn't have the Speedrunner origin)
     private static long startNanos = -1;
     // When the pause menu was opened, -1 while not paused; the timer stands still in between
     private static long pausedSinceNanos = -1;
@@ -67,14 +69,10 @@ public class SpeedrunTimerClient {
 
     public static void register() {
         ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> {
-            startNanos = System.nanoTime();
             pausedSinceNanos = -1;
-            campSpot = null;
-            CAMP_HISTORY_SPOTS.clear();
-            growth = 0f;
-            lastGrowthNanos = -1;
+            stop();
         });
-        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> startNanos = -1);
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> stop());
         ClientTickEvents.END_CLIENT_TICK.register(SpeedrunTimerClient::trackCamping);
         HudRenderCallback.EVENT.register((context, tickCounter) -> {
             // The pause menu (and its sub-screens) blur the HUD, so there it is drawn over the blur instead (ScreenBackgroundMixin)
@@ -94,12 +92,16 @@ public class SpeedrunTimerClient {
     // Leaving the current spot's CAMP_RADIUS bubble moves the spot. Landing near one of the last CAMP_HISTORY spots
     // keeps the camping clock going (going back and forth still counts), a brand-new place restarts it.
     // Changing dimension, respawning (a new player object), joining or having no player resets everything.
+    // Only while the player has the Speedrunner origin: without it the timer and camping clock are stopped and
+    // cleared, and gaining it starts both from zero.
     private static void trackCamping(MinecraftClient client) {
         updatePause(client);
-        if (client.player == null) {
-            campSpot = null;
-            CAMP_HISTORY_SPOTS.clear();
+        if (client.player == null || !hasPower(client.player)) {
+            stop();
             return;
+        }
+        if (startNanos < 0) {
+            startNanos = now();
         }
         Vec3d pos = client.player.getPos();
         if (campSpot == null || campPlayer != client.player || campWorld != client.player.getWorld()) {
@@ -140,6 +142,17 @@ public class SpeedrunTimerClient {
         }
     }
 
+    // Stops the timer and forgets all camping state
+    private static void stop() {
+        startNanos = -1;
+        campSpot = null;
+        campWorld = null;
+        campPlayer = null;
+        CAMP_HISTORY_SPOTS.clear();
+        growth = 0f;
+        lastGrowthNanos = -1;
+    }
+
     private static boolean isNear(Vec3d pos, Vec3d spot) {
         return pos.squaredDistanceTo(spot) <= CAMP_RADIUS * CAMP_RADIUS;
     }
@@ -170,7 +183,9 @@ public class SpeedrunTimerClient {
             pausedSinceNanos = System.nanoTime();
         } else if (!paused && pausedSinceNanos >= 0) {
             long pausedFor = System.nanoTime() - pausedSinceNanos;
-            startNanos += pausedFor;
+            if (startNanos >= 0) {
+                startNanos += pausedFor;
+            }
             campSinceNanos += pausedFor;
             for (int i = CAMP_HISTORY_SPOTS.size(); i > 0; i--) {
                 CampSpot spot = CAMP_HISTORY_SPOTS.removeFirst();

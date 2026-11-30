@@ -56,6 +56,12 @@ public class ModItemGroups {
                         entries.add(ModBlocks.ANTENNA);
                         entries.add(ModBlocks.ANTENNA_SMALL);
                         entries.add(ModBlocks.ANTENNA_BIG);
+                        entries.add(ModBlocks.FEEDBACK_COMPARATOR);
+                        entries.add(ModBlocks.BLOCK_PLACER);
+                        entries.add(ModBlocks.REDSTONE_TIMER);
+                        entries.add(ModBlocks.PULSE_EXTENDER);
+                        entries.add(ModBlocks.PULSE_COUNTER);
+                        entries.add(ModBlocks.CHUNK_LOADER);
                     }).build());
 
 
