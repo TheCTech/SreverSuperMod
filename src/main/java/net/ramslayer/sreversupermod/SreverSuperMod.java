@@ -8,6 +8,9 @@ import net.ramslayer.sreversupermod.block.ModBlockEntities;
 import net.ramslayer.sreversupermod.block.ModBlocks;
 import net.ramslayer.sreversupermod.block.tower.gui.TowerTargetFilterPayload;
 import net.ramslayer.sreversupermod.block.tower.power.glow.GlowColorPayload;
+import net.ramslayer.sreversupermod.effect.ModEffects;
+import net.ramslayer.sreversupermod.power.BombDevour;
+import net.ramslayer.sreversupermod.power.BombLanding;
 import net.ramslayer.sreversupermod.entity.ModEntities;
 import net.ramslayer.sreversupermod.item.ModItemGroups;
 import net.ramslayer.sreversupermod.event.PlayerHeadDrops;
@@ -44,6 +47,7 @@ public class SreverSuperMod implements ModInitializer {
         ModBlockEntities.registerModBlockEntities();
         ModEntities.registerModEntities();
         ModSounds.registerModSounds();
+        ModEffects.registerModEffects();
         ModScreenHandlers.registerModScreenHandlers();
         TowerTargetFilterPayload.register();
         GlowColorPayload.register();
@@ -61,6 +65,8 @@ public class SreverSuperMod implements ModInitializer {
         PlayerHeadDrops.register();
         HumanJukebox.register();
         AdvancementCategories.register();
+        BombLanding.register();
+        BombDevour.register();
 	}
 
 	public static Identifier id(String path) {

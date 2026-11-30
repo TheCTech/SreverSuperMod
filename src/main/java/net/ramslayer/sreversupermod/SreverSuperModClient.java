@@ -10,6 +10,8 @@ import net.ramslayer.sreversupermod.block.tower.abstracts.TowerBlock;
 import net.ramslayer.sreversupermod.block.tower.gui.TowerBaseScreen;
 import net.ramslayer.sreversupermod.block.tower.power.glow.GlowColorsClient;
 import net.ramslayer.sreversupermod.item.potatohoe.PotatoHoeClient;
+import net.ramslayer.sreversupermod.power.BombDevourClient;
+import net.ramslayer.sreversupermod.power.BombLandingClient;
 import net.ramslayer.sreversupermod.power.HumanJukeboxClient;
 import net.ramslayer.sreversupermod.power.SpeedrunTimerClient;
 import net.ramslayer.sreversupermod.power.TowerAccess;
@@ -32,6 +34,8 @@ public class SreverSuperModClient implements ClientModInitializer {
         GlowColorsClient.register();
         HumanJukeboxClient.register();
         SpeedrunTimerClient.register();
+        BombLandingClient.register();
+        BombDevourClient.register();
 
         TowerBlock.setViewerHasAccess(() -> {
             var player = MinecraftClient.getInstance().player;

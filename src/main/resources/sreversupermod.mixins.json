@@ -22,14 +22,22 @@
     "HusbandryExhaustionMixin",
     "SpeedrunnerAdvancementVisibilityMixin",
     "FeedbackComparatorUpdateMixin",
-    "RedstoneWireConnectionMixin"
+    "RedstoneWireConnectionMixin",
+    "BombHungerMixin",
+    "BombPlayerMixin",
+    "BombLandingMixin",
+    "SixtySevenPlayerInventoryMixin",
+    "SixtySevenSlotMixin"
   ],
   "client": [
     "InGameHudAccessor",
     "ScreenBackgroundMixin",
     "ClientAdvancementProgressAccessor",
     "SpeedrunnerAdvancementWidgetMixin",
-    "SpeedrunnerAdvancementsScreenMixin"
+    "SpeedrunnerAdvancementsScreenMixin",
+    "BombFoodHudMixin",
+    "BombCameraShakeMixin",
+    "EffectLevelNameMixin"
   ],
   "injectors": {
     "defaultRequire": 1

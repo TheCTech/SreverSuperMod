@@ -1,0 +1,15 @@
+{
+  "powers": [
+    "sreversupermod:bomb/thick_shell",
+    "sreversupermod:bomb/big_stomach",
+    "sreversupermod:bomb/heavyweight",
+    "sreversupermod:bomb/wide_load",
+    "sreversupermod:bomb/heavy_landing",
+    "sreversupermod:bomb/fast_eater",
+    "sreversupermod:bomb/devour"
+  ],
+  "icon": {
+    "id": "minecraft:porkchop"
+  },
+  "impact": 2
+}

@@ -1,0 +1,14 @@
+{
+  "type": "origins:action_when_damage_taken",
+  "damage_condition": {
+    "type": "origins:in_tag",
+    "tag": "minecraft:is_fall"
+  },
+  "entity_action": {
+    "type": "origins:explode",
+    "power": 3,
+    "destruction_type": "destroy",
+    "damage_self": false,
+    "create_fire": false
+  }
+}

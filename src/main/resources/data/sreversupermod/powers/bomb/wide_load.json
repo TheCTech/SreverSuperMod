@@ -1,0 +1,29 @@
+{
+  "type": "origins:attribute",
+  "modifiers": [
+    {
+      "id": "sreversupermod:bomb/wide_load_hitbox",
+      "attribute": "additionalentityattributes:generic.hitbox_width",
+      "amount": 0.75,
+      "operation": "add_multiplied_base"
+    },
+    {
+      "id": "sreversupermod:bomb/wide_load_model",
+      "attribute": "additionalentityattributes:generic.model_width",
+      "amount": 0.75,
+      "operation": "add_multiplied_base"
+    },
+    {
+      "id": "sreversupermod:bomb/wide_load_hitbox_height",
+      "attribute": "additionalentityattributes:generic.hitbox_height",
+      "amount": -0.1,
+      "operation": "add_multiplied_base"
+    },
+    {
+      "id": "sreversupermod:bomb/wide_load_model_height",
+      "attribute": "additionalentityattributes:generic.model_height",
+      "amount": -0.1,
+      "operation": "add_multiplied_base"
+    }
+  ]
+}

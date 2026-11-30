@@ -1,0 +1,9 @@
+{
+  "type": "origins:attribute",
+  "modifier": {
+    "id": "sreversupermod:bomb/thick_shell",
+    "attribute": "minecraft:generic.max_health",
+    "amount": 80,
+    "operation": "add_value"
+  }
+}

@@ -2,7 +2,8 @@
   "powers": [
     "sreversupermod:mario/mario_dogs_power_manager",
     "sreversupermod:mario/basketball_speed",
-    "sreversupermod:mario/no_nighttime_activities"
+    "sreversupermod:mario/no_nighttime_activities",
+    "sreversupermod:mario/sixty_seven"
   ],
   "icon": {
     "id": "sreversupermod:basketball"

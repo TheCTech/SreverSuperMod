@@ -1,0 +1,44 @@
+{
+  "type": "origins:multiple",
+
+  "sprint_hunger": {
+    "type": "origins:action_over_time",
+    "interval": 20,
+    "condition": {
+      "type": "origins:sprinting"
+    },
+    "entity_action": {
+      "type": "origins:apply_effect",
+      "effect": {
+        "id": "minecraft:hunger",
+        "duration": 40,
+        "amplifier": 0,
+        "is_ambient": true,
+        "show_particles": false,
+        "show_icon": true
+      }
+    }
+  },
+
+  "slow": {
+    "type": "origins:attribute",
+    "modifier": {
+      "id": "sreversupermod:bomb/heavyweight_slow",
+      "attribute": "minecraft:generic.movement_speed",
+      "amount": -0.25,
+      "operation": "add_multiplied_total"
+    }
+  },
+
+  "jump_cost": {
+    "type": "origins:modify_jump",
+    "modifier": {
+      "operation": "add_base_early",
+      "amount": 0
+    },
+    "entity_action": {
+      "type": "origins:exhaust",
+      "amount": 1.0
+    }
+  }
+}

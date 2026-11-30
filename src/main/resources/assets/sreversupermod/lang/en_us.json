@@ -137,6 +137,8 @@
   "power.sreversupermod.mario.no_nighttime_activities.description": "\"People who respect themselves go to sleep before 9pm\"\nYour capabilities are heavily reduced at night.",
   "power.sreversupermod.mario.mario_dogs_power_manager.name": "Delta and Limes",
   "power.sreversupermod.mario.mario_dogs_power_manager.description": "You are the proud owner of Delta and Limes. They are 2 buffed dogs both having 50 hp, 8 attack damage and boosted speed. They are summoned by default and respawn 120s after death.",
+  "power.sreversupermod.mario.sixty_seven.name": "Sixty Seven",
+  "power.sreversupermod.mario.sixty_seven.description": "Your items that normally stack to 64 stack to 67 in your inventory instead.",
   "message.sreversupermod.mario.delta_died": "Delta died and will respawn in 120 seconds.",
   "message.sreversupermod.mario.limes_died": "Limes died and will respawn in 120 seconds.",
   "message.sreversupermod.mario.go_to_sleep": "It is late, time to go to sleep!",
@@ -285,11 +287,31 @@
   "advancements.sreversupermod.speedrunner.husbandry.small": "%s%% slower hunger",
   "advancements.sreversupermod.speedrunner.husbandry.full": "+2 hearts",
 
+  "origin.sreversupermod.bomb.name": "The Bomb",
+  "origin.sreversupermod.bomb.description": "### TODO ###",
+  "power.sreversupermod.bomb.thick_shell.name": "Thick Shell",
+  "power.sreversupermod.bomb.thick_shell.description": "You have 100 health (50 hearts).",
+  "power.sreversupermod.bomb.big_stomach.name": "Big Stomach",
+  "power.sreversupermod.bomb.big_stomach.description": "Your hunger bar holds twice as much food, 2 full rows of drumsticks.",
+  "power.sreversupermod.bomb.heavyweight.name": "Heavyweight",
+  "power.sreversupermod.bomb.heavyweight.description": "Moving all that weight is tiring. You walk 25% slower, sprinting gives you Hunger, and every jump makes you hungrier.",
+  "power.sreversupermod.bomb.wide_load.name": "Wide Load",
+  "power.sreversupermod.bomb.wide_load.description": "You are 1.75x wider and a bit shorter (0.9x) than everyone else, and so is your hitbox.",
+  "power.sreversupermod.bomb.heavy_landing.name": "Heavy Landing",
+  "power.sreversupermod.bomb.heavy_landing.description": "You hit the ground hard. Falling 2 or more blocks makes a heavy thud and shakes the screen of everyone nearby, and the further you fall the stronger it gets. Falling 5 or more blocks also smashes the ground like a mace, hurting and knocking back everything around you.",
+  "power.sreversupermod.bomb.fast_eater.name": "Fast Eater",
+  "power.sreversupermod.bomb.fast_eater.description": "You eat everything twice as fast, as quick as dried kelp.",
+  "power.sreversupermod.bomb.devour.name": "Devour",
+  "power.sreversupermod.bomb.devour.description": "Mobs under 1.5 hearts look like a snack. Right-click one with an empty hand to eat it whole, bigger mobs fill you up more. Every mob you eat gives you Appetite for 15 seconds, and each level lets you eat mobs with half a heart more health, with no limit. Players can be eaten too, but only under 1.25 hearts.",
+  "effect.sreversupermod.appetite": "Appetite",
+
   "power.sreversupermod.shared.sensory_overload.name": "Autism",
   "power.sreversupermod.shared.sensory_overload.description": "Crowds, loud noises and broken routines are too much. Coming near 5 villagers or 2 players, or using a different bed or crafting table than last time, gives you 30 seconds of nausea. Explosions, thunder, note blocks and roars nearby slow and blind you for a moment.",
   "message.sreversupermod.shared.routine_bed": "This isn't your bed... you don't like this change.",
   "message.sreversupermod.shared.routine_crafting_table": "This isn't your usual crafting table... you don't like this change.",
 
   "power.sreversupermod.unused.random_effects.name": "That's random",
-  "power.sreversupermod.unused.random_effects.description": "You get a random level III effect lasting for 2 minutes (this does stack)"
+  "power.sreversupermod.unused.random_effects.description": "You get a random level III effect lasting for 2 minutes (this does stack)",
+  "power.sreversupermod.unused.short_fuse.name": "Short Fuse",
+  "power.sreversupermod.unused.short_fuse.description": "Whenever you take fall damage, you explode."
 }
