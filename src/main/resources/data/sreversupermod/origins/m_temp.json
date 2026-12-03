@@ -1,0 +1,11 @@
+{
+  "powers": [
+    "sreversupermod:m_temp/geography_master",
+    "sreversupermod:m_temp/big_feet",
+    "sreversupermod:m_temp/sneak_invisibility"
+  ],
+  "icon": {
+    "id": "minecraft:filled_map"
+  },
+  "impact": 1
+}

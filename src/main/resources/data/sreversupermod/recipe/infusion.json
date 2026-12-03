@@ -1,0 +1,9 @@
+{
+  "type": "sreversupermod:infusion",
+  "base": {
+    "tag": "sreversupermod:infusable"
+  },
+  "addition": {
+    "tag": "sreversupermod:infusions"
+  }
+}

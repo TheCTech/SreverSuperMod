@@ -1,0 +1,13 @@
+{
+  "powers": [
+    "sreversupermod:iron_miner/iron_armor",
+    "sreversupermod:iron_miner/worthy",
+    "sreversupermod:iron_miner/anvil_drop",
+    "sreversupermod:iron_miner/bad_back",
+    "sreversupermod:iron_miner/lightning_rod"
+  ],
+  "icon": {
+    "id": "minecraft:iron_ingot"
+  },
+  "impact": 2
+}

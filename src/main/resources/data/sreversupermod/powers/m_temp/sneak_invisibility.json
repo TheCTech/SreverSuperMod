@@ -1,0 +1,38 @@
+{
+  "type": "origins:multiple",
+  "invisibility": {
+    "type": "origins:invisibility",
+    "render_armor": false,
+    "render_outline": false,
+    "condition": {
+      "type": "origins:sneaking"
+    }
+  },
+  "hidden_gear": {
+    "type": "origins:prevent_feature_render",
+    "condition": {
+      "type": "origins:sneaking"
+    }
+  },
+  "potion": {
+    "type": "origins:action_over_time",
+    "interval": 5,
+    "entity_action": {
+      "type": "origins:apply_effect",
+      "effect": {
+        "id": "minecraft:invisibility",
+        "duration": 220,
+        "amplifier": 0,
+        "show_particles": true,
+        "show_icon": true
+      }
+    },
+    "falling_action": {
+      "type": "origins:clear_effect",
+      "effect": "minecraft:invisibility"
+    },
+    "condition": {
+      "type": "origins:sneaking"
+    }
+  }
+}

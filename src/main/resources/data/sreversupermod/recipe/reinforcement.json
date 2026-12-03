@@ -1,0 +1,9 @@
+{
+  "type": "sreversupermod:reinforcement",
+  "base": {
+    "tag": "sreversupermod:reinforceable"
+  },
+  "addition": {
+    "item": "sreversupermod:reinforcement_kit"
+  }
+}

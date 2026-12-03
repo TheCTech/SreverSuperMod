@@ -7,7 +7,6 @@
     "PotatoHarvestMixin",
     "FarmlandTrampleMixin",
     "AnvilDyslexiaMixin",
-    "SmithingReinforcementKitMixin",
     "LoudGameEventMixin",
     "BellRingMixin",
     "FakeBlockResyncMixin",
@@ -27,7 +26,10 @@
     "BombPlayerMixin",
     "BombLandingMixin",
     "SixtySevenPlayerInventoryMixin",
-    "SixtySevenSlotMixin"
+    "SixtySevenSlotMixin",
+    "InfusionSmithingRefundMixin",
+    "LivingEntityOverburdenedMixin",
+    "BigFeetCraftMixin"
   ],
   "client": [
     "InGameHudAccessor",

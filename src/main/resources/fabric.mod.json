@@ -23,6 +23,9 @@
 		],
       "client": [
         "net.ramslayer.sreversupermod.SreverSuperModClient"
+      ],
+      "rei_client": [
+        "net.ramslayer.sreversupermod.compat.rei.SreverReiPlugin"
       ]
 	},
 	"mixins": [

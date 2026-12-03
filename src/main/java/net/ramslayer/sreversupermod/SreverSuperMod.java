@@ -4,17 +4,26 @@ import net.fabricmc.api.ModInitializer;
 
 import net.minecraft.util.Identifier;
 
+import net.ramslayer.sreversupermod.power.ironminer.AnvilDrop;
+import net.ramslayer.sreversupermod.power.ironminer.BadBack;
+import net.ramslayer.sreversupermod.power.ironminer.LightningRod;
+import net.ramslayer.sreversupermod.power.mtemp.BigFeet;
+import net.ramslayer.sreversupermod.power.mtemp.GeographyMaster;
 import net.ramslayer.sreversupermod.block.ModBlockEntities;
 import net.ramslayer.sreversupermod.block.ModBlocks;
 import net.ramslayer.sreversupermod.block.tower.gui.TowerTargetFilterPayload;
+import net.ramslayer.sreversupermod.condition.ModConditionTypes;
+import net.ramslayer.sreversupermod.action.ModActionTypes;
 import net.ramslayer.sreversupermod.block.tower.power.glow.GlowColorPayload;
 import net.ramslayer.sreversupermod.effect.ModEffects;
+import net.ramslayer.sreversupermod.effect.ModPotions;
 import net.ramslayer.sreversupermod.power.BombDevour;
 import net.ramslayer.sreversupermod.power.BombLanding;
 import net.ramslayer.sreversupermod.entity.ModEntities;
 import net.ramslayer.sreversupermod.item.ModItemGroups;
 import net.ramslayer.sreversupermod.event.PlayerHeadDrops;
 import net.ramslayer.sreversupermod.item.ModItems;
+import net.ramslayer.sreversupermod.item.infusion.Infusions;
 import net.ramslayer.sreversupermod.item.powercore.PowerCoreHum;
 import net.ramslayer.sreversupermod.item.tinfoil.TinFoilHat;
 import net.ramslayer.sreversupermod.item.potatohoe.PotatoHarvest;
@@ -44,11 +53,15 @@ public class SreverSuperMod implements ModInitializer {
         ModItemGroups.registerItemGroups();
 
         ModItems.registerModItems();
+        Infusions.register();
+        ModConditionTypes.register();
+        ModActionTypes.register();
         ModBlocks.registerModBlocks();
         ModBlockEntities.registerModBlockEntities();
         ModEntities.registerModEntities();
         ModSounds.registerModSounds();
         ModEffects.registerModEffects();
+        ModPotions.registerModPotions();
         ModScreenHandlers.registerModScreenHandlers();
         TowerTargetFilterPayload.register();
         GlowColorPayload.register();
@@ -68,6 +81,11 @@ public class SreverSuperMod implements ModInitializer {
         AdvancementCategories.register();
         BombLanding.register();
         BombDevour.register();
+        BadBack.register();
+        AnvilDrop.register();
+        LightningRod.register();
+        GeographyMaster.register();
+        BigFeet.register();
         StaleModifierCleanup.register();
 	}
 

@@ -1,0 +1,14 @@
+{
+  "description": {
+    "translate": "enchantment.sreversupermod.autosmelt",
+    "color": "#FF7A1A"
+  },
+  "supported_items": "#sreversupermod:infusable/autosmelt",
+  "exclusive_set": "minecraft:silk_touch",
+  "weight": 1,
+  "max_level": 3,
+  "min_cost": { "base": 100, "per_level_above_first": 0 },
+  "max_cost": { "base": 100, "per_level_above_first": 0 },
+  "anvil_cost": 8,
+  "slots": ["mainhand"]
+}

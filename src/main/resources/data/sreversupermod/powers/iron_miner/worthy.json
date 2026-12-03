@@ -1,0 +1,435 @@
+{
+  "type": "origins:multiple",
+  "iron_fortune_1": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "P#P",
+        "#B#",
+        "P#P"
+      ],
+      "key": {
+        "P": {
+          "item": "minecraft:raw_iron"
+        },
+        "#": {
+          "item": "minecraft:iron_ingot"
+        },
+        "B": {
+          "item": "minecraft:iron_block"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:iron_fortune_infusion_1"
+      }
+    }
+  },
+  "iron_fortune_2": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "P#P",
+        "#B#",
+        "P#P"
+      ],
+      "key": {
+        "P": {
+          "item": "sreversupermod:iron_fortune_infusion_1"
+        },
+        "#": {
+          "item": "minecraft:iron_ingot"
+        },
+        "B": {
+          "item": "minecraft:iron_block"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:iron_fortune_infusion_2"
+      }
+    }
+  },
+  "iron_fortune_3": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "P#P",
+        "#B#",
+        "P#P"
+      ],
+      "key": {
+        "P": {
+          "item": "sreversupermod:iron_fortune_infusion_2"
+        },
+        "#": {
+          "item": "minecraft:iron_ingot"
+        },
+        "B": {
+          "item": "minecraft:iron_block"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:iron_fortune_infusion_3"
+      }
+    }
+  },
+  "iron_fortune_4": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "P#P",
+        "#B#",
+        "P#P"
+      ],
+      "key": {
+        "P": {
+          "item": "sreversupermod:iron_fortune_infusion_3"
+        },
+        "#": {
+          "item": "minecraft:iron_ingot"
+        },
+        "B": {
+          "item": "minecraft:iron_block"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:iron_fortune_infusion_4"
+      }
+    }
+  },
+  "iron_fortune_5": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "P#P",
+        "#B#",
+        "P#P"
+      ],
+      "key": {
+        "P": {
+          "item": "sreversupermod:iron_fortune_infusion_4"
+        },
+        "#": {
+          "item": "minecraft:iron_ingot"
+        },
+        "B": {
+          "item": "minecraft:iron_block"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:iron_fortune_infusion_5"
+      }
+    }
+  },
+  "iron_fortune_6": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "P#P",
+        "#B#",
+        "P#P"
+      ],
+      "key": {
+        "P": {
+          "item": "sreversupermod:iron_fortune_infusion_5"
+        },
+        "#": {
+          "item": "minecraft:iron_ingot"
+        },
+        "B": {
+          "item": "minecraft:iron_block"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:iron_fortune_infusion_6"
+      }
+    }
+  },
+  "iron_fortune_7": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "P#P",
+        "#B#",
+        "P#P"
+      ],
+      "key": {
+        "P": {
+          "item": "sreversupermod:iron_fortune_infusion_6"
+        },
+        "#": {
+          "item": "minecraft:iron_ingot"
+        },
+        "B": {
+          "item": "minecraft:iron_block"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:iron_fortune_infusion_7"
+      }
+    }
+  },
+  "iron_fortune_8": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "P#P",
+        "#B#",
+        "P#P"
+      ],
+      "key": {
+        "P": {
+          "item": "sreversupermod:iron_fortune_infusion_7"
+        },
+        "#": {
+          "item": "minecraft:iron_ingot"
+        },
+        "B": {
+          "item": "minecraft:iron_block"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:iron_fortune_infusion_8"
+      }
+    }
+  },
+  "iron_fortune_9": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "P#P",
+        "#B#",
+        "P#P"
+      ],
+      "key": {
+        "P": {
+          "item": "sreversupermod:iron_fortune_infusion_8"
+        },
+        "#": {
+          "item": "minecraft:iron_ingot"
+        },
+        "B": {
+          "item": "minecraft:iron_block"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:iron_fortune_infusion_9"
+      }
+    }
+  },
+  "iron_fortune_10": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "P#P",
+        "#B#",
+        "P#P"
+      ],
+      "key": {
+        "P": {
+          "item": "sreversupermod:iron_fortune_infusion_9"
+        },
+        "#": {
+          "item": "minecraft:iron_ingot"
+        },
+        "B": {
+          "item": "minecraft:iron_block"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:iron_fortune_infusion_10"
+      }
+    }
+  },
+  "autosmelt_1": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "P#P",
+        "#B#",
+        "P#P"
+      ],
+      "key": {
+        "P": {
+          "tag": "minecraft:coals"
+        },
+        "#": {
+          "item": "minecraft:iron_ingot"
+        },
+        "B": {
+          "item": "minecraft:iron_block"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:autosmelt_infusion_1"
+      }
+    }
+  },
+  "autosmelt_2": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "P#P",
+        "#B#",
+        "P#P"
+      ],
+      "key": {
+        "P": {
+          "item": "sreversupermod:autosmelt_infusion_1"
+        },
+        "#": {
+          "item": "minecraft:iron_ingot"
+        },
+        "B": {
+          "item": "minecraft:iron_block"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:autosmelt_infusion_2"
+      }
+    }
+  },
+  "autosmelt_3": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "P#P",
+        "#B#",
+        "P#P"
+      ],
+      "key": {
+        "P": {
+          "item": "sreversupermod:autosmelt_infusion_2"
+        },
+        "#": {
+          "item": "minecraft:iron_ingot"
+        },
+        "B": {
+          "item": "minecraft:iron_block"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:autosmelt_infusion_3"
+      }
+    }
+  },
+  "iron_radar_1": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "P#P",
+        "#B#",
+        "P#P"
+      ],
+      "key": {
+        "P": {
+          "item": "minecraft:compass"
+        },
+        "#": {
+          "item": "minecraft:iron_ingot"
+        },
+        "B": {
+          "item": "minecraft:iron_block"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:iron_radar_infusion_1"
+      }
+    }
+  },
+  "iron_radar_2": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "P#P",
+        "#B#",
+        "P#P"
+      ],
+      "key": {
+        "P": {
+          "item": "sreversupermod:iron_radar_infusion_1"
+        },
+        "#": {
+          "item": "minecraft:iron_ingot"
+        },
+        "B": {
+          "item": "minecraft:iron_block"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:iron_radar_infusion_2"
+      }
+    }
+  },
+  "iron_radar_3": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "P#P",
+        "#B#",
+        "P#P"
+      ],
+      "key": {
+        "P": {
+          "item": "sreversupermod:iron_radar_infusion_2"
+        },
+        "#": {
+          "item": "minecraft:iron_ingot"
+        },
+        "B": {
+          "item": "minecraft:iron_block"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:iron_radar_infusion_3"
+      }
+    }
+  }
+}

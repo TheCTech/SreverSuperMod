@@ -1,0 +1,14 @@
+{
+  "description": {
+    "translate": "enchantment.sreversupermod.iron_fortune",
+    "color": "#D8D8D8"
+  },
+  "supported_items": "#sreversupermod:infusable/iron_fortune",
+  "exclusive_set": "minecraft:fortune",
+  "weight": 1,
+  "max_level": 10,
+  "min_cost": { "base": 100, "per_level_above_first": 0 },
+  "max_cost": { "base": 100, "per_level_above_first": 0 },
+  "anvil_cost": 8,
+  "slots": ["mainhand"]
+}

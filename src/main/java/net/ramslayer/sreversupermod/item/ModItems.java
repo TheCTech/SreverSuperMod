@@ -1,5 +1,6 @@
 package net.ramslayer.sreversupermod.item;
 
+import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.FoodComponent;
 import net.minecraft.item.Item;
 import net.minecraft.item.PickaxeItem;
@@ -8,6 +9,7 @@ import net.minecraft.registry.Registry;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.Rarity;
 import net.ramslayer.sreversupermod.SreverSuperMod;
+import net.ramslayer.sreversupermod.item.ironbread.IronBreadItem;
 import net.ramslayer.sreversupermod.item.potatohoe.PotatoHoeItem;
 import net.ramslayer.sreversupermod.item.scrap.ScrapItem;
 import net.ramslayer.sreversupermod.item.tinfoil.AluminiumFoilItem;
@@ -24,6 +26,9 @@ public class ModItems {
     public static final Item GOLDEN_POTATO = registerItem("golden_potato", new Item(new Item.Settings()
             .food(new FoodComponent.Builder().nutrition(6).saturationModifier(1.2f).build())));
 
+    public static final Item IRON_BREAD = registerItem("iron_bread", new IronBreadItem(new Item.Settings()
+            .food(new FoodComponent.Builder().nutrition(6).saturationModifier(0.8f).build())));
+
     public static final Item ONE_HIT_WONDER = registerItem("one_hit_wonder",
             new OneHitWonderItem(ModToolMaterials.ONE_HIT_WONDER, new Item.Settings()
                     .attributeModifiers(PickaxeItem.createAttributeModifiers(ModToolMaterials.ONE_HIT_WONDER, 1.0F, -2.8F))));
@@ -35,7 +40,8 @@ public class ModItems {
     public static final Item BATTERY = registerItem("battery", new Item(new Item.Settings()));
     public static final Item WIRE = registerItem("wire", new Item(new Item.Settings()));
     public static final Item CIRCUIT_BOARD = registerItem("circuit_board", new Item(new Item.Settings()));
-    public static final Item REINFORCEMENT_KIT = registerItem("reinforcement_kit", new Item(new Item.Settings().rarity(Rarity.EPIC)));
+    public static final Item REINFORCEMENT_KIT = registerItem("reinforcement_kit", new Item(new Item.Settings().rarity(Rarity.EPIC)
+            .component(DataComponentTypes.ENCHANTMENT_GLINT_OVERRIDE, true)));
     public static final Item POWER_CORE = registerItem("power_core", new Item(new Item.Settings().rarity(Rarity.EPIC)));
     public static final Item GLOW_POWDER = registerItem("glow_powder", new Item(new Item.Settings()));
     public static final Item BLANK_MODULE = registerItem("blank_module", new Item(new Item.Settings()));
@@ -49,6 +55,7 @@ public class ModItems {
 
     public static void registerModItems() {
         SreverSuperMod.LOGGER.info("Registering items");
+        SreverSuperMod.LOGGER.debug("Registered {}", ReinforcementSmithingRecipe.SERIALIZER);
 
 //        ItemGroupEvents.modifyEntriesEvent(ItemGroups.INGREDIENTS).register(entries -> {
 //            entries.add(TEST_ITEM);

@@ -3,6 +3,7 @@ package net.ramslayer.sreversupermod.item;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.ramslayer.sreversupermod.SreverSuperMod;
 import net.ramslayer.sreversupermod.block.ModBlocks;
+import net.ramslayer.sreversupermod.item.infusion.Infusions;
 import net.minecraft.item.ItemGroup;
 import net.minecraft.item.ItemStack;
 import net.minecraft.registry.Registries;
@@ -20,6 +21,7 @@ public class ModItemGroups {
                         entries.add(ModItems.BASKETBALL);
                         entries.add(ModItems.POTATO_HOE);
                         entries.add(ModItems.GOLDEN_POTATO);
+                        entries.add(ModItems.IRON_BREAD);
                         entries.add(ModItems.ONE_HIT_WONDER);
                         entries.add(ModItems.METAL_SCRAP);
                         entries.add(ModItems.RICH_METAL_SCRAP);
@@ -62,6 +64,7 @@ public class ModItemGroups {
                         entries.add(ModBlocks.PULSE_EXTENDER);
                         entries.add(ModBlocks.PULSE_COUNTER);
                         entries.add(ModBlocks.CHUNK_LOADER);
+                        Infusions.allItems().forEach(entries::add);
                     }).build());
 
 

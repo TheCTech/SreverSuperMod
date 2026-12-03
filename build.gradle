@@ -77,6 +77,8 @@ dependencies {
 
     // REI, recipe viewer for the dev client only (not bundled or required)
     modCompileOnly "me.shedaniel:RoughlyEnoughItems-api-fabric:${project.rei_version}"
+    // full jar for the default plugin's DefaultSmithingDisplay
+    modCompileOnly "me.shedaniel:RoughlyEnoughItems-fabric:${project.rei_version}"
     modRuntimeOnly "me.shedaniel:RoughlyEnoughItems-fabric:${project.rei_version}"
 }
 

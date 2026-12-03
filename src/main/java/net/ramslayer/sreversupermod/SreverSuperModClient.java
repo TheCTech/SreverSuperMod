@@ -15,6 +15,7 @@ import net.ramslayer.sreversupermod.power.BombLandingClient;
 import net.ramslayer.sreversupermod.power.HumanJukeboxClient;
 import net.ramslayer.sreversupermod.power.SpeedrunTimerClient;
 import net.ramslayer.sreversupermod.power.TowerAccess;
+import net.ramslayer.sreversupermod.power.mtemp.BigFeetClient;
 import net.ramslayer.sreversupermod.screen.ModScreenHandlers;
 
 public class SreverSuperModClient implements ClientModInitializer {
@@ -36,6 +37,7 @@ public class SreverSuperModClient implements ClientModInitializer {
         SpeedrunTimerClient.register();
         BombLandingClient.register();
         BombDevourClient.register();
+        BigFeetClient.register();
 
         TowerBlock.setViewerHasAccess(() -> {
             var player = MinecraftClient.getInstance().player;

@@ -1,0 +1,19 @@
+{
+  "type": "origins:restrict_armor",
+  "head": { "type": "origins:and", "conditions": [
+    { "type": "origins:armor_value", "comparison": ">", "compare_to": 0 },
+    { "type": "sreversupermod:armor_material", "materials": ["minecraft:iron", "minecraft:chainmail"], "trims": ["minecraft:iron"], "inverted": true }
+  ]},
+  "chest": { "type": "origins:and", "conditions": [
+    { "type": "origins:armor_value", "comparison": ">", "compare_to": 0 },
+    { "type": "sreversupermod:armor_material", "materials": ["minecraft:iron", "minecraft:chainmail"], "trims": ["minecraft:iron"], "inverted": true }
+  ]},
+  "legs": { "type": "origins:and", "conditions": [
+    { "type": "origins:armor_value", "comparison": ">", "compare_to": 0 },
+    { "type": "sreversupermod:armor_material", "materials": ["minecraft:iron", "minecraft:chainmail"], "trims": ["minecraft:iron"], "inverted": true }
+  ]},
+  "feet": { "type": "origins:and", "conditions": [
+    { "type": "origins:armor_value", "comparison": ">", "compare_to": 0 },
+    { "type": "sreversupermod:armor_material", "materials": ["minecraft:iron", "minecraft:chainmail"], "trims": ["minecraft:iron"], "inverted": true }
+  ]}
+}

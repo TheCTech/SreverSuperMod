@@ -1,0 +1,148 @@
+{
+  "type": "origins:multiple",
+  "toxicity": {
+    "type": "origins:resource",
+    "min": 0,
+    "max": 100,
+    "start_value": 0,
+    "hud_render": {
+      "should_render": true,
+      "bar_index": 8,
+      "condition": {
+        "type": "origins:resource",
+        "resource": "sreversupermod:architect/mononucleosis_toxicity",
+        "comparison": ">",
+        "compare_to": 0
+      }
+    }
+  },
+  "raw_meat": {
+    "type": "origins:action_on_item_use",
+    "trigger": "finish",
+    "item_condition": {
+      "type": "origins:ingredient",
+      "ingredient": {
+        "tag": "sreversupermod:toxic_raw_meat"
+      }
+    },
+    "entity_action": {
+      "type": "origins:change_resource",
+      "resource": "sreversupermod:architect/mononucleosis_toxicity",
+      "change": 25
+    },
+    "priority": 1
+  },
+  "fatty_meat": {
+    "type": "origins:action_on_item_use",
+    "trigger": "finish",
+    "item_condition": {
+      "type": "origins:ingredient",
+      "ingredient": {
+        "tag": "sreversupermod:toxic_fatty_meat"
+      }
+    },
+    "entity_action": {
+      "type": "origins:change_resource",
+      "resource": "sreversupermod:architect/mononucleosis_toxicity",
+      "change": 35
+    },
+    "priority": 1
+  },
+  "pork": {
+    "type": "origins:action_on_item_use",
+    "trigger": "finish",
+    "item_condition": {
+      "type": "origins:ingredient",
+      "ingredient": {
+        "tag": "sreversupermod:toxic_pork"
+      }
+    },
+    "entity_action": {
+      "type": "origins:change_resource",
+      "resource": "sreversupermod:architect/mononucleosis_toxicity",
+      "change": 50
+    },
+    "priority": 1
+  },
+  "boom": {
+    "type": "origins:action_on_item_use",
+    "trigger": "finish",
+    "priority": 0,
+    "entity_action": {
+      "type": "origins:if_else",
+      "condition": {
+        "type": "origins:resource",
+        "resource": "sreversupermod:architect/mononucleosis_toxicity",
+        "comparison": ">=",
+        "compare_to": 100
+      },
+      "if_action": {
+        "type": "origins:and",
+        "actions": [
+          {
+            "type": "origins:change_resource",
+            "resource": "sreversupermod:architect/mononucleosis_toxicity",
+            "operation": "set",
+            "change": 0
+          },
+          {
+            "type": "origins:explode",
+            "power": 3,
+            "destruction_type": "keep",
+            "damage_self": false,
+            "create_fire": false
+          },
+          {
+            "type": "sreversupermod:toxic_explosion"
+          }
+        ]
+      }
+    }
+  },
+  "recovery": {
+    "type": "origins:action_over_time",
+    "interval": 360,
+    "condition": {
+      "type": "origins:resource",
+      "resource": "sreversupermod:architect/mononucleosis_toxicity",
+      "comparison": ">",
+      "compare_to": 0
+    },
+    "entity_action": {
+      "type": "origins:change_resource",
+      "resource": "sreversupermod:architect/mononucleosis_toxicity",
+      "change": -1
+    }
+  },
+  "explode": {
+    "type": "origins:action_over_time",
+    "interval": 1,
+    "condition": {
+      "type": "origins:resource",
+      "resource": "sreversupermod:architect/mononucleosis_toxicity",
+      "comparison": ">=",
+      "compare_to": 100
+    },
+    "entity_action": {
+      "type": "origins:and",
+      "actions": [
+        {
+          "type": "origins:change_resource",
+          "resource": "sreversupermod:architect/mononucleosis_toxicity",
+          "operation": "set",
+          "change": 0
+        },
+        {
+          "type": "origins:explode",
+          "power": 3,
+          "destruction_type": "keep",
+          "damage_self": false,
+          "create_fire": false
+        },
+        {
+          "type": "sreversupermod:toxic_explosion"
+        }
+      ]
+    }
+  }
+}
