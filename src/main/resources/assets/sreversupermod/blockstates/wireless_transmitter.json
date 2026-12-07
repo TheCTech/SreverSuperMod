@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "powered=false": { "model": "sreversupermod:block/wireless_transmitter" },
+    "powered=true": { "model": "sreversupermod:block/wireless_transmitter_on" }
+  }
+}

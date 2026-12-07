@@ -14,10 +14,9 @@ import net.minecraft.util.Identifier;
 public class ModItemGroups {
     public static final ItemGroup TEST_ITEM_GROUP = Registry.register(Registries.ITEM_GROUP,
             Identifier.of(SreverSuperMod.MOD_ID, "test_item_group"),
-            FabricItemGroup.builder().icon(() -> new ItemStack(ModItems.TEST_ITEM))
+            FabricItemGroup.builder().icon(() -> new ItemStack(ModItems.BASKETBALL))
                     .displayName(Text.translatable("itemgroup.sreversupermod.test_item_group"))
                     .entries((displayContext, entries) -> {
-                        entries.add(ModItems.TEST_ITEM);
                         entries.add(ModItems.BASKETBALL);
                         entries.add(ModItems.POTATO_HOE);
                         entries.add(ModItems.GOLDEN_POTATO);
@@ -26,7 +25,6 @@ public class ModItemGroups {
                         entries.add(ModItems.METAL_SCRAP);
                         entries.add(ModItems.RICH_METAL_SCRAP);
                         entries.add(ModItems.GOVERNMENT_GRADE_METAL_SCRAP);
-                        entries.add(ModItems.BATTERY);
                         entries.add(ModItems.WIRE);
                         entries.add(ModItems.CIRCUIT_BOARD);
                         entries.add(ModItems.REINFORCEMENT_KIT);
@@ -34,6 +32,10 @@ public class ModItemGroups {
                         entries.add(ModItems.GLOW_POWDER);
                         entries.add(ModItems.BLANK_MODULE);
                         entries.add(ModItems.ALUMINIUM_FOIL);
+                        entries.add(ModItems.POTION_BLEND);
+                        entries.add(ModItems.VACCINE);
+                        entries.add(ModItems.REDSTONE_REMOTE);
+                        entries.add(ModItems.SOUL_ORB);
                         entries.add(ModBlocks.TOWER_BASE);
                         entries.add(ModBlocks.TOWER_SEGMENT);
                         entries.add(ModBlocks.GLOWING_MODULE);
@@ -60,10 +62,13 @@ public class ModItemGroups {
                         entries.add(ModBlocks.ANTENNA_BIG);
                         entries.add(ModBlocks.FEEDBACK_COMPARATOR);
                         entries.add(ModBlocks.BLOCK_PLACER);
+                        entries.add(ModBlocks.ITEM_USER);
                         entries.add(ModBlocks.REDSTONE_TIMER);
                         entries.add(ModBlocks.PULSE_EXTENDER);
                         entries.add(ModBlocks.PULSE_COUNTER);
                         entries.add(ModBlocks.CHUNK_LOADER);
+                        entries.add(ModBlocks.WIRELESS_TRANSMITTER);
+                        entries.add(ModBlocks.WIRELESS_RECEIVER);
                         Infusions.allItems().forEach(entries::add);
                     }).build());
 

@@ -1,0 +1,74 @@
+{
+  "type": "origins:multiple",
+  "hidden": true,
+  "timer": {
+    "type": "origins:resource",
+    "min": 0,
+    "max": 14430,
+    "start_value": 0,
+    "hud_render": {
+      "should_render": false
+    }
+  },
+  "tick": {
+    "type": "origins:action_over_time",
+    "interval": 20,
+    "entity_action": {
+      "type": "origins:and",
+      "actions": [
+        {
+          "type": "origins:change_resource",
+          "resource": "sreversupermod:shared/vaccinated_timer",
+          "change": 1
+        },
+        {
+          "type": "origins:if_else",
+          "condition": {
+            "type": "origins:resource",
+            "resource": "sreversupermod:shared/vaccinated_timer",
+            "comparison": "==",
+            "compare_to": 30
+          },
+          "if_action": {
+            "type": "origins:and",
+            "actions": [
+              {
+                "type": "origins:grant_power",
+                "power": "sreversupermod:shared/sensory_overload",
+                "source": "sreversupermod:shared/vaccinated"
+              },
+              {
+                "type": "origins:execute_command",
+                "command": "tellraw @s {\"translate\":\"message.sreversupermod.vaccine.power_granted\",\"color\":\"yellow\",\"with\":[{\"translate\":\"power.sreversupermod.shared.sensory_overload.name\",\"color\":\"gold\",\"underlined\":true,\"hoverEvent\":{\"action\":\"show_text\",\"contents\":{\"translate\":\"power.sreversupermod.shared.sensory_overload.description\"}}}]}"
+              }
+            ]
+          }
+        },
+        {
+          "type": "origins:if_else",
+          "condition": {
+            "type": "origins:resource",
+            "resource": "sreversupermod:shared/vaccinated_timer",
+            "comparison": ">=",
+            "compare_to": 14430
+          },
+          "if_action": {
+            "type": "origins:and",
+            "actions": [
+              {
+                "type": "origins:revoke_power",
+                "power": "sreversupermod:shared/sensory_overload",
+                "source": "sreversupermod:shared/vaccinated"
+              },
+              {
+                "type": "origins:revoke_power",
+                "power": "sreversupermod:shared/vaccinated",
+                "source": "sreversupermod:vaccine"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

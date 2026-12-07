@@ -156,6 +156,39 @@
       }
     }
   },
+  "item_user": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "redstone",
+      "pattern": [
+        "ITI",
+        "IBI",
+        "CRC"
+      ],
+      "key": {
+        "I": {
+          "item": "minecraft:iron_ingot"
+        },
+        "C": {
+          "item": "sreversupermod:circuit_board"
+        },
+        "T": {
+          "item": "minecraft:netherite_ingot"
+        },
+        "B": {
+          "item": "sreversupermod:block_placer"
+        },
+        "R": {
+          "item": "minecraft:redstone_block"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:item_user"
+      }
+    }
+  },
   "redstone_timer": {
     "type": "origins:recipe",
     "recipe": {
@@ -258,6 +291,114 @@
       "result": {
         "count": 1,
         "id": "sreversupermod:chunk_loader"
+      }
+    }
+  },
+  "wireless_transmitter": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "redstone",
+      "pattern": [
+        "TET",
+        "SRS",
+        "SSS"
+      ],
+      "key": {
+        "T": {
+          "item": "minecraft:redstone_torch"
+        },
+        "E": {
+          "item": "sreversupermod:antenna"
+        },
+        "R": {
+          "item": "minecraft:redstone"
+        },
+        "S": {
+          "item": "minecraft:stone"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:wireless_transmitter"
+      }
+    }
+  },
+  "wireless_receiver": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "redstone",
+      "pattern": [
+        "SES",
+        "SLS",
+        "SSS"
+      ],
+      "key": {
+        "E": {
+          "item": "sreversupermod:antenna"
+        },
+        "L": {
+          "item": "minecraft:redstone_lamp"
+        },
+        "S": {
+          "item": "minecraft:stone"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:wireless_receiver"
+      }
+    }
+  },
+  "redstone_remote": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "redstone",
+      "pattern": [
+        "T",
+        "E",
+        "B"
+      ],
+      "key": {
+        "T": {
+          "item": "minecraft:redstone_torch"
+        },
+        "E": {
+          "item": "sreversupermod:antenna_big"
+        },
+        "B": {
+          "item": "minecraft:stone_button"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:redstone_remote"
+      }
+    }
+  },
+  "soul_orb": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "redstone",
+      "pattern": [
+        " S ",
+        "SPS",
+        " S "
+      ],
+      "key": {
+        "S": {
+          "tag": "minecraft:soul_fire_base_blocks"
+        },
+        "P": {
+          "item": "minecraft:ender_pearl"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:soul_orb"
       }
     }
   }

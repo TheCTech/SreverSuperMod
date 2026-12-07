@@ -1,7 +1,16 @@
 {
   "variants": {
-    "": {
+    "lever=false,powered=false": {
       "model": "sreversupermod:block/chunk_loader"
+    },
+    "lever=true,powered=false": {
+      "model": "sreversupermod:block/chunk_loader_lever"
+    },
+    "lever=false,powered=true": {
+      "model": "sreversupermod:block/chunk_loader_off"
+    },
+    "lever=true,powered=true": {
+      "model": "sreversupermod:block/chunk_loader_off_lever"
     }
   }
 }

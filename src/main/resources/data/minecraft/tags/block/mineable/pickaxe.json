@@ -3,6 +3,9 @@
   "values": [
     "#sreversupermod:tower_blocks",
     "sreversupermod:block_placer",
-    "sreversupermod:chunk_loader"
+    "sreversupermod:item_user",
+    "sreversupermod:chunk_loader",
+    "sreversupermod:wireless_transmitter",
+    "sreversupermod:wireless_receiver"
   ]
 }

@@ -13,11 +13,15 @@ import net.minecraft.sound.BlockSoundGroup;
 import net.minecraft.util.Identifier;
 import net.ramslayer.sreversupermod.SreverSuperMod;
 import net.ramslayer.sreversupermod.block.redstone.BlockPlacerBlock;
+import net.ramslayer.sreversupermod.block.redstone.ItemUserBlock;
 import net.ramslayer.sreversupermod.block.redstone.ChunkLoaderBlock;
 import net.ramslayer.sreversupermod.block.redstone.PulseCounterBlock;
 import net.ramslayer.sreversupermod.block.redstone.PulseExtenderBlock;
 import net.ramslayer.sreversupermod.block.redstone.RedstoneTimerBlock;
 import net.ramslayer.sreversupermod.block.redstone.FeedbackComparatorBlock;
+import net.ramslayer.sreversupermod.block.redstone.WirelessBlock;
+import net.ramslayer.sreversupermod.block.redstone.WirelessReceiverBlock;
+import net.ramslayer.sreversupermod.block.redstone.WirelessTransmitterBlock;
 import net.ramslayer.sreversupermod.block.tower.antenas.BigAntennaBlock;
 import net.ramslayer.sreversupermod.block.tower.antenas.BasicAntennaBlock;
 import net.ramslayer.sreversupermod.block.tower.antenas.SmallAntennaBlock;
@@ -80,6 +84,8 @@ public class ModBlocks {
             new FeedbackComparatorBlock(AbstractBlock.Settings.copy(Blocks.COMPARATOR)));
     public static final Block BLOCK_PLACER = registerBlock("block_placer",
             new BlockPlacerBlock(AbstractBlock.Settings.copy(Blocks.DISPENSER).mapColor(MapColor.STONE_GRAY)));
+    public static final Block ITEM_USER = registerBlock("item_user",
+            new ItemUserBlock(AbstractBlock.Settings.copy(Blocks.DISPENSER).mapColor(MapColor.STONE_GRAY)));
     public static final Block REDSTONE_TIMER = registerBlock("redstone_timer",
             new RedstoneTimerBlock(AbstractBlock.Settings.copy(Blocks.REPEATER)));
     public static final Block PULSE_EXTENDER = registerBlock("pulse_extender",
@@ -88,6 +94,12 @@ public class ModBlocks {
             new PulseCounterBlock(AbstractBlock.Settings.copy(Blocks.COMPARATOR)));
     public static final Block CHUNK_LOADER = registerBlock("chunk_loader",
             new ChunkLoaderBlock(AbstractBlock.Settings.copy(Blocks.LODESTONE).nonOpaque().pistonBehavior(PistonBehavior.BLOCK)));
+    public static final Block WIRELESS_TRANSMITTER = registerBlock("wireless_transmitter",
+            new WirelessTransmitterBlock(AbstractBlock.Settings.copy(Blocks.OBSERVER).mapColor(MapColor.STONE_GRAY)
+                    .luminance(state -> state.get(WirelessBlock.POWERED) ? 7 : 0)));
+    public static final Block WIRELESS_RECEIVER = registerBlock("wireless_receiver",
+            new WirelessReceiverBlock(AbstractBlock.Settings.copy(Blocks.OBSERVER).mapColor(MapColor.STONE_GRAY)
+                    .luminance(state -> state.get(WirelessBlock.POWERED) ? 7 : 0)));
 
 
     private static AbstractBlock.Settings towerSettings() {

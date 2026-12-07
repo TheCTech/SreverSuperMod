@@ -22,6 +22,7 @@
     "SpeedrunnerAdvancementVisibilityMixin",
     "FeedbackComparatorUpdateMixin",
     "RedstoneWireConnectionMixin",
+    "ChunkLoaderPlacementMixin",
     "BombHungerMixin",
     "BombPlayerMixin",
     "BombLandingMixin",

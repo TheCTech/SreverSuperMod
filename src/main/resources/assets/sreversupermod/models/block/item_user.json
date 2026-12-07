@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "sreversupermod:block/item_user_top",
+    "front": "sreversupermod:block/item_user_front",
+    "side": "sreversupermod:block/item_user_side"
+  }
+}

@@ -5,6 +5,8 @@ import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.ramslayer.sreversupermod.SreverSuperMod;
 import net.ramslayer.sreversupermod.block.redstone.BlockPlacerBlockEntity;
+import net.ramslayer.sreversupermod.block.redstone.ItemUserBlockEntity;
+import net.ramslayer.sreversupermod.block.redstone.WirelessBlockEntity;
 import net.ramslayer.sreversupermod.block.tower.TowerBaseBlockEntity;
 
 public class ModBlockEntities {
@@ -13,6 +15,11 @@ public class ModBlockEntities {
             SreverSuperMod.id("tower_base"), BlockEntityType.Builder.create(TowerBaseBlockEntity::new, ModBlocks.TOWER_BASE).build(null));
     public static final BlockEntityType<BlockPlacerBlockEntity> BLOCK_PLACER = Registry.register(Registries.BLOCK_ENTITY_TYPE,
             SreverSuperMod.id("block_placer"), BlockEntityType.Builder.create(BlockPlacerBlockEntity::new, ModBlocks.BLOCK_PLACER).build(null));
+    public static final BlockEntityType<ItemUserBlockEntity> ITEM_USER = Registry.register(Registries.BLOCK_ENTITY_TYPE,
+            SreverSuperMod.id("item_user"), BlockEntityType.Builder.create(ItemUserBlockEntity::new, ModBlocks.ITEM_USER).build(null));
+    public static final BlockEntityType<WirelessBlockEntity> WIRELESS = Registry.register(Registries.BLOCK_ENTITY_TYPE,
+            SreverSuperMod.id("wireless"), BlockEntityType.Builder.create(WirelessBlockEntity::new,
+                    ModBlocks.WIRELESS_TRANSMITTER, ModBlocks.WIRELESS_RECEIVER).build(null));
 
     public static void registerModBlockEntities() {
         SreverSuperMod.LOGGER.info("Registering block entities");

@@ -22,6 +22,7 @@ import net.ramslayer.sreversupermod.power.BombLanding;
 import net.ramslayer.sreversupermod.entity.ModEntities;
 import net.ramslayer.sreversupermod.item.ModItemGroups;
 import net.ramslayer.sreversupermod.event.PlayerHeadDrops;
+import net.ramslayer.sreversupermod.item.ModDataComponents;
 import net.ramslayer.sreversupermod.item.ModItems;
 import net.ramslayer.sreversupermod.item.infusion.Infusions;
 import net.ramslayer.sreversupermod.item.powercore.PowerCoreHum;
@@ -33,6 +34,7 @@ import net.ramslayer.sreversupermod.power.Dyslexia;
 import net.ramslayer.sreversupermod.power.FakeDiamonds;
 import net.ramslayer.sreversupermod.power.HumanJukebox;
 import net.ramslayer.sreversupermod.power.Paranoia;
+import net.ramslayer.sreversupermod.power.SnifferAccess;
 import net.ramslayer.sreversupermod.power.TowerAccess;
 import net.ramslayer.sreversupermod.power.RedArmorRestriction;
 import net.ramslayer.sreversupermod.power.RoutineBreak;
@@ -52,6 +54,7 @@ public class SreverSuperMod implements ModInitializer {
 
         ModItemGroups.registerItemGroups();
 
+        ModDataComponents.registerModDataComponents();
         ModItems.registerModItems();
         Infusions.register();
         ModConditionTypes.register();
@@ -74,6 +77,7 @@ public class SreverSuperMod implements ModInitializer {
         Paranoia.register();
         FakeDiamonds.register();
         TowerAccess.register();
+        SnifferAccess.register();
         TinFoilHat.register();
         PowerCoreHum.register();
         PlayerHeadDrops.register();
