@@ -13,6 +13,7 @@ import net.ramslayer.sreversupermod.block.redstone.WirelessScreen;
 import net.ramslayer.sreversupermod.block.tower.abstracts.TowerBlock;
 import net.ramslayer.sreversupermod.block.tower.gui.TowerBaseScreen;
 import net.ramslayer.sreversupermod.block.tower.power.glow.GlowColorsClient;
+import net.ramslayer.sreversupermod.entity.hologram.HologramEntityRenderer;
 import net.ramslayer.sreversupermod.item.ModItems;
 import net.ramslayer.sreversupermod.item.potatohoe.PotatoHoeClient;
 import net.ramslayer.sreversupermod.power.BombDevourClient;
@@ -29,6 +30,7 @@ public class SreverSuperModClient implements ClientModInitializer {
     public void onInitializeClient() {
         PotatoHoeClient.register();
         OriginItemTooltipsClient.register();
+        HologramEntityRenderer.register();
 
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.TOWER_SEGMENT, RenderLayer.getCutout());
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.FEEDBACK_COMPARATOR, RenderLayer.getCutout());
