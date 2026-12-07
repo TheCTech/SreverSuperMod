@@ -1,0 +1,29 @@
+{
+  "type": "origins:multiple",
+  "timer": {
+    "type": "origins:resource",
+    "min": 0,
+    "max": 80,
+    "start_value": 0,
+    "hud_render": {
+      "should_render": true,
+      "sprite_location": "origins:textures/gui/community/spiderkolo/resource_bar_03.png",
+      "bar_index": 17,
+      "condition": {
+        "type": "origins:resource",
+        "resource": "sreversupermod:speedrunner/wasted_time_timer",
+        "comparison": ">",
+        "compare_to": 0
+      }
+    }
+  },
+  "cooldown": {
+    "type": "origins:resource",
+    "min": 0,
+    "max": 600,
+    "start_value": 0,
+    "hud_render": {
+      "should_render": false
+    }
+  }
+}

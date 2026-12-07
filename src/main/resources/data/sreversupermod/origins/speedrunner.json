@@ -1,7 +1,8 @@
 {
   "powers": [
     "sreversupermod:speedrunner/speedrun_setup",
-    "sreversupermod:speedrunner/all_advancements"
+    "sreversupermod:speedrunner/all_advancements",
+    "sreversupermod:speedrunner/wasted_time"
   ],
   "icon": {
     "id": "minecraft:clock"

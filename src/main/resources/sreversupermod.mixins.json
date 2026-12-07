@@ -40,7 +40,8 @@
     "HologramSpawnDistanceMixin",
     "HologramDespawnMixin",
     "DeathProficiencyMixin",
-    "PhilosopherTotemMixin"
+    "PhilosopherTotemMixin",
+    "WastedTimeNoDropsMixin"
   ],
   "client": [
     "InGameHudAccessor",

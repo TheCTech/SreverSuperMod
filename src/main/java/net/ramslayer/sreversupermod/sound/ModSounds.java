@@ -9,6 +9,7 @@ import net.ramslayer.sreversupermod.SreverSuperMod;
 
 public class ModSounds {
     public static final RegistryEntry.Reference<SoundEvent> RACING_TRANCE = register("racing_trance");
+    public static final RegistryEntry.Reference<SoundEvent> POLICE_SIREN = register("police_siren");
 
     private static RegistryEntry.Reference<SoundEvent> register(String name) {
         Identifier id = SreverSuperMod.id(name);

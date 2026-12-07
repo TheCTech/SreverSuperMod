@@ -42,6 +42,7 @@ public class HumanJukebox {
     public static void register() {
         JukeboxSongPayload.register();
         JukeboxPausePayload.register();
+        JukeboxResyncPayload.register();
         ServerTickEvents.END_SERVER_TICK.register(HumanJukebox::tick);
     }
 
@@ -116,6 +117,13 @@ public class HumanJukebox {
 
             // Forget listeners who logged out
             listeners.removeIf(uuid -> server.getPlayerManager().getPlayer(uuid) == null);
+        }
+    }
+
+    // The client lost the song (its sound engine restarted): forget it was listening so the next tick sends the song again
+    public static void resync(ServerPlayerEntity player) {
+        for (Set<UUID> listeners : LISTENERS.values()) {
+            listeners.remove(player.getUuid());
         }
     }
 

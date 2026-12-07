@@ -3,6 +3,10 @@ package net.ramslayer.sreversupermod.power;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
+import net.fabricmc.fabric.api.resource.SimpleSynchronousResourceReloadListener;
+import net.minecraft.resource.ResourceManager;
+import net.minecraft.resource.ResourceType;
 import io.github.apace100.apoli.component.PowerHolderComponent;
 import io.github.apace100.apoli.power.PowerManager;
 import net.minecraft.client.MinecraftClient;
@@ -44,9 +48,27 @@ public class HumanJukeboxClient {
     private static final Map<Integer, SoundInstance> SONGS = new HashMap<>();
     // Last pause menu state sent to the server
     private static boolean sentPaused;
+    // Set when resources reload: that restarts the sound engine and silently stops the song
+    private static boolean needsResync;
+    private static int checkTicks;
 
     public static void register() {
         ClientTickEvents.END_CLIENT_TICK.register(HumanJukeboxClient::tick);
+        ResourceManagerHelper.get(ResourceType.CLIENT_RESOURCES).registerReloadListener(new SimpleSynchronousResourceReloadListener() {
+            @Override
+            public Identifier getFabricId() {
+                return SreverSuperMod.id("jukebox_resync");
+            }
+
+            @Override
+            public void reload(ResourceManager manager) {
+                // Only mid-game: the reload at game start has no song to lose, and resyncing then
+                // would make the server send a second copy on top of the one it sends on join
+                if (MinecraftClient.getInstance().world != null) {
+                    needsResync = true;
+                }
+            }
+        });
         ClientPlayNetworking.registerGlobalReceiver(JukeboxSongPayload.ID, (payload, context) -> {
             MinecraftClient client = context.client();
             Entity entity = client.world == null ? null : client.world.getEntityById(payload.entityId());
@@ -64,6 +86,7 @@ public class HumanJukeboxClient {
         // Entity ids are per world
         ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> {
             SONGS.clear();
+            needsResync = false;
             // Clears a pause the server may still remember from before
             sentPaused = false;
             ClientPlayNetworking.send(new JukeboxPausePayload(false));
@@ -72,6 +95,22 @@ public class HumanJukeboxClient {
 
     private static void tick(MinecraftClient client) {
         updatePause(client);
+        // Once the reload screen is gone, ask the server to send the song again from where it is now
+        // Anything can silently kill the song on this client: F3+T, a resource pack change, or the master volume
+        // going to 0% (vanilla stops every sound then and never restarts them). Once a second, drop songs that
+        // are no longer playing and ask the server for them again; it resends only if we are still in range.
+        if (++checkTicks % REFRESH_TICKS == 0 && SONGS.values().removeIf(song -> !client.getSoundManager().isPlaying(song))) {
+            needsResync = true;
+        }
+        // Wait for the reload screen to close and for the volume to be up, or the resent song can't play either
+        if (needsResync && client.getOverlay() == null && client.getNetworkHandler() != null
+                && client.options.getSoundVolume(SoundCategory.MASTER) > 0) {
+            needsResync = false;
+            // Stop whatever is left before the server resends, so there's never two copies
+            SONGS.values().forEach(client.getSoundManager()::stop);
+            SONGS.clear();
+            ClientPlayNetworking.send(JukeboxResyncPayload.INSTANCE);
+        }
         // The sound manager isn't ready during mod init, so the listener is added on the first tick
         if (!listening) {
             client.getSoundManager().registerListener((sound, soundSet, range) -> {

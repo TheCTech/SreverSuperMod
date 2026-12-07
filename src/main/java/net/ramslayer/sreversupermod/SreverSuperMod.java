@@ -35,6 +35,7 @@ import net.ramslayer.sreversupermod.power.Dyslexia;
 import net.ramslayer.sreversupermod.power.FakeDiamonds;
 import net.ramslayer.sreversupermod.power.HumanJukebox;
 import net.ramslayer.sreversupermod.power.Paranoia;
+import net.ramslayer.sreversupermod.power.WastedTime;
 import net.ramslayer.sreversupermod.power.SnifferAccess;
 import net.ramslayer.sreversupermod.power.TowerAccess;
 import net.ramslayer.sreversupermod.power.RedArmorRestriction;
@@ -77,6 +78,7 @@ public class SreverSuperMod implements ModInitializer {
         RoutineBreak.register();
         Dyslexia.register();
         Paranoia.register();
+        WastedTime.register();
         FakeDiamonds.register();
         TowerAccess.register();
         SnifferAccess.register();

@@ -62,7 +62,7 @@
   "key.categories.sreversupermod": "Srever Super Mod",
 
   "tooltip.sreversupermod.one_hit_wonder.durability": "Only 1 durability",
-  "tooltip.sreversupermod.one_hit_wonder.strength": "Strong enough for obsidian, ancient debris and the like",
+  "tooltip.sreversupermod.one_hit_wonder.strength": "Strong enough for obsidian, ancient debris and alike",
   "tooltip.sreversupermod.aluminium_foil": "Put it on your head to fold it into a hat",
   "tooltip.sreversupermod.tin_foil_hat.fragile": "Breaks upon removal",
 
@@ -300,6 +300,10 @@
   "subtitles.sreversupermod.racing_trance": "Trance music for racing game plays",
   "power.sreversupermod.speedrunner.all_advancements.name": "All Advancements",
   "power.sreversupermod.speedrunner.all_advancements.description": "Every vanilla advancement makes you a bit stronger, and finishing a whole tab gives a big bonus. Minecraft: +2% mining speed each, +1 block of reach for the tab. Nether: +0.25 armor each, fire and lava immunity for the tab. The End: +half a heart each, no fall damage for the tab. Adventure: +0.5% movement speed each, walk up full blocks for the tab. Husbandry: 1.5% slower hunger each, +2 hearts for the tab.",
+  "power.sreversupermod.speedrunner.wasted_time.name": "Restraining order",
+  "power.sreversupermod.speedrunner.wasted_time.description": "Binding court order: Staying within 16 blocks of any baby mob for more than 4 seconds is a criminal offence.",
+  "subtitles.sreversupermod.police_siren": "Police siren wails",
+  "message.sreversupermod.speedrunner.wasted_time": "The cops are on their way!",
   "advancements.sreversupermod.speedrunner.progress": "%s/%s done, %s",
   "advancements.sreversupermod.speedrunner.full_locked": "Full tab: %s",
   "advancements.sreversupermod.speedrunner.hidden.title": "Hidden Advancement",
