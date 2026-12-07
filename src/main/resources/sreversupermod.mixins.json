@@ -30,7 +30,15 @@
     "SixtySevenSlotMixin",
     "InfusionSmithingRefundMixin",
     "LivingEntityOverburdenedMixin",
-    "BigFeetCraftMixin"
+    "BigFeetCraftMixin",
+    "MobEntityAccessor",
+    "ActiveTargetGoalAccessor",
+    "ServerChunkLoadingManagerAccessor",
+    "HologramChunkTickMixin",
+    "HologramMobCapMixin",
+    "HologramSpawnChunkCountMixin",
+    "HologramSpawnDistanceMixin",
+    "HologramDespawnMixin"
   ],
   "client": [
     "InGameHudAccessor",

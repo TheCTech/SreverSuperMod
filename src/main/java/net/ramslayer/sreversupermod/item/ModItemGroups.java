@@ -36,6 +36,7 @@ public class ModItemGroups {
                         entries.add(ModItems.VACCINE);
                         entries.add(ModItems.REDSTONE_REMOTE);
                         entries.add(ModItems.SOUL_ORB);
+                        entries.add(ModItems.HOLOGRAM);
                         entries.add(ModBlocks.TOWER_BASE);
                         entries.add(ModBlocks.TOWER_SEGMENT);
                         entries.add(ModBlocks.GLOWING_MODULE);

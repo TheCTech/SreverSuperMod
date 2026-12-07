@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "ICI"
+  ],
+  "key": {
+    "G": {
+      "item": "sreversupermod:glow_powder"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "C": {
+      "item": "sreversupermod:circuit_board"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "sreversupermod:hologram"
+  }
+}

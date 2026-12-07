@@ -21,6 +21,7 @@
   "item.sreversupermod.vaccine": "Vaccine",
   "item.sreversupermod.redstone_remote": "Redstone Remote",
   "item.sreversupermod.soul_orb": "Soul Orb",
+  "item.sreversupermod.hologram": "Player Hologram",
   "item.sreversupermod.infusion": "%s %s Infusion",
   "tooltip.sreversupermod.one_hit_wonder.durability": "Only 1 durability",
   "tooltip.sreversupermod.one_hit_wonder.strength": "Strong enough for obsidian, ancient debris and the like",
@@ -63,6 +64,7 @@
 
   "itemgroup.sreversupermod.test_item_group": "Test Item Group",
   "entity.sreversupermod.potato_projectile": "Potato",
+  "entity.sreversupermod.hologram": "Hologram",
   "key.categories.sreversupermod": "Srever Super Mod",
   "tag.item.sreversupermod.diamond_items": "Diamond Items",
   "tag.item.sreversupermod.potato_foods": "Potato Foods",
@@ -279,6 +281,7 @@
   "tooltip.sreversupermod.soul_orb.bound": "Bound to %s",
   "tooltip.sreversupermod.soul_orb.unbound": "Not bound",
   "message.sreversupermod.soul_orb.bound": "Soul Orb bound to you",
+  "tooltip.sreversupermod.hologram": "Projects a player hologram for 15 minutes. Loads 3x3 chunks, allows mob spawning.",
 
   "origin.sreversupermod.conspiracy_theorist.name": "Conspiracy Theorist",
   "origin.sreversupermod.conspiracy_theorist.description": "###TODO###",

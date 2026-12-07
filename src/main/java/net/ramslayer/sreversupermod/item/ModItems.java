@@ -9,6 +9,7 @@ import net.minecraft.registry.Registry;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.Rarity;
 import net.ramslayer.sreversupermod.SreverSuperMod;
+import net.ramslayer.sreversupermod.item.hologram.HologramItem;
 import net.ramslayer.sreversupermod.item.ironbread.IronBreadItem;
 import net.ramslayer.sreversupermod.item.potatohoe.PotatoHoeItem;
 import net.ramslayer.sreversupermod.item.remote.RedstoneRemoteItem;
@@ -57,6 +58,7 @@ public class ModItems {
 
     public static final Item REDSTONE_REMOTE = registerItem("redstone_remote", new RedstoneRemoteItem(new Item.Settings().maxCount(1)));
     public static final Item SOUL_ORB = registerItem("soul_orb", new SoulOrbItem(new Item.Settings().maxCount(1).rarity(Rarity.UNCOMMON)));
+    public static final Item HOLOGRAM = registerItem("hologram", new HologramItem(new Item.Settings().maxCount(16).rarity(Rarity.UNCOMMON)));
 
     private static Item registerItem(String name, Item item) {
         return Registry.register(Registries.ITEM, Identifier.of(SreverSuperMod.MOD_ID, name), item);
