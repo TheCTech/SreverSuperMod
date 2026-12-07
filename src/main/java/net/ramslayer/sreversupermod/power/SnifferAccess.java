@@ -38,7 +38,7 @@ public class SnifferAccess {
 
     public static Set<Item> items() {
         if (items == null) {
-            items = Set.of(ModItems.REDSTONE_REMOTE, ModItems.SOUL_ORB);
+            items = Set.of(ModItems.REDSTONE_REMOTE);
         }
         return items;
     }

@@ -1,0 +1,63 @@
+{
+  "type": "origins:multiple",
+
+  "keep_on_death": {
+    "type": "origins:simple"
+  },
+
+  "totem_recipe": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "EPE",
+        " G ",
+        " G "
+      ],
+      "key": {
+        "E": {
+          "item": "minecraft:emerald"
+        },
+        "P": {
+          "item": "sreversupermod:golden_potato"
+        },
+        "G": {
+          "item": "minecraft:gold_ingot"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "minecraft:totem_of_undying",
+        "components": {
+          "minecraft:custom_data": {
+            "sreversupermod_philosopher_totem": true
+          },
+          "minecraft:lore": [
+            "{\"translate\":\"power.sreversupermod.ancient_philosopher.death_proficiency.totem_lore\",\"color\":\"red\",\"italic\":false}"
+          ]
+        }
+      }
+    }
+  },
+
+  "starting_totem": {
+    "type": "origins:action_on_callback",
+    "entity_action_gained": {
+      "type": "origins:give",
+      "preferred_slot": "offhand",
+      "stack": {
+        "id": "minecraft:totem_of_undying",
+        "count": 1,
+        "components": {
+          "minecraft:custom_data": {
+            "sreversupermod_philosopher_totem": true
+          },
+          "minecraft:lore": [
+            "{\"translate\":\"power.sreversupermod.ancient_philosopher.death_proficiency.totem_lore\",\"color\":\"red\",\"italic\":false}"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -4,7 +4,8 @@
     "sreversupermod:ancient_philosopher/potato_farmer",
     "sreversupermod:ancient_philosopher/no_private_property",
     "sreversupermod:ancient_philosopher/red_enjoyer",
-    "sreversupermod:ancient_philosopher/no_diamonds"
+    "sreversupermod:ancient_philosopher/no_diamonds",
+    "sreversupermod:ancient_philosopher/death_proficiency"
   ],
   "icon": {
     "id": "sreversupermod:golden_potato"

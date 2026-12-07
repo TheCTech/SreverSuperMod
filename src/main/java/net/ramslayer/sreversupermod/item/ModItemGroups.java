@@ -12,10 +12,10 @@ import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 
 public class ModItemGroups {
-    public static final ItemGroup TEST_ITEM_GROUP = Registry.register(Registries.ITEM_GROUP,
-            Identifier.of(SreverSuperMod.MOD_ID, "test_item_group"),
+    public static final ItemGroup SREVER_SUPER_MOD_GROUP = Registry.register(Registries.ITEM_GROUP,
+            Identifier.of(SreverSuperMod.MOD_ID, "srever_super_mod"),
             FabricItemGroup.builder().icon(() -> new ItemStack(ModItems.BASKETBALL))
-                    .displayName(Text.translatable("itemgroup.sreversupermod.test_item_group"))
+                    .displayName(Text.translatable("itemgroup.sreversupermod.srever_super_mod"))
                     .entries((displayContext, entries) -> {
                         entries.add(ModItems.BASKETBALL);
                         entries.add(ModItems.POTATO_HOE);

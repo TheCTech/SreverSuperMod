@@ -46,7 +46,7 @@ public class GeographyMaster {
 
     private static final int STRUCTURE_RADIUS = 100; // chunks, same as vanilla
     private static final int BIOME_RADIUS = 6400; // blocks, same as vanilla
-    private static final int COOLDOWN_TICKS = 10 * 20;
+    private static final int COOLDOWN_TICKS = 60 * 20;
 
     private static final SimpleCommandExceptionType NO_POWER =
             new SimpleCommandExceptionType(Text.translatable("message.sreversupermod.m_temp.geolocate.no_power"));
@@ -125,7 +125,7 @@ public class GeographyMaster {
         ServerWorld world = source.getWorld();
         Registry<Structure> registry = world.getRegistryManager().get(RegistryKeys.STRUCTURE);
         Optional<? extends RegistryEntryList<Structure>> list = predicate.getKey().map(
-                key -> registry.getEntry((RegistryKey<Structure>) key).map(entry -> RegistryEntryList.of(entry)),
+                key -> registry.getEntry((RegistryKey<Structure>) key).map(RegistryEntryList::of),
                 registry::getEntryList);
         RegistryEntryList<Structure> structures = list.orElseThrow(() -> STRUCTURE_INVALID.create(predicate.asString()));
 

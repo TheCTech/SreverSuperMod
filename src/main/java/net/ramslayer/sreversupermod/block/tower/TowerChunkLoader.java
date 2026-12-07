@@ -31,6 +31,9 @@ import java.util.Set;
  *
  * Tickets are only ever added from the world tick, never while a chunk is loading:
  * adding them doesn't load anything right away, so this can't lock up the server like /forceload did.
+ *
+ * Dormant towers (the owner isn't a Conspiracy Theorist anymore) lose their ticket. They wake up by themselves
+ * once a player loads their chunk again while the owner is online with the power.
  */
 public final class TowerChunkLoader {
     // One ticket per tower (the argument is the base position), so two towers in one chunk don't share one
@@ -48,8 +51,11 @@ public final class TowerChunkLoader {
     public static void register() {
         // Re-adds the tickets of every known tower when the dimension loads
         ServerWorldEvents.LOAD.register((server, world) -> {
-            for (long packed : getState(world).bases) {
-                addTicket(world, BlockPos.fromLong(packed));
+            TowerChunkState state = getState(world);
+            for (long packed : state.bases) {
+                if (!state.dormant.contains(packed)) {
+                    addTicket(world, BlockPos.fromLong(packed));
+                }
             }
         });
         ServerWorldEvents.UNLOAD.register((server, world) -> PENDING.remove(world.getRegistryKey()));
@@ -75,6 +81,24 @@ public final class TowerChunkLoader {
         });
     }
 
+    // Called by the tower when its owner loses or gets back the Conspiracy Theorist origin
+    public static void setDormant(ServerWorld world, BlockPos pos, boolean dormant) {
+        TowerChunkState state = getState(world);
+        long packed = pos.asLong();
+        if (dormant) {
+            state.dormant.add(packed);
+            if (state.bases.contains(packed)) {
+                world.getChunkManager().removeTicket(TICKET, new ChunkPos(pos), TICKET_RADIUS, pos.toImmutable());
+            }
+        } else {
+            state.dormant.remove(packed);
+            if (state.bases.contains(packed)) {
+                addTicket(world, pos);
+            }
+        }
+        state.markDirty();
+    }
+
     // Called when a tower base is removed
     public static void release(ServerWorld world, BlockPos pos) {
         Set<BlockPos> pending = PENDING.get(world.getRegistryKey());
@@ -82,6 +106,9 @@ public final class TowerChunkLoader {
             pending.remove(pos);
         }
         TowerChunkState state = getState(world);
+        if (state.dormant.remove(pos.asLong())) {
+            state.markDirty();
+        }
         if (state.bases.remove(pos.asLong())) {
             state.markDirty();
             // Only this tower's ticket goes, another tower in the same chunk keeps it loaded
@@ -101,11 +128,16 @@ public final class TowerChunkLoader {
         static final Type<TowerChunkState> TYPE = new Type<>(TowerChunkState::new, TowerChunkState::fromNbt, null);
 
         final LongSet bases = new LongOpenHashSet();
+        // Dormant bases, these have no ticket
+        final LongSet dormant = new LongOpenHashSet();
 
         static TowerChunkState fromNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registryLookup) {
             TowerChunkState state = new TowerChunkState();
             for (long packed : nbt.getLongArray("bases")) {
                 state.bases.add(packed);
+            }
+            for (long packed : nbt.getLongArray("dormant")) {
+                state.dormant.add(packed);
             }
             return state;
         }
@@ -113,6 +145,7 @@ public final class TowerChunkLoader {
         @Override
         public NbtCompound writeNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registryLookup) {
             nbt.putLongArray("bases", bases.toLongArray());
+            nbt.putLongArray("dormant", dormant.toLongArray());
             return nbt;
         }
     }

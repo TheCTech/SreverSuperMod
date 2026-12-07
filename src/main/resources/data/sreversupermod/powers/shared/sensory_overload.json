@@ -20,7 +20,7 @@
       "type": "origins:apply_effect",
       "effect": {
         "id": "minecraft:nausea",
-        "duration": 600,
+        "duration": 1200,
         "amplifier": 0
       }
     },

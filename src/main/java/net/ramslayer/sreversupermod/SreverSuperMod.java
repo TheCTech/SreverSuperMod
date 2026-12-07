@@ -30,6 +30,7 @@ import net.ramslayer.sreversupermod.item.tinfoil.TinFoilHat;
 import net.ramslayer.sreversupermod.item.potatohoe.PotatoHarvest;
 import net.ramslayer.sreversupermod.power.AdvancementCategories;
 import net.ramslayer.sreversupermod.power.BuildingRecipeBadges;
+import net.ramslayer.sreversupermod.power.DeathProficiency;
 import net.ramslayer.sreversupermod.power.Dyslexia;
 import net.ramslayer.sreversupermod.power.FakeDiamonds;
 import net.ramslayer.sreversupermod.power.HumanJukebox;
@@ -71,6 +72,7 @@ public class SreverSuperMod implements ModInitializer {
 
         PotatoHarvest.register();
         RedArmorRestriction.register();
+        DeathProficiency.register();
         BuildingRecipeBadges.register();
         RoutineBreak.register();
         Dyslexia.register();

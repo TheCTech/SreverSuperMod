@@ -38,7 +38,9 @@
     "HologramMobCapMixin",
     "HologramSpawnChunkCountMixin",
     "HologramSpawnDistanceMixin",
-    "HologramDespawnMixin"
+    "HologramDespawnMixin",
+    "DeathProficiencyMixin",
+    "PhilosopherTotemMixin"
   ],
   "client": [
     "InGameHudAccessor",

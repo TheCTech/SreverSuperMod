@@ -19,6 +19,7 @@ import net.minecraft.registry.RegistryKeys;
 import net.ramslayer.sreversupermod.SreverSuperMod;
 import net.ramslayer.sreversupermod.block.tower.abstracts.TowerBlock;
 import net.ramslayer.sreversupermod.item.ModItems;
+import net.ramslayer.sreversupermod.power.TowerAccess;
 
 import java.util.*;
 
@@ -130,7 +131,10 @@ public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenH
     private static final double BOSS_BAR_MAX_DISTANCE = 16;
     private ServerBossBar bossBar;
     private final Map<UUID, Long> recentAttackers = new HashMap<>();
-    @Nullable private UUID owner; // TODO: What if the owner changes the origin
+    @Nullable private UUID owner;
+    // Saved. On while the owner isn't a Conspiracy Theorist anymore: no powers, no chunk loading, angry particles,
+    // and the ex-owner can break it like anyone else. Only checked while the owner is online
+    private boolean dormant;
     // Not saved, collected again when the collapse resumes after loading
     private List<List<BlockPos>> collapseLayers;
 
@@ -169,7 +173,9 @@ public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenH
         if (base.isSmoking() && world.getTime() % 4 == 0) {
             base.spawnSmoke((ServerWorld) world, base.getSmokeLevel());
         }
-        base.applyPowers((ServerWorld) world);
+        if (!base.dormant) {
+            base.applyPowers((ServerWorld) world);
+        }
         if (++base.tickCounter < TICK_INTERVAL) {
             return;
         }
@@ -188,11 +194,15 @@ public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenH
     }
 
     private void towerTick(World world) {
+        updateDormant((ServerWorld) world);
+        if (dormant) {
+            spawnDormantParticles((ServerWorld) world);
+        }
         for (BlockPos modulePos : conflictingModules) {
             ((ServerWorld) world).spawnParticles(ParticleTypes.ANGRY_VILLAGER,
                     modulePos.getX() + 0.5, modulePos.getY() + 0.8, modulePos.getZ() + 0.5, 1, 0.2, 0.2, 0.2, 0);
         }
-        if (showRange) {
+        if (showRange && !dormant) {
             showRange((ServerWorld) world);
         }
     }
@@ -257,13 +267,38 @@ public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenH
         }
     }
 
-    // TODO: Remove
-    public void sendDebugInfo(PlayerEntity player) {
-        List<String> modules = new ArrayList<>();
-        activeModules.forEach((modulePos, module) -> modules.add(module.getId().getPath() + " " + modulePos.toShortString()));
-        Text info = Text.literal("[Tower " + pos.toShortString() + "] height " + height + ", range " + range
-                + ", modules " + modules + ", available " + availablePowers + ", selected " + selectedPowers);
-        player.sendMessage(info, false);
+    public boolean isDormant() {
+        return dormant;
+    }
+
+    // The owner's origin can only be checked while they're online, an offline owner keeps the last state
+    private void updateDormant(ServerWorld world) {
+        if (owner == null) {
+            return;
+        }
+        ServerPlayerEntity player = world.getServer().getPlayerManager().getPlayer(owner);
+        if (player == null) {
+            return;
+        }
+        boolean shouldSleep = !TowerAccess.hasPower(player);
+        if (shouldSleep == dormant) {
+            return;
+        }
+        dormant = shouldSleep;
+        markDirty();
+        TowerChunkLoader.setDormant(world, pos, dormant);
+        world.playSound(null, pos, dormant ? SoundEvents.BLOCK_BEACON_DEACTIVATE : SoundEvents.BLOCK_BEACON_ACTIVATE,
+                SoundCategory.BLOCKS, 2f, dormant ? 0.6f : 1f);
+    }
+
+    // Angry villager clouds up and down the tower, one more every 4 segments
+    private void spawnDormantParticles(ServerWorld world) {
+        int amount = 1 + height / 4;
+        for (int i = 0; i < amount; i++) {
+            double y = pos.getY() + 0.5 + world.random.nextInt(height + 1);
+            world.spawnParticles(ParticleTypes.ANGRY_VILLAGER, pos.getX() + 0.5, y, pos.getZ() + 0.5, 1, 0.5, 0.3, 0.5, 0);
+        }
+        world.spawnParticles(ParticleTypes.ANGRY_VILLAGER, pos.getX() + 0.5, pos.getY() + height + 1.3, pos.getZ() + 0.5, 1, 0.2, 0.1, 0.2, 0);
     }
 
     public void requestScan() {
@@ -388,7 +423,9 @@ public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenH
     }
 
     public void damage(ServerWorld world, PlayerEntity player, BlockPos hitPos) {
-        if (player.getUuid().equals(owner)) {
+        updateDormant(world);
+        // A dormant tower's ex-owner can break it like anyone else
+        if (player.getUuid().equals(owner) && !dormant) {
             return;
         }
         if (isCollapsing()) {
@@ -424,7 +461,8 @@ public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenH
 
     // Shows the health bar to a player attacking the tower, from their first punch on
     public void trackAttacker(ServerWorld world, ServerPlayerEntity player) {
-        if (player.getUuid().equals(owner) || isCollapsing()) {
+        updateDormant(world);
+        if ((player.getUuid().equals(owner) && !dormant) || isCollapsing()) {
             return;
         }
         boolean added = recentAttackers.put(player.getUuid(), world.getTime()) == null;
@@ -752,6 +790,7 @@ public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenH
         nbt.putInt("damage", damage);
         nbt.putInt("collapse_ticks", collapseTicks);
         if (owner != null) nbt.putUuid("owner", owner);
+        nbt.putBoolean("dormant", dormant);
     }
 
     @Override
@@ -777,6 +816,7 @@ public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenH
         damage = nbt.getInt("damage");
         collapseTicks = nbt.contains("collapse_ticks") ? nbt.getInt("collapse_ticks") : -1;
         owner = nbt.containsUuid("owner") ? nbt.getUuid("owner") : null;
+        dormant = nbt.getBoolean("dormant");
         targetFilters.clear();
         NbtCompound filters = nbt.getCompound("target_filters");
         for (String key : filters.getKeys()) {
