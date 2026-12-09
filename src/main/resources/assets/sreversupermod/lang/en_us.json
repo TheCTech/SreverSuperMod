@@ -296,7 +296,7 @@
   "origin.sreversupermod.speedrunner.name": "Speedrunner",
   "origin.sreversupermod.speedrunner.description": "The only moments when others can see you or hear about you are the first 10 seconds on the server, and the [Free The End] or [How Did We Get Here?] advancement announcements in chat.",
   "power.sreversupermod.speedrunner.speedrun_setup.name": "Speedrun Setup",
-  "power.sreversupermod.speedrunner.speedrun_setup.description": "Music plays while an ominous speedrun timer watches you play. It changes yellow and later red if you stay too long in one place, and makes sure you see it and don't slack off...",
+  "power.sreversupermod.speedrunner.speedrun_setup.description": "Music plays while an ominous speedrun timer watches you play. It turns yellow and then red if you stay too long in one place, and it makes sure you notice it and don't slack off...",
   "subtitles.sreversupermod.racing_trance": "Trance music for racing game plays",
   "power.sreversupermod.speedrunner.all_advancements.name": "All Advancements",
   "power.sreversupermod.speedrunner.all_advancements.description": "Every vanilla advancement makes you a bit stronger, and finishing a whole tab gives a big bonus. Minecraft: +2% mining speed each, +1 block of reach for the tab. Nether: +0.25 armor each, fire and lava immunity for the tab. The End: +half a heart each, no fall damage for the tab. Adventure: +0.5% movement speed each, walk up full blocks for the tab. Husbandry: 1.5% slower hunger each, +2 hearts for the tab.",
@@ -333,7 +333,7 @@
   "power.sreversupermod.bomb.fast_eater.name": "Fast Eater",
   "power.sreversupermod.bomb.fast_eater.description": "You eat everything twice as fast.",
   "power.sreversupermod.bomb.devour.name": "Devour",
-  "power.sreversupermod.bomb.devour.description": "Mobs under 1.5 hearts look like a snack. Right-click one with an empty hand to eat it whole, bigger mobs fill you up more. Every mob you eat makes you able to eat bigger mobs with no cap for normal creatures and 3 hearts for players and bosses.",
+  "power.sreversupermod.bomb.devour.description": "Mobs under 1.5 hearts look like a snack. Right-click one with an empty hand to eat it whole, bigger mobs fill you up more. Every mob you eat makes you able to eat bigger mobs with no cap for normal creatures and 3 hearts for players.",
   "effect.sreversupermod.appetite": "Appetite",
 
   "origin.sreversupermod.iron_miner.name": "Iron Minor",

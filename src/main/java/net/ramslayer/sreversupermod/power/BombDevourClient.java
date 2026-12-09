@@ -3,6 +3,7 @@ package net.ramslayer.sreversupermod.power;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.particle.DustParticleEffect;
 import net.minecraft.util.Identifier;
@@ -25,10 +26,11 @@ public class BombDevourClient {
             if (client.player == null || client.options.hudHidden || client.targetedEntity == null) {
                 return;
             }
-            if (!BombDevour.hasPower(client.player) || !BombDevour.isEdibleKind(client.player, client.targetedEntity)) {
+            Entity looked = BombDevour.resolveTarget(client.targetedEntity);
+            if (!BombDevour.hasPower(client.player) || !BombDevour.isEdibleKind(client.player, looked)) {
                 return;
             }
-            LivingEntity target = (LivingEntity) client.targetedEntity;
+            LivingEntity target = (LivingEntity) looked;
             boolean edible = BombDevour.canDevour(client.player, target);
             int x = context.getScaledWindowWidth() / 2 + 6;
             int y = context.getScaledWindowHeight() / 2 + 2;
@@ -58,6 +60,9 @@ public class BombDevourClient {
     }
 
     private static String hearts(float health) {
+        if (health == Float.POSITIVE_INFINITY) {
+            return "\u221E"; // Max Appetite on a boss: anything goes
+        }
         float value = health / 2.0F;
         return value == Math.floor(value) ? String.valueOf((int) value) : String.format(java.util.Locale.ROOT, "%.1f", value);
     }
