@@ -54,6 +54,36 @@
       }
     }
   },
+  "advanced_grounding_module_recipe": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "WGW",
+        "CSC",
+        "WGW"
+      ],
+      "key": {
+        "W": {
+          "item": "sreversupermod:wire"
+        },
+        "G": {
+          "item": "minecraft:gold_block"
+        },
+        "C": {
+          "item": "sreversupermod:circuit_board"
+        },
+        "S": {
+          "item": "sreversupermod:simple_grounding_module"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:advanced_grounding_module"
+      }
+    }
+  },
   "advanced_harming_module_recipe": {
     "type": "origins:recipe",
     "recipe": {
@@ -133,6 +163,39 @@
       "result": {
         "count": 1,
         "id": "sreversupermod:advanced_healing_module"
+      }
+    }
+  },
+  "advanced_lightning_module_recipe": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "WNW",
+        "CSC",
+        "WTW"
+      ],
+      "key": {
+        "W": {
+          "item": "sreversupermod:wire"
+        },
+        "N": {
+          "item": "minecraft:netherite_ingot"
+        },
+        "C": {
+          "item": "sreversupermod:circuit_board"
+        },
+        "S": {
+          "item": "sreversupermod:simple_lightning_module"
+        },
+        "T": {
+          "item": "minecraft:trident"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:advanced_lightning_module"
       }
     }
   },
@@ -419,6 +482,158 @@
       }
     }
   },
+  "simple_projector_module_recipe": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "WTW",
+        "IBI",
+        "WEW"
+      ],
+      "key": {
+        "W": {
+          "item": "sreversupermod:wire"
+        },
+        "T": {
+          "item": "minecraft:tinted_glass"
+        },
+        "I": {
+          "item": "sreversupermod:circuit_board"
+        },
+        "B": {
+          "item": "sreversupermod:blank_module"
+        },
+        "E": {
+          "item": "minecraft:ender_eye"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:simple_projector_module"
+      }
+    }
+  },
+  "advanced_projector_module_recipe": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "WEW",
+        "CSC",
+        "WGW"
+      ],
+      "key": {
+        "W": {
+          "item": "sreversupermod:wire"
+        },
+        "E": {
+          "item": "minecraft:echo_shard"
+        },
+        "C": {
+          "item": "sreversupermod:circuit_board"
+        },
+        "S": {
+          "item": "sreversupermod:simple_projector_module"
+        },
+        "G": {
+          "item": "minecraft:spyglass"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:advanced_projector_module"
+      }
+    }
+  },
+  "sophisticated_projector_module_recipe": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "NEN",
+        "CAC",
+        "NRN"
+      ],
+      "key": {
+        "N": {
+          "item": "minecraft:netherite_ingot"
+        },
+        "E": {
+          "item": "minecraft:nether_star"
+        },
+        "C": {
+          "item": "sreversupermod:circuit_board"
+        },
+        "A": {
+          "item": "sreversupermod:advanced_projector_module"
+        },
+        "R": {
+          "item": "minecraft:recovery_compass"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:sophisticated_projector_module"
+      }
+    }
+  },
+  "cartridge_module_recipe": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "WCW",
+        "IBI",
+        "WIW"
+      ],
+      "key": {
+        "W": {
+          "item": "sreversupermod:wire"
+        },
+        "C": {
+          "item": "minecraft:chest"
+        },
+        "I": {
+          "item": "sreversupermod:circuit_board"
+        },
+        "B": {
+          "item": "sreversupermod:blank_module"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:cartridge_module"
+      }
+    }
+  },
+  "data_card_recipe": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "P",
+        "I"
+      ],
+      "key": {
+        "P": {
+          "item": "minecraft:paper"
+        },
+        "I": {
+          "item": "sreversupermod:circuit_board"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:data_card"
+      }
+    }
+  },
   "kill_credit_module_recipe": {
     "type": "origins:recipe",
     "recipe": {
@@ -485,6 +700,42 @@
       }
     }
   },
+  "simple_grounding_module_recipe": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "PMP",
+        "CBC",
+        "WIW"
+      ],
+      "key": {
+        "P": {
+          "item": "minecraft:prismarine_shard"
+        },
+        "M": {
+          "item": "minecraft:phantom_membrane"
+        },
+        "C": {
+          "item": "minecraft:copper_block"
+        },
+        "B": {
+          "item": "sreversupermod:blank_module"
+        },
+        "W": {
+          "item": "sreversupermod:wire"
+        },
+        "I": {
+          "item": "sreversupermod:circuit_board"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:simple_grounding_module"
+      }
+    }
+  },
   "simple_harming_module_recipe": {
     "type": "origins:recipe",
     "recipe": {
@@ -521,6 +772,42 @@
       }
     }
   },
+  "simple_lightning_module_recipe": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "RNR",
+        "CBC",
+        "WIW"
+      ],
+      "key": {
+        "R": {
+          "item": "minecraft:lightning_rod"
+        },
+        "N": {
+          "item": "minecraft:netherite_scrap"
+        },
+        "C": {
+          "item": "minecraft:copper_block"
+        },
+        "B": {
+          "item": "sreversupermod:blank_module"
+        },
+        "W": {
+          "item": "minecraft:wind_charge"
+        },
+        "I": {
+          "item": "sreversupermod:circuit_board"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:simple_lightning_module"
+      }
+    }
+  },
   "sophisticated_glowing_module_recipe": {
     "type": "origins:recipe",
     "recipe": {
@@ -545,6 +832,36 @@
       "result": {
         "count": 1,
         "id": "sreversupermod:sophisticated_glowing_module"
+      }
+    }
+  },
+  "sophisticated_grounding_module_recipe": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "WNW",
+        "CAC",
+        "WNW"
+      ],
+      "key": {
+        "W": {
+          "item": "sreversupermod:wire"
+        },
+        "N": {
+          "item": "minecraft:netherite_ingot"
+        },
+        "C": {
+          "item": "sreversupermod:circuit_board"
+        },
+        "A": {
+          "item": "sreversupermod:advanced_grounding_module"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:sophisticated_grounding_module"
       }
     }
   },
@@ -611,6 +928,36 @@
       "result": {
         "count": 1,
         "id": "sreversupermod:sophisticated_healing_module"
+      }
+    }
+  },
+  "sophisticated_lightning_module_recipe": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "WNW",
+        "CAC",
+        "WNW"
+      ],
+      "key": {
+        "W": {
+          "item": "sreversupermod:wire"
+        },
+        "N": {
+          "item": "minecraft:netherite_ingot"
+        },
+        "C": {
+          "item": "sreversupermod:circuit_board"
+        },
+        "A": {
+          "item": "sreversupermod:advanced_lightning_module"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:sophisticated_lightning_module"
       }
     }
   },

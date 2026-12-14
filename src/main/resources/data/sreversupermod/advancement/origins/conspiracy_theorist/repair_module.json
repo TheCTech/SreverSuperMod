@@ -1,0 +1,32 @@
+{
+  "parent": "sreversupermod:origins/conspiracy_theorist/module",
+  "display": {
+    "icon": {
+      "id": "sreversupermod:repair_module"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.conspiracy_theorist.repair_module.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.conspiracy_theorist.repair_module.description"
+    },
+    "frame": "task",
+    "hidden": true
+  },
+  "criteria": {
+    "get": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "sreversupermod:repair_module",
+              "sreversupermod:advanced_repair_module",
+              "sreversupermod:sophisticated_repair_module"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

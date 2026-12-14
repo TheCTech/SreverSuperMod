@@ -1,0 +1,27 @@
+{
+  "parent": "sreversupermod:origins/ancient_philosopher/red_sweater",
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_chestplate",
+      "components": {
+        "minecraft:trim": {
+          "material": "minecraft:redstone",
+          "pattern": "minecraft:sentry"
+        }
+      }
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.ancient_philosopher.zhukov.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.ancient_philosopher.zhukov.description"
+    },
+    "frame": "challenge",
+    "hidden": true
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

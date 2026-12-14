@@ -24,6 +24,7 @@ import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.random.Random;
 import net.minecraft.world.Difficulty;
 import net.ramslayer.sreversupermod.SreverSuperMod;
+import net.ramslayer.sreversupermod.advancement.OriginAdvancements;
 import net.ramslayer.sreversupermod.sound.ModSounds;
 
 import java.util.UUID;
@@ -94,6 +95,7 @@ public class WastedTime {
             set(player, timerPower, timer, 0);
             if (spawnPatrol(player)) {
                 set(player, cooldownPower, cooldown, COOLDOWN_TICKS);
+                OriginAdvancements.grant(player, "speedrunner/criminal_record");
             }
         }
     }

@@ -1,0 +1,20 @@
+{
+  "parent": "sreversupermod:origins/mario/dogs",
+  "display": {
+    "icon": {
+      "id": "minecraft:clock"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.mario.dogs_1h.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.mario.dogs_1h.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

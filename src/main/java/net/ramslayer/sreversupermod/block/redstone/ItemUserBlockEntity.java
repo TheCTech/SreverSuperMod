@@ -34,6 +34,7 @@ import net.minecraft.util.math.Vec3d;
 import net.ramslayer.sreversupermod.block.ModBlockEntities;
 import net.ramslayer.sreversupermod.item.ModItems;
 import net.ramslayer.sreversupermod.item.soulorb.SoulOrbItem;
+import net.ramslayer.sreversupermod.power.RedstoneSnifferAdvancements;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Comparator;
@@ -130,6 +131,20 @@ public class ItemUserBlockEntity extends LockableContainerBlockEntity implements
         return chargeStart >= 0;
     }
 
+    // Projectiles an Item User threw for a bound player, for the Redstone Sniffer pearl advancement
+    public static final String ITEM_USER_PROJECTILE_TAG = "sreversupermod_item_user";
+
+    // Redstone Sniffer advancement: the bound player gets it when their Item User acts for them
+    private void soulAdvancement(ServerWorld world) {
+        GameProfile profile = SoulOrbItem.getBoundProfile(getStack(ORB_SLOT));
+        if (profile != null && profile.getId() != null) {
+            ServerPlayerEntity owner = world.getServer().getPlayerManager().getPlayer(profile.getId());
+            if (owner != null && !(owner instanceof FakePlayer)) {
+                RedstoneSnifferAdvancements.grant(owner, "soul_user");
+            }
+        }
+    }
+
     // The player the actions belong to: the soul orb's owner, or an anonymous one without an orb
     private GameProfile getProfile() {
         GameProfile profile = SoulOrbItem.getBoundProfile(getStack(ORB_SLOT));
@@ -180,6 +195,7 @@ public class ItemUserBlockEntity extends LockableContainerBlockEntity implements
             }
         }
         finishAction(world, player);
+        soulAdvancement(world);
 
         // The signal was already gone again: a short pulse is a quick tap
         if (isCharging() && !world.getBlockState(pos).get(ItemUserBlock.TRIGGERED)) {
@@ -333,6 +349,7 @@ public class ItemUserBlockEntity extends LockableContainerBlockEntity implements
         for (ProjectileEntity projectile : world.getEntitiesByClass(ProjectileEntity.class, area,
                 projectile -> projectile.getOwner() == player && !(projectile instanceof FishingBobberEntity))) {
             projectile.setOwner(owner);
+            projectile.addCommandTag(ITEM_USER_PROJECTILE_TAG);
         }
     }
 }

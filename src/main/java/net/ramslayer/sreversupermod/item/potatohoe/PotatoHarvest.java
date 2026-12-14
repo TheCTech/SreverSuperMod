@@ -1,5 +1,8 @@
 package net.ramslayer.sreversupermod.item.potatohoe;
 
+import net.minecraft.server.network.ServerPlayerEntity;
+import net.ramslayer.sreversupermod.advancement.OriginAdvancements;
+
 import io.github.apace100.apoli.component.PowerHolderComponent;
 import io.github.apace100.apoli.power.Power;
 import io.github.apace100.apoli.power.PowerManager;
@@ -100,6 +103,23 @@ public class PotatoHarvest {
         PowerType counter = power == null ? null : PowerUtil.getNullablePowerType(power, player);
         if (potatoes > 0 && counter != null && PowerUtil.changeResourceValue(counter, potatoes)) {
             PowerHolderComponent.syncPower(player, power);
+        }
+        if (player instanceof ServerPlayerEntity serverPlayer) {
+            grantLevelAdvancements(serverPlayer);
+        }
+    }
+
+    // Comrade (LVL10), Udarnik (LVL50) and Aleksei Stakhanov (LVL100)
+    private static void grantLevelAdvancements(ServerPlayerEntity player) {
+        int level = PotatoHoeItem.getLevel(player);
+        if (level >= 10) {
+            OriginAdvancements.grant(player, "ancient_philosopher/potato_10");
+        }
+        if (level >= 50) {
+            OriginAdvancements.grant(player, "ancient_philosopher/potato_50");
+        }
+        if (level >= PotatoHoeLevels.MAX_LEVEL) {
+            OriginAdvancements.grant(player, "ancient_philosopher/potato_100");
         }
     }
 }

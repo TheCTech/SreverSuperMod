@@ -12,7 +12,7 @@ public interface TowerControllable {
     boolean sreversupermod$isControlled();
 
     // Which mobs it attacks while controlled, refreshed together with the control time
-    void sreversupermod$setTargetFilter(TowerTargetFilter filter);
+    void sreversupermod$setTargetFilter(TowerTargetFilter filter, @Nullable TowerTargetFilter.Context tower);
 
     // Player who gets the kills of the mob's attacks, null for nobody, refreshed together with the control time
     void sreversupermod$setKillCredit(@Nullable UUID player);

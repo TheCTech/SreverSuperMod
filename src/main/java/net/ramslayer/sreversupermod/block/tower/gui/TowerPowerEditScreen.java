@@ -12,9 +12,12 @@ import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.client.gui.widget.TextFieldWidget;
 import net.minecraft.screen.ScreenTexts;
 import net.minecraft.text.Text;
+import net.minecraft.text.Texts;
 import net.minecraft.util.Formatting;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.MathHelper;
+import net.ramslayer.sreversupermod.block.tower.modules.ProjectorModuleBlock;
+import net.ramslayer.sreversupermod.block.tower.power.ProjectorPower;
 import net.ramslayer.sreversupermod.block.tower.power.utils.TowerPower;
 import net.ramslayer.sreversupermod.block.tower.power.utils.TowerPowers;
 import net.ramslayer.sreversupermod.block.tower.power.utils.TowerSettings;
@@ -23,6 +26,7 @@ import org.jetbrains.annotations.Nullable;
 import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -30,7 +34,8 @@ import java.util.Set;
 // Settings are always shown, but stay grayed out at their default until a module on the tower unlocks them
 public class TowerPowerEditScreen extends Screen {
     // Layout
-    private static final int PANEL_WIDTH = 176;
+    private static final int PANEL_WIDTH = 176; // at least, wider for long names
+    private static final int SCREEN_EDGE = 10;
     private static final int PANEL_HEIGHT = 200;
     private static final int BACKGROUND_COLOR = 0xE0202020;
     private static final int BORDER_COLOR = 0xFF5A5A5A;
@@ -62,12 +67,20 @@ public class TowerPowerEditScreen extends Screen {
     private static final int SWATCH_ROW_HEIGHT = 16;
     private static final int SELECTED_COLOR = 0xFFFFFFFF;
     private static final int SWATCH_BORDER_COLOR = 0xFF000000;
+    // Projector page: mode button, then the list of the tower's cartridges, it pushes everything below it down
+    private static final int PROJECTOR_Y = 44;
+    private static final int CARTRIDGES_LABEL_Y = PROJECTOR_Y + BUTTON_HEIGHT + 4;
+    private static final int CARTRIDGE_ROW_HEIGHT = 10;
+    private static final int MAX_CARTRIDGES = 4;
+    private static final int PROJECTOR_SECTION_HEIGHT = BUTTON_HEIGHT + 4 + 12 + MAX_CARTRIDGES * CARTRIDGE_ROW_HEIGHT + 8;
 
     private final TowerBaseScreen parent;
     private final TowerBaseScreenHandler handler;
     private final Identifier power;
     private final boolean usesTargets;
     private final boolean usesKillCredit;
+    @Nullable
+    private final ProjectorPower projector;
     private final Set<EntityType<?>> alwaysExcluded;
     private final boolean targetingUnlocked;
     // Lists by name with their swatch color, empty for powers with one list
@@ -80,6 +93,7 @@ public class TowerPowerEditScreen extends Screen {
     private final int offset;
     private int x;
     private int y;
+    private int panelWidth = PANEL_WIDTH;
     private int scroll;
     @Nullable
     private TextFieldWidget input;
@@ -98,19 +112,37 @@ public class TowerPowerEditScreen extends Screen {
         this.targetingUnlocked = TowerSettings.isTargetingUnlocked(handler::isSettingUnlocked);
         this.colorLists = towerPower != null ? towerPower.getColorLists() : Map.of();
         this.listKey = colorLists.isEmpty() ? power : TowerPowers.listKey(power, colorLists.keySet().iterator().next());
-        this.top = usesKillCredit ? KILL_CREDIT_ROW_HEIGHT : 0;
+        this.projector = towerPower instanceof ProjectorPower projectorPower ? projectorPower : null;
+        this.top = (usesKillCredit ? KILL_CREDIT_ROW_HEIGHT : 0) + (projector != null ? PROJECTOR_SECTION_HEIGHT : 0);
         this.offset = top + (colorLists.isEmpty() ? 0 : SWATCH_ROW_HEIGHT);
     }
 
+    // Wide enough for the title and every cartridge line, but never past the screen
+    private int fitWidth() {
+        int textWidth = textRenderer.getWidth(title);
+        if (projector != null) {
+            List<String> cartridges = handler.getCartridges();
+            for (int i = 0; i < Math.min(MAX_CARTRIDGES, cartridges.size()); i++) {
+                textWidth = Math.max(textWidth, textRenderer.getWidth(cartridgeLine(i, cartridges.get(i))));
+            }
+        }
+        return Math.clamp(textWidth + 2 * MARGIN, PANEL_WIDTH, Math.max(PANEL_WIDTH, width - 2 * SCREEN_EDGE));
+    }
+
     private int panelHeight() {
+        // Shorter while a projector hides its target list: just Done under the cartridges
+        if (usesTargets && !showsTargets()) {
+            return top + TARGETING_Y - 2 + BUTTON_HEIGHT + MARGIN;
+        }
         return PANEL_HEIGHT + offset;
     }
 
     @Override
     protected void init() {
-        x = (width - PANEL_WIDTH) / 2;
+        panelWidth = fitWidth();
+        x = (width - panelWidth) / 2;
         y = (height - panelHeight()) / 2;
-        int fullWidth = PANEL_WIDTH - 2 * MARGIN;
+        int fullWidth = panelWidth - 2 * MARGIN;
         addDrawableChild(ButtonWidget.builder(activeText(), button -> {
                     parent.togglePower(handler.getAvailablePowers().indexOf(power), power);
                     button.setMessage(activeText());
@@ -120,7 +152,10 @@ public class TowerPowerEditScreen extends Screen {
         if (usesKillCredit) {
             initKillCredit(fullWidth);
         }
-        if (usesTargets) {
+        if (projector != null) {
+            initProjector(fullWidth);
+        }
+        if (showsTargets()) {
             initTargets(fullWidth);
         }
         addDrawableChild(ButtonWidget.builder(ScreenTexts.DONE, button -> close())
@@ -148,12 +183,74 @@ public class TowerPowerEditScreen extends Screen {
         for (int i = 0; i < Math.min(VISIBLE_ENTRIES, entries.size() - scroll); i++) {
             String entry = entries.get(scroll + i);
             ButtonWidget remove = addDrawableChild(ButtonWidget.builder(Text.literal("x"), button -> removeEntry(entry))
-                    .dimensions(x + PANEL_WIDTH - MARGIN - REMOVE_BUTTON_SIZE, y + LIST_TOP + offset + i * ENTRY_HEIGHT, REMOVE_BUTTON_SIZE, REMOVE_BUTTON_SIZE)
+                    .dimensions(x + panelWidth - MARGIN - REMOVE_BUTTON_SIZE, y + LIST_TOP + offset + i * ENTRY_HEIGHT, REMOVE_BUTTON_SIZE, REMOVE_BUTTON_SIZE)
                     .build());
             remove.active = targetingUnlocked;
         }
         if (targetingUnlocked) {
             setInitialFocus(input);
+        }
+    }
+
+    private void initProjector(int fullWidth) {
+        ProjectorPower.Tier tier = projector.getTier();
+        ButtonWidget button = addDrawableChild(ButtonWidget.builder(projectorModeText(), b -> {
+                    handler.setProjectorModeLocally(tier.nextMode(handler.getProjectorMode()));
+                    client.interactionManager.clickButton(handler.syncId, TowerBaseScreenHandler.PROJECTOR_MODE_BUTTON);
+                    // Rebuilt so the target list shows or hides with the Targeting mode
+                    clearAndInit();
+                })
+                .dimensions(x + MARGIN, y + PROJECTOR_Y, fullWidth, BUTTON_HEIGHT)
+                .build());
+        List<Text> modes = Arrays.stream(ProjectorModuleBlock.Mode.values()).filter(tier::hasMode).map(ProjectorModuleBlock.Mode::getName).toList();
+        button.setTooltip(Tooltip.of(Text.translatable("tooltip.sreversupermod.projector.modes", Texts.join(modes, Text.literal(", ")))));
+    }
+
+    // A projector keeps its target list, but only shows it in the Targeting mode
+    private boolean showsTargets() {
+        return usesTargets && (projector == null
+                || projector.getTier().effectiveMode(handler.getProjectorMode()) == ProjectorModuleBlock.Mode.TARGETING);
+    }
+
+    private Text projectorModeText() {
+        return Text.translatable("container.sreversupermod.tower_power.projector_mode",
+                projector.getTier().effectiveMode(handler.getProjectorMode()).getName());
+    }
+
+    private static Text cartridgeLine(int i, String entry) {
+        if (entry.isEmpty()) {
+            return Text.translatable("container.sreversupermod.tower_power.cartridge_empty", i + 1);
+        } else if (entry.startsWith("?")) {
+            return Text.translatable("container.sreversupermod.tower_power.cartridge_unfinished", i + 1, entry.substring(1));
+        } else if (entry.startsWith("!")) {
+            return Text.translatable("container.sreversupermod.tower_power.cartridge_boss", i + 1, entry.substring(1));
+        }
+        return Text.translatable("container.sreversupermod.tower_power.cartridge", i + 1, entry);
+    }
+
+    // The tower's cartridges, bottom to top: the mob id, or empty
+    private void renderCartridges(DrawContext context) {
+        List<String> cartridges = handler.getCartridges();
+        context.drawText(textRenderer, Text.translatable("container.sreversupermod.tower_power.cartridges", cartridges.size(), MAX_CARTRIDGES),
+                x + MARGIN, y + CARTRIDGES_LABEL_Y, TEXT_COLOR, false);
+        if (cartridges.isEmpty()) {
+            context.drawText(textRenderer, Text.translatable("container.sreversupermod.tower_power.no_cartridges"),
+                    x + MARGIN, y + CARTRIDGES_LABEL_Y + 12, LOCKED_COLOR, false);
+            return;
+        }
+        int width = panelWidth - 2 * MARGIN;
+        for (int i = 0; i < Math.min(MAX_CARTRIDGES, cartridges.size()); i++) {
+            String entry = cartridges.get(i);
+            Text line = cartridgeLine(i, entry);
+            int color = entry.isEmpty() ? LOCKED_COLOR : entry.startsWith("?") ? TEXT_COLOR : entry.startsWith("!") ? ERROR_COLOR : TITLE_COLOR;
+            int rowY = y + CARTRIDGES_LABEL_Y + 12 + i * CARTRIDGE_ROW_HEIGHT;
+            context.drawText(textRenderer, textRenderer.trimToWidth(line.getString(), width), x + MARGIN, rowY, color, false);
+            // Each cartridge runs on its own, a white bar under it shrinks as its wave cooldown runs out
+            float left = handler.getCartridgeCooldownLeft(i);
+            if (left > 0) {
+                int barY = rowY + textRenderer.fontHeight;
+                context.fill(x + MARGIN, barY, x + MARGIN + Math.max(1, Math.round(width * left)), barY + 1, 0xFFFFFFFF);
+            }
         }
     }
 
@@ -196,7 +293,7 @@ public class TowerPowerEditScreen extends Screen {
         if (entry == null) {
             error = Text.translatable(TowerTargetFilter.isUntargetableMob(input.getText())
                     ? "container.sreversupermod.tower_power.not_living" : "container.sreversupermod.tower_power.invalid");
-        } else if (!TowerTargetFilter.isAllowed(entry, handler::isSettingUnlocked)) {
+        } else if (!TowerTargetFilter.isAllowed(entry, handler::isSettingUnlocked, TowerPowers.defaultTargets(listKey))) {
             error = Text.translatable("container.sreversupermod.tower_power.needs_module",
                     Text.translatable(TowerSettings.translationKey(missingSetting(entry))));
         } else if (TowerTargetFilter.namesAny(entry, alwaysExcluded)) {
@@ -236,6 +333,8 @@ public class TowerPowerEditScreen extends Screen {
             parts.add("@name");
         }
         parts.add(TowerTargetFilter.ALL);
+        parts.add(TowerTargetFilter.OWNER);
+        parts.add(TowerTargetFilter.ATTACKER);
         if (handler.isSettingUnlocked(TowerSettings.NEGATION)) {
             parts.add("!not");
         }
@@ -269,7 +368,7 @@ public class TowerPowerEditScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
-        if (usesTargets && verticalAmount != 0) {
+        if (showsTargets() && verticalAmount != 0) {
             scroll -= (int) Math.signum(verticalAmount);
             clearAndInit();
             return true;
@@ -280,15 +379,21 @@ public class TowerPowerEditScreen extends Screen {
     @Override
     public void renderBackground(DrawContext context, int mouseX, int mouseY, float delta) {
         super.renderBackground(context, mouseX, mouseY, delta);
-        context.fill(x, y, x + PANEL_WIDTH, y + panelHeight(), BACKGROUND_COLOR);
-        context.drawBorder(x, y, PANEL_WIDTH, panelHeight(), BORDER_COLOR);
+        context.fill(x, y, x + panelWidth, y + panelHeight(), BACKGROUND_COLOR);
+        context.drawBorder(x, y, panelWidth, panelHeight(), BORDER_COLOR);
     }
 
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         super.render(context, mouseX, mouseY, delta);
         context.drawText(textRenderer, title, x + MARGIN, y + TITLE_Y, TITLE_COLOR, false);
-        if (!usesTargets) {
+        if (projector != null) {
+            renderCartridges(context);
+        }
+        if (!showsTargets()) {
+            if (usesTargets) {
+                return;
+            }
             context.drawText(textRenderer, Text.translatable("container.sreversupermod.tower_power.no_settings"),
                     x + MARGIN, y + top + TARGETING_Y, TEXT_COLOR, false);
             return;
@@ -300,7 +405,7 @@ public class TowerPowerEditScreen extends Screen {
         context.drawText(textRenderer, Text.translatable("container.sreversupermod.tower_power.targeting"),
                 x + MARGIN, y + top + TARGETING_Y, targetingUnlocked ? TEXT_COLOR : LOCKED_COLOR, false);
         int iconWidth = textRenderer.getWidth(INFO_ICON);
-        int iconX = x + PANEL_WIDTH - MARGIN - iconWidth;
+        int iconX = x + panelWidth - MARGIN - iconWidth;
         int iconY = y + top + TARGETING_Y;
         context.drawText(textRenderer, INFO_ICON, iconX, iconY, targetingUnlocked ? TITLE_COLOR : ERROR_COLOR, false);
         if (!targetingUnlocked) {
@@ -310,8 +415,23 @@ public class TowerPowerEditScreen extends Screen {
 
         renderSwatches(context, mouseX, mouseY);
         if (targetingUnlocked) {
-            context.drawText(textRenderer, error != null ? error : hintText(),
-                    x + MARGIN, y + HINT_Y + offset, error != null ? ERROR_COLOR : TEXT_COLOR, false);
+            if (error != null) {
+                context.drawText(textRenderer, error, x + MARGIN, y + HINT_Y + offset, ERROR_COLOR, false);
+            } else {
+                // Too long for the panel with every module on, cut off with ... and shown whole on hover
+                Text hint = hintText();
+                int hintWidth = panelWidth - 2 * MARGIN;
+                int hintY = y + HINT_Y + offset;
+                if (textRenderer.getWidth(hint) > hintWidth) {
+                    String cut = textRenderer.trimToWidth(hint.getString(), hintWidth - textRenderer.getWidth("...")) + "...";
+                    context.drawText(textRenderer, cut, x + MARGIN, hintY, TEXT_COLOR, false);
+                    if (mouseX >= x + MARGIN && mouseX < x + MARGIN + hintWidth && mouseY >= hintY - 1 && mouseY < hintY + textRenderer.fontHeight) {
+                        context.drawTooltip(textRenderer, hint, mouseX, mouseY);
+                    }
+                } else {
+                    context.drawText(textRenderer, hint, x + MARGIN, hintY, TEXT_COLOR, false);
+                }
+            }
         }
         List<String> entries = handler.getTargetFilter(listKey).entries();
         if (entries.stream().noneMatch(entry -> !entry.startsWith("!"))) {
@@ -319,7 +439,7 @@ public class TowerPowerEditScreen extends Screen {
                     x + MARGIN, y + LIST_TOP + offset + Math.min(VISIBLE_ENTRIES, entries.size()) * ENTRY_HEIGHT + 2,
                     targetingUnlocked ? TEXT_COLOR : LOCKED_COLOR, false);
         }
-        int textWidth = PANEL_WIDTH - 2 * MARGIN - REMOVE_BUTTON_SIZE - SPACING;
+        int textWidth = panelWidth - 2 * MARGIN - REMOVE_BUTTON_SIZE - SPACING;
         for (int i = 0; i < Math.min(VISIBLE_ENTRIES, entries.size() - scroll); i++) {
             String entry = entries.get(scroll + i);
             int color = !targetingUnlocked ? LOCKED_COLOR : entry.startsWith("!") ? ERROR_COLOR : TITLE_COLOR;

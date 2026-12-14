@@ -18,6 +18,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.Identifier;
 import net.ramslayer.sreversupermod.SreverSuperMod;
+import net.ramslayer.sreversupermod.advancement.OriginAdvancements;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -156,7 +157,7 @@ public class AdvancementCategories {
                 if (player.getAdvancementTracker().getProgress(entry).isDone()) done[category.ordinal()]++;
             }
 
-            // Speedrunners get every advancement sent to them (see SpeedrunnerAdvancementVisibilityMixin).
+            // Speedrunners get every advancement sent to them (see AdvancementVisibilityMixin).
             // When that changes, resend the player's advancements so the screen updates.
             boolean speedrunner = isSpeedrunner(player);
             if (speedrunner != REVEALED.contains(player.getUuid())) {
@@ -176,9 +177,21 @@ public class AdvancementCategories {
             }
             DONE.put(player.getUuid(), done);
             FULL.put(player.getUuid(), full);
+            if (speedrunner) originAdvancements(player, full);
 
             if (player.getHealth() > player.getMaxHealth()) player.setHealth(player.getMaxHealth());
         }
+    }
+
+    // Origin tree: one whole vanilla tab, then all of them
+    private static void originAdvancements(ServerPlayerEntity player, boolean[] full) {
+        boolean any = false, all = true;
+        for (boolean tab : full) {
+            any |= tab;
+            all &= tab;
+        }
+        if (any) OriginAdvancements.grant(player, "speedrunner/category_complete");
+        if (all) OriginAdvancements.grant(player, "speedrunner/all_categories");
     }
 
     // Vanilla never sends a tab you have no progress in. Granting its root advancement (no toast or chat message)

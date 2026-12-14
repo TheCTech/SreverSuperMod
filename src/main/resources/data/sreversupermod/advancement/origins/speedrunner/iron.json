@@ -1,0 +1,33 @@
+{
+  "parent": "sreversupermod:origins/speedrunner/wood",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_ingot"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.speedrunner.iron.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.speedrunner.iron.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "t": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": [
+          {
+            "condition": "origins:origin",
+            "origin": "sreversupermod:speedrunner"
+          }
+        ],
+        "items": [
+          {
+            "items": "minecraft:iron_ingot"
+          }
+        ]
+      }
+    }
+  }
+}

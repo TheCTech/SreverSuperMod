@@ -1,0 +1,26 @@
+{
+  "parent": "sreversupermod:origins/ancient_philosopher",
+  "display": {
+    "icon": {
+      "id": "minecraft:poisonous_potato"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.ancient_philosopher.holodomor.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.ancient_philosopher.holodomor.description"
+    },
+    "frame": "task",
+    "hidden": true
+  },
+  "criteria": {
+    "eat": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:poisonous_potato"
+        }
+      }
+    }
+  }
+}

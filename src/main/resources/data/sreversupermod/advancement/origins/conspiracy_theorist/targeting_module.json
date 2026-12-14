@@ -1,0 +1,33 @@
+{
+  "parent": "sreversupermod:origins/conspiracy_theorist/module",
+  "display": {
+    "icon": {
+      "id": "sreversupermod:entity_targeting_module"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.conspiracy_theorist.targeting_module.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.conspiracy_theorist.targeting_module.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "get": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "sreversupermod:name_targeting_module",
+              "sreversupermod:tag_targeting_module",
+              "sreversupermod:entity_targeting_module",
+              "sreversupermod:negation_targeting_module",
+              "sreversupermod:advanced_targeting_module"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

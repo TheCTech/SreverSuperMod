@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LWN",
+    "GUP",
+    "CSH"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:light_gray_dye"
+    },
+    "W": {
+      "item": "minecraft:white_dye"
+    },
+    "N": {
+      "item": "minecraft:brown_dye"
+    },
+    "G": {
+      "item": "minecraft:gray_dye"
+    },
+    "U": {
+      "item": "minecraft:bucket"
+    },
+    "P": {
+      "item": "sreversupermod:glow_powder"
+    },
+    "C": {
+      "item": "minecraft:honeycomb"
+    },
+    "S": {
+      "item": "minecraft:slime_ball"
+    },
+    "H": {
+      "item": "minecraft:honey_bottle"
+    }
+  },
+  "result": {
+    "id": "sreversupermod:spotted_paint",
+    "count": 1
+  }
+}

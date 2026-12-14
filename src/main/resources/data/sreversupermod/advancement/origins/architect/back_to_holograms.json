@@ -1,0 +1,21 @@
+{
+  "parent": "sreversupermod:origins/architect/lonely",
+  "display": {
+    "icon": {
+      "id": "sreversupermod:hologram"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.architect.back_to_holograms.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.architect.back_to_holograms.description"
+    },
+    "frame": "goal",
+    "hidden": true
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

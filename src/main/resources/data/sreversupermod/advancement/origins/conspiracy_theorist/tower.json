@@ -1,0 +1,21 @@
+{
+  "parent": "sreversupermod:origins/conspiracy_theorist/power_core",
+  "display": {
+    "icon": {
+      "id": "sreversupermod:tower_base"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.conspiracy_theorist.tower.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.conspiracy_theorist.tower.description"
+    },
+    "frame": "task",
+    "hidden": true
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

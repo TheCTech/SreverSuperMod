@@ -1,0 +1,20 @@
+{
+  "parent": "sreversupermod:origins/iron_miner/mined_27070",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_block"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.iron_miner.mined_270703.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.iron_miner.mined_270703.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

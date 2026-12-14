@@ -1,0 +1,23 @@
+{
+  "parent": "sreversupermod:origins/iron_miner",
+  "display": {
+    "icon": {
+      "id": "minecraft:brewing_stand"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.iron_miner.brew_forged_focus.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.iron_miner.brew_forged_focus.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "brew": {
+      "trigger": "minecraft:brewed_potion",
+      "conditions": {
+        "potion": "sreversupermod:forged_focus"
+      }
+    }
+  }
+}

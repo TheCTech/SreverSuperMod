@@ -1,0 +1,27 @@
+{
+  "parent": "sreversupermod:origins/conspiracy_theorist",
+  "display": {
+    "icon": {
+      "id": "sreversupermod:power_core"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.conspiracy_theorist.power_core.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.conspiracy_theorist.power_core.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "power_core": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "sreversupermod:power_core"
+          }
+        ]
+      }
+    }
+  }
+}

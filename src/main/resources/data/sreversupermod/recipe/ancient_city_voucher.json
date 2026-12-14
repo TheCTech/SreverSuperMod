@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SCS",
+    "LWL",
+    "MMM"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:sculk_sensor"
+    },
+    "C": {
+      "item": "minecraft:sculk_catalyst"
+    },
+    "L": {
+      "item": "minecraft:soul_lantern"
+    },
+    "W": {
+      "item": "minecraft:white_wool"
+    },
+    "M": {
+      "item": "minecraft:map"
+    }
+  },
+  "result": {
+    "id": "sreversupermod:ancient_city_voucher",
+    "count": 1
+  }
+}

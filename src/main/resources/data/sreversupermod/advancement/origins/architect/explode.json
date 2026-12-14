@@ -1,0 +1,21 @@
+{
+  "parent": "sreversupermod:origins/architect/spleen",
+  "display": {
+    "icon": {
+      "id": "minecraft:rotten_flesh"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.architect.explode.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.architect.explode.description"
+    },
+    "frame": "goal",
+    "hidden": true
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

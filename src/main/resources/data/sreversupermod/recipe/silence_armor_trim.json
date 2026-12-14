@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "VCV",
+    "TKT",
+    "SCS"
+  ],
+  "key": {
+    "V": {
+      "item": "minecraft:sculk_vein"
+    },
+    "S": {
+      "item": "minecraft:sculk"
+    },
+    "C": {
+      "item": "minecraft:calibrated_sculk_sensor"
+    },
+    "T": {
+      "item": "minecraft:netherite_upgrade_smithing_template"
+    },
+    "K": {
+      "item": "minecraft:sculk_catalyst"
+    }
+  },
+  "result": {
+    "id": "minecraft:silence_armor_trim_smithing_template",
+    "count": 1
+  }
+}

@@ -5,6 +5,8 @@ import io.github.apace100.apoli.power.PowerManager;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityType;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.damage.DamageSource;
@@ -25,6 +27,7 @@ import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.WorldEvents;
 import net.ramslayer.sreversupermod.SreverSuperMod;
+import net.ramslayer.sreversupermod.advancement.OriginAdvancements;
 
 // The Bomb, Heavy Landing: landings thud and shake the screens of nearby players, harder the further she fell, and big ones smash like a mace
 public class BombLanding {
@@ -47,6 +50,9 @@ public class BombLanding {
     public static final float SMASH_MIN_DAMAGE = 2.0F;
     public static final float SMASH_DAMAGE_PER_BLOCK = 0.25F;
     public static final float SMASH_MAX_DAMAGE = 6.0F;
+    // Advancements: Strike! (hit this many mobs with one smash), Aftershock (shake a player this far away, in blocks)
+    public static final int STRIKE_TARGETS = 10;
+    public static final double AFTERSHOCK_DISTANCE = 40.0;
 
     public static void register() {
         PayloadTypeRegistry.playS2C().register(ShakePayload.ID, ShakePayload.CODEC);
@@ -79,10 +85,16 @@ public class BombLanding {
             }
             float falloff = (float) (1.0 - distance / range);
             ServerPlayNetworking.send(player, new ShakePayload(strength * falloff));
+            if (player != bomb && distance >= AFTERSHOCK_DISTANCE) {
+                OriginAdvancements.grant(bomb, "bomb/aftershock");
+            }
         }
 
         if (fallDistance >= SMASH_MIN_FALL) {
             smash(bomb, world, fallDistance);
+        }
+        if (fallDistance >= MAX_SHAKE_FALL) {
+            OriginAdvancements.grant(bomb, "bomb/richter_10");
         }
     }
 
@@ -92,13 +104,19 @@ public class BombLanding {
         DamageSource source = bomb.getDamageSources().playerAttack(bomb);
 
         Box area = bomb.getBoundingBox().expand(SMASH_RADIUS);
+        int hits = 0;
         for (LivingEntity target : world.getEntitiesByClass(LivingEntity.class, area, target -> canSmash(bomb, target))) {
             Vec3d offset = target.getPos().subtract(bomb.getPos());
             double distance = offset.length();
             if (distance > SMASH_RADIUS) {
                 continue;
             }
-            target.damage(source, damage);
+            if (target.damage(source, damage) && !(target instanceof PlayerEntity)) {
+                hits++;
+            }
+            if (target.getType() == EntityType.CHICKEN && target.isDead()) {
+                OriginAdvancements.grant(bomb, "bomb/chickent");
+            }
 
             // Same knockback as a mace smash: stronger the closer they are, straight up plus away from her
             double knockback = (SMASH_RADIUS - distance) * 0.7
@@ -110,6 +128,9 @@ public class BombLanding {
                     player.networkHandler.sendPacket(new EntityVelocityUpdateS2CPacket(player));
                 }
             }
+        }
+        if (hits >= STRIKE_TARGETS) {
+            OriginAdvancements.grant(bomb, "bomb/strike");
         }
     }
 

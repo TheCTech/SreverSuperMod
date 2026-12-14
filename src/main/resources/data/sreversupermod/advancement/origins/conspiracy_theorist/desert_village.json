@@ -1,0 +1,34 @@
+{
+  "parent": "sreversupermod:origins/conspiracy_theorist",
+  "display": {
+    "icon": {
+      "id": "minecraft:sandstone"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.conspiracy_theorist.desert_village.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.conspiracy_theorist.desert_village.description"
+    },
+    "frame": "task",
+    "hidden": true
+  },
+  "criteria": {
+    "enter": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "minecraft:village_desert"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

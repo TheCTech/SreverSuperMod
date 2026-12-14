@@ -1,0 +1,81 @@
+{
+  "parent": "sreversupermod:origins/iron_miner/craft_infusion",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_pickaxe"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.iron_miner.infused_tool.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.iron_miner.infused_tool.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "iron_fortune": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "sreversupermod:iron_fortune",
+                  "levels": {
+                    "min": 1
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "autosmelt": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "sreversupermod:autosmelt",
+                  "levels": {
+                    "min": 1
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "iron_radar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "sreversupermod:iron_radar",
+                  "levels": {
+                    "min": 1
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "iron_fortune",
+      "autosmelt",
+      "iron_radar"
+    ]
+  ]
+}

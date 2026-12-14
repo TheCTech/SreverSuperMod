@@ -17,6 +17,7 @@ import net.minecraft.world.WorldAccess;
 import net.ramslayer.sreversupermod.SreverSuperMod;
 import net.ramslayer.sreversupermod.block.tower.abstracts.TowerBlock;
 import net.ramslayer.sreversupermod.block.tower.abstracts.TowerModuleBlock;
+import net.ramslayer.sreversupermod.block.tower.antenas.TopAntennaBlock;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.BlockView;
 import net.minecraft.world.WorldView;
@@ -79,7 +80,9 @@ public class TowerSegmentBlock extends TowerBlock {
 
     @Override
     protected boolean isSideInvisible(BlockState state, BlockState stateFrom, Direction direction) {
-        if (direction.getAxis().isVertical() && stateFrom.getBlock() instanceof TowerBlock) {
+        // The Top Antenna only covers part of the top, so the segment's top face stays visible under it
+        if (direction.getAxis().isVertical() && stateFrom.getBlock() instanceof TowerBlock
+                && !(stateFrom.getBlock() instanceof TopAntennaBlock)) {
             return true;
         }
         return super.isSideInvisible(state, stateFrom, direction);
@@ -125,7 +128,8 @@ public class TowerSegmentBlock extends TowerBlock {
     // Only the top segment, once nothing is attached to it
     @Override
     protected boolean isExposed(BlockView world, BlockPos pos, BlockState state) {
-        if (world.getBlockState(pos.up()).getBlock() instanceof TowerSegmentBlock) {
+        Block above = world.getBlockState(pos.up()).getBlock();
+        if (above instanceof TowerSegmentBlock || above instanceof TopAntennaBlock) {
             return false;
         }
         for (Direction direction : Direction.Type.HORIZONTAL) {

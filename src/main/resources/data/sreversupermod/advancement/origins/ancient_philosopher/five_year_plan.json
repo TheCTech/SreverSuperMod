@@ -1,0 +1,21 @@
+{
+  "parent": "sreversupermod:origins/ancient_philosopher/craft_totem",
+  "display": {
+    "icon": {
+      "id": "minecraft:totem_of_undying"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.ancient_philosopher.five_year_plan.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.ancient_philosopher.five_year_plan.description"
+    },
+    "frame": "goal",
+    "hidden": true
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -19,8 +19,17 @@
   "bientity_action": {
     "type": "origins:actor_action",
     "action": {
-      "type": "origins:execute_command",
-      "command": "title @s actionbar {\"translate\":\"message.sreversupermod.redstone_sniffer.socially_awkward\"}"
+      "type": "origins:and",
+      "actions": [
+        {
+          "type": "origins:execute_command",
+          "command": "title @s actionbar {\"translate\":\"message.sreversupermod.redstone_sniffer.socially_awkward\"}"
+        },
+        {
+          "type": "origins:execute_command",
+          "command": "advancement grant @s only sreversupermod:origins/redstone_sniffer/try_trade"
+        }
+      ]
     }
   }
 }

@@ -1,0 +1,22 @@
+{
+  "parent": "sreversupermod:origins/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:creeper_head"
+    },
+    "title": {
+      "translate": "origin.sreversupermod.conspiracy_theorist.name"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.conspiracy_theorist.description"
+    }
+  },
+  "criteria": {
+    "chose_origin": {
+      "trigger": "origins:chose_origin",
+      "conditions": {
+        "origin": "sreversupermod:conspiracy_theorist"
+      }
+    }
+  }
+}

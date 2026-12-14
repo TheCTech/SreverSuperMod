@@ -1,0 +1,22 @@
+{
+  "parent": "sreversupermod:origins/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:porkchop"
+    },
+    "title": {
+      "translate": "origin.sreversupermod.bomb.name"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.bomb.description"
+    }
+  },
+  "criteria": {
+    "chose_origin": {
+      "trigger": "origins:chose_origin",
+      "conditions": {
+        "origin": "sreversupermod:bomb"
+      }
+    }
+  }
+}

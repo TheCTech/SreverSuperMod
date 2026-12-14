@@ -1,0 +1,21 @@
+{
+  "parent": "sreversupermod:origins/bomb/appetite_max",
+  "display": {
+    "icon": {
+      "id": "minecraft:cooked_cod"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.bomb.elder_guardian.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.bomb.elder_guardian.description"
+    },
+    "frame": "challenge",
+    "hidden": true
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

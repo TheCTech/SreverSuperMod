@@ -1,0 +1,20 @@
+{
+  "parent": "sreversupermod:origins/bomb/appetite_100",
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_block"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.bomb.appetite_max.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.bomb.appetite_max.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

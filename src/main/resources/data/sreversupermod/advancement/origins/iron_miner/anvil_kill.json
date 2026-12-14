@@ -1,0 +1,20 @@
+{
+  "parent": "sreversupermod:origins/iron_miner",
+  "display": {
+    "icon": {
+      "id": "minecraft:anvil"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.iron_miner.anvil_kill.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.iron_miner.anvil_kill.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

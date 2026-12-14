@@ -1,0 +1,33 @@
+{
+  "parent": "sreversupermod:origins/mario",
+  "display": {
+    "icon": {
+      "id": "sreversupermod:basketball"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.mario.hold_basketball.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.mario.hold_basketball.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "hold": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": [
+          {
+            "condition": "origins:origin",
+            "origin": "sreversupermod:mario"
+          }
+        ],
+        "items": [
+          {
+            "items": "sreversupermod:basketball"
+          }
+        ]
+      }
+    }
+  }
+}

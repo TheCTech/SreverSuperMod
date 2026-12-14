@@ -1,0 +1,20 @@
+{
+  "parent": "sreversupermod:origins/bomb/nom_nom",
+  "display": {
+    "icon": {
+      "id": "minecraft:enchanted_golden_apple"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.bomb.appetite_100.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.bomb.appetite_100.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

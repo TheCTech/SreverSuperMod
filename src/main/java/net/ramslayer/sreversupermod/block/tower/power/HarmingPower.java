@@ -8,6 +8,7 @@ import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.Vec3d;
+import net.ramslayer.sreversupermod.advancement.TowerAdvancements;
 import net.ramslayer.sreversupermod.block.tower.TowerBaseBlockEntity;
 import net.ramslayer.sreversupermod.block.tower.power.utils.TowerDamageSource;
 import net.ramslayer.sreversupermod.block.tower.power.utils.TowerEffects;
@@ -23,7 +24,8 @@ import java.util.UUID;
 
 // Shared by all harming modules, the tiers differ in how many targets they hit and how hard
 public class HarmingPower implements TowerPower {
-    private static final TowerTargetFilter DEFAULT_TARGETS = new TowerTargetFilter(List.of(TowerTargetFilter.ALL));
+    // Only what attacked the tower or its owner, until changed in the tower menu
+    private static final TowerTargetFilter DEFAULT_TARGETS = new TowerTargetFilter(List.of(TowerTargetFilter.ATTACKER));
 
     // The signal is spread over the whole range: full strength up to the tier's range, weaker the bigger the tower.
     public static final int MAX_RANGE = 128;
@@ -73,10 +75,10 @@ public class HarmingPower implements TowerPower {
     }
 
     @Override
-    public void apply(ServerWorld world, TowerBaseBlockEntity base) {
+    public boolean apply(ServerWorld world, TowerBaseBlockEntity base) {
         TowerTargetFilter filter = base.getTargetFilter(id);
         List<LivingEntity> targets = base.getEntitiesInRange(world, LivingEntity.class, e -> !e.isInCreativeMode() && !e.isSpectator()
-                && filter.test(e));
+                && filter.test(e, base));
         Vec3d start = TowerEffects.beamStart(base);
         float damage = getDamage(base.getRange());
         TowerDamageSource source = new TowerDamageSource(world, base);
@@ -88,14 +90,25 @@ public class HarmingPower implements TowerPower {
                 continue;
             }
             TowerKillCredit.give(entity, killCredit);
+            float before = entity.getHealth();
             entity.damage(source, damage);
+            TowerAdvancements.onHarm(world, base, before - Math.max(0, entity.getHealth()));
+            if (!entity.isAlive()) {
+                TowerAdvancements.onTowerKill(world, base, entity);
+            }
             world.playSound(null, entity.getBlockPos(), SoundEvents.ENTITY_EVOKER_FANGS_ATTACK, SoundCategory.BLOCKS, 0.5f, 1.5f);
         }
+        return !targets.isEmpty();
     }
 
     @Override
     public int getInterval(TowerBaseBlockEntity base) {
         return getInterval(base.getRange());
+    }
+
+    @Override
+    public boolean statsDependOnRange() {
+        return true;
     }
 
     @Override

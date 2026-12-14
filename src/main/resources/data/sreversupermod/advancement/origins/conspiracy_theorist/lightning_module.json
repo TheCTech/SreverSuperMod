@@ -1,0 +1,31 @@
+{
+  "parent": "sreversupermod:origins/conspiracy_theorist/module",
+  "display": {
+    "icon": {
+      "id": "sreversupermod:simple_lightning_module"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.conspiracy_theorist.lightning_module.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.conspiracy_theorist.lightning_module.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "get": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "sreversupermod:simple_lightning_module",
+              "sreversupermod:advanced_lightning_module",
+              "sreversupermod:sophisticated_lightning_module"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

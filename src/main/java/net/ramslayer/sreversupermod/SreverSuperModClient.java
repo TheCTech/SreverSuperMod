@@ -11,9 +11,12 @@ import net.ramslayer.sreversupermod.block.redstone.EmissiveModelsClient;
 import net.ramslayer.sreversupermod.block.redstone.ItemUserScreen;
 import net.ramslayer.sreversupermod.block.redstone.WirelessScreen;
 import net.ramslayer.sreversupermod.block.tower.abstracts.TowerBlock;
+import net.ramslayer.sreversupermod.block.tower.client.GroundingBeamsClient;
+import net.ramslayer.sreversupermod.block.tower.client.TopAntennaBlockEntityRenderer;
 import net.ramslayer.sreversupermod.block.tower.gui.TowerBaseScreen;
 import net.ramslayer.sreversupermod.block.tower.power.glow.GlowColorsClient;
 import net.ramslayer.sreversupermod.entity.hologram.HologramEntityRenderer;
+import net.ramslayer.sreversupermod.event.WardenEchoShardsClient;
 import net.ramslayer.sreversupermod.item.ModItems;
 import net.ramslayer.sreversupermod.item.potatohoe.PotatoHoeClient;
 import net.ramslayer.sreversupermod.power.BombDevourClient;
@@ -22,7 +25,7 @@ import net.ramslayer.sreversupermod.power.HumanJukeboxClient;
 import net.ramslayer.sreversupermod.power.SpeedrunTimerClient;
 import net.ramslayer.sreversupermod.power.OriginItemTooltipsClient;
 import net.ramslayer.sreversupermod.power.TowerAccess;
-import net.ramslayer.sreversupermod.power.mtemp.BigFeetClient;
+import net.ramslayer.sreversupermod.power.fifaplayer.BigFeetClient;
 import net.ramslayer.sreversupermod.screen.ModScreenHandlers;
 
 public class SreverSuperModClient implements ClientModInitializer {
@@ -30,6 +33,7 @@ public class SreverSuperModClient implements ClientModInitializer {
     public void onInitializeClient() {
         PotatoHoeClient.register();
         OriginItemTooltipsClient.register();
+        WardenEchoShardsClient.register();
         HologramEntityRenderer.register();
 
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.TOWER_SEGMENT, RenderLayer.getCutout());
@@ -40,6 +44,7 @@ public class SreverSuperModClient implements ClientModInitializer {
 
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.CHUNK_LOADER, RenderLayer.getCutout());
         EmissiveModelsClient.register();
+        TopAntennaBlockEntityRenderer.register();
 
         ColorProviderRegistry.ITEM.register((stack, tintIndex) -> tintIndex == 0 ? 0xFF808080 : -1, ModItems.POTION_BLEND);
 
@@ -47,6 +52,7 @@ public class SreverSuperModClient implements ClientModInitializer {
         HandledScreens.register(ModScreenHandlers.WIRELESS, WirelessScreen::new);
         HandledScreens.register(ModScreenHandlers.ITEM_USER, ItemUserScreen::new);
         GlowColorsClient.register();
+        GroundingBeamsClient.register();
         HumanJukeboxClient.register();
         SpeedrunTimerClient.register();
         BombLandingClient.register();

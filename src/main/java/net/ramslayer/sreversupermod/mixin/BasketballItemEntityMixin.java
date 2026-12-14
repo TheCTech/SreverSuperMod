@@ -13,7 +13,9 @@ import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
+import net.minecraft.server.network.ServerPlayerEntity;
 import net.ramslayer.sreversupermod.item.ModItems;
+import net.ramslayer.sreversupermod.power.MarioAdvancements;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -32,6 +34,10 @@ public class BasketballItemEntityMixin {
 	@Unique
 	private boolean fireworkTriggered = false;
 
+	// Where the ball was thrown from, for the Mario half-court shot advancement
+	@Unique
+	private Vec3d throwPos = null;
+
 	@Inject(method = "tick", at = @At("TAIL"))
 	private void basketballBounce(CallbackInfo info) {
 		ItemEntity entity = (ItemEntity) (Object) this;
@@ -44,6 +50,7 @@ public class BasketballItemEntityMixin {
 		Vec3d velocity = entity.getVelocity();
 
 		if (!initialized) {
+			throwPos = entity.getPos();
 			double velocityMultiplier = 2.0;
 
 			entity.setVelocity(
@@ -85,6 +92,10 @@ public class BasketballItemEntityMixin {
 					);
 
 					entity.getWorld().spawnEntity(firework);
+
+					if (entity.getOwner() instanceof ServerPlayerEntity thrower && throwPos != null) {
+						MarioAdvancements.basketScored(thrower, throwPos, entity.getPos());
+					}
 				}
 			}
 		}

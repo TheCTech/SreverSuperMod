@@ -19,7 +19,8 @@ import net.ramslayer.sreversupermod.item.ModItems;
 
 import java.util.Set;
 
-// Only Redstone Sniffers can place, open or configure their redstone blocks and use their items.
+// Only Redstone Sniffers can place, open or configure their redstone blocks and use their items
+// (except Block Placers and Item Users, which anyone can use once crafted).
 // Redstone still drives the placed blocks for everyone.
 public class SnifferAccess {
     public static final Identifier POWER = TowerAccess.ANTENNA_CRAFTER_POWER;
@@ -29,7 +30,8 @@ public class SnifferAccess {
 
     public static Set<Block> blocks() {
         if (blocks == null) {
-            blocks = Set.of(ModBlocks.FEEDBACK_COMPARATOR, ModBlocks.BLOCK_PLACER, ModBlocks.ITEM_USER,
+            // Block Placers and Item Users are left out: anyone may place and use them, only crafting is Sniffer-only
+            blocks = Set.of(ModBlocks.FEEDBACK_COMPARATOR,
                     ModBlocks.REDSTONE_TIMER, ModBlocks.PULSE_EXTENDER, ModBlocks.PULSE_COUNTER, ModBlocks.CHUNK_LOADER,
                     ModBlocks.WIRELESS_TRANSMITTER, ModBlocks.WIRELESS_RECEIVER);
         }

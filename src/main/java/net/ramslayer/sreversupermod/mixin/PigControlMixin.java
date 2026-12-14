@@ -28,6 +28,9 @@ public abstract class PigControlMixin extends AnimalEntity implements TowerContr
     private TowerTargetFilter sreversupermod$targetFilter = TowerTargetFilter.EMPTY;
     @Unique
     @Nullable
+    private TowerTargetFilter.Context sreversupermod$targetTower;
+    @Unique
+    @Nullable
     private UUID sreversupermod$killCredit;
 
     protected PigControlMixin(EntityType<? extends AnimalEntity> entityType, World world) {
@@ -45,8 +48,9 @@ public abstract class PigControlMixin extends AnimalEntity implements TowerContr
     }
 
     @Override
-    public void sreversupermod$setTargetFilter(TowerTargetFilter filter) {
+    public void sreversupermod$setTargetFilter(TowerTargetFilter filter, @Nullable TowerTargetFilter.Context tower) {
         sreversupermod$targetFilter = filter;
+        sreversupermod$targetTower = tower;
     }
 
     @Override
@@ -67,7 +71,7 @@ public abstract class PigControlMixin extends AnimalEntity implements TowerContr
         goalSelector.add(1, new TowerControlledGoals.Attack(this, 1.4));
         // What it attacks comes from the tower's target filter, but never other pigs (or armor stands, see TowerTargetFilter)
         targetSelector.add(1, new TowerControlledGoals.FindTarget(this, target -> target.isAlive() && !(target instanceof PigEntity)
-                && sreversupermod$targetFilter.test(target)));
+                && sreversupermod$targetFilter.test(target, sreversupermod$targetTower)));
     }
 
     // Pigs have no attack damage, attacking without it would crash

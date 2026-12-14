@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SKB",
+    "NRP",
+    "MMM"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:suspicious_stew"
+    },
+    "K": {
+      "item": "minecraft:wither_skeleton_skull"
+    },
+    "B": {
+      "item": "minecraft:glass_bottle"
+    },
+    "N": {
+      "item": "minecraft:nether_wart"
+    },
+    "R": {
+      "item": "minecraft:rabbit_foot"
+    },
+    "P": {
+      "item": "minecraft:phantom_membrane"
+    },
+    "M": {
+      "item": "minecraft:map"
+    }
+  },
+  "result": {
+    "id": "sreversupermod:witch_hut_voucher",
+    "count": 1
+  }
+}

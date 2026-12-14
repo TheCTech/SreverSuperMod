@@ -1,0 +1,20 @@
+{
+  "parent": "sreversupermod:origins/redstone_sniffer/craft_item_user",
+  "display": {
+    "icon": {
+      "id": "sreversupermod:soul_orb"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.redstone_sniffer.soul_user.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.redstone_sniffer.soul_user.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

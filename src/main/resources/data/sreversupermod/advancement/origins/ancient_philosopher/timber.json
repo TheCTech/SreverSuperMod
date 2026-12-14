@@ -1,0 +1,20 @@
+{
+  "parent": "sreversupermod:origins/ancient_philosopher",
+  "display": {
+    "icon": {
+      "id": "minecraft:jungle_log"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.ancient_philosopher.timber.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.ancient_philosopher.timber.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

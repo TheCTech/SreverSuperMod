@@ -1,0 +1,20 @@
+{
+  "parent": "sreversupermod:origins/speedrunner",
+  "display": {
+    "icon": {
+      "id": "minecraft:clock"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.speedrunner.not_world_record.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.speedrunner.not_world_record.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

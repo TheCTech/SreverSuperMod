@@ -1,0 +1,78 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:not",
+      "value": {
+        "condition": "fabric:all_mods_loaded",
+        "values": [
+          "justhammers"
+        ]
+      }
+    }
+  ],
+  "parent": "sreversupermod:origins/iron_miner/maxed_tool",
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_pickaxe"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.iron_miner.max_netherite_pick.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.iron_miner.max_netherite_pick.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "maxed": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:netherite_pickaxe",
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "minecraft:efficiency",
+                  "levels": {
+                    "min": 5
+                  }
+                },
+                {
+                  "enchantments": "minecraft:unbreaking",
+                  "levels": {
+                    "min": 5
+                  }
+                },
+                {
+                  "enchantments": "minecraft:mending",
+                  "levels": {
+                    "min": 1
+                  }
+                },
+                {
+                  "enchantments": "sreversupermod:iron_fortune",
+                  "levels": {
+                    "min": 10
+                  }
+                },
+                {
+                  "enchantments": "sreversupermod:iron_radar",
+                  "levels": {
+                    "min": 3
+                  }
+                },
+                {
+                  "enchantments": "sreversupermod:autosmelt",
+                  "levels": {
+                    "min": 3
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

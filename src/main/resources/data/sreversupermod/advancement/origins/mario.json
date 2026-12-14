@@ -1,0 +1,22 @@
+{
+  "parent": "sreversupermod:origins/root",
+  "display": {
+    "icon": {
+      "id": "sreversupermod:basketball"
+    },
+    "title": {
+      "translate": "origin.sreversupermod.mario.name"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.mario.description"
+    }
+  },
+  "criteria": {
+    "chose_origin": {
+      "trigger": "origins:chose_origin",
+      "conditions": {
+        "origin": "sreversupermod:mario"
+      }
+    }
+  }
+}

@@ -1,5 +1,7 @@
 package net.ramslayer.sreversupermod.power;
 
+import net.minecraft.sound.SoundCategory;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import io.github.apace100.apoli.component.PowerHolderComponent;
 import io.github.apace100.apoli.power.PowerManager;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
@@ -29,6 +31,9 @@ public class SpeedrunTimerClient {
     private static final int MARGIN = 4;
     // Font pixels from the top of a digit down to its baseline
     private static final int DIGIT_HEIGHT = 7;
+
+    // Minecraft Java Any% Glitchless Random Seed world record, 6:39.813 (Skycrab, July 2026)
+    private static final long WORLD_RECORD_NANOS = (6 * 60 + 39) * 1_000_000_000L + 813_000_000L;
 
     private static final int GREEN = 0xFF55C985;
     // While the pause menu (Esc) is open
@@ -70,6 +75,9 @@ public class SpeedrunTimerClient {
     public static void register() {
         ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> {
             pausedSinceNanos = -1;
+            sentNotWorldRecord = false;
+            sentMusicOff = false;
+            sentFullScreen = false;
             stop();
         });
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> stop());
@@ -103,6 +111,7 @@ public class SpeedrunTimerClient {
         if (startNanos < 0) {
             startNanos = now();
         }
+        sendAdvancements(client);
         Vec3d pos = client.player.getPos();
         if (campSpot == null || campPlayer != client.player || campWorld != client.player.getWorld()) {
             campSpot = pos;
@@ -198,6 +207,24 @@ public class SpeedrunTimerClient {
         }
     }
 
+    // Origin advancements only the client can notice, each asked for once per session
+    // (the server ignores ones already earned)
+    private static boolean sentNotWorldRecord;
+    private static boolean sentMusicOff;
+    private static boolean sentFullScreen;
+
+    private static void sendAdvancements(MinecraftClient client) {
+        if (!sentNotWorldRecord && now() - startNanos > WORLD_RECORD_NANOS) {
+            sentNotWorldRecord = true;
+            ClientPlayNetworking.send(new OriginAdvancementPayload(OriginAdvancementPayload.NOT_WORLD_RECORD));
+        }
+        // The speedrun music plays on the Master channel, so the Music slider does nothing
+        if (!sentMusicOff && client.options.getSoundVolume(SoundCategory.MUSIC) <= 0) {
+            sentMusicOff = true;
+            ClientPlayNetworking.send(new OriginAdvancementPayload(OriginAdvancementPayload.MUSIC_OFF));
+        }
+    }
+
     private static long now() {
         return pausedSinceNanos >= 0 ? pausedSinceNanos : System.nanoTime();
     }
@@ -222,6 +249,11 @@ public class SpeedrunTimerClient {
             Long camping = getTimeCamping();
             boolean growing = camping != null && camping >= GROW_THRESHOLD * CAMP_SECONDS * 1_000_000_000L;
             growth = Math.clamp(growth + (growing ? seconds : -seconds) / GROW_SECONDS, 0f, 1f);
+            // Oh My Sacreen: the timer grew to fill the whole screen
+            if (growth >= 1f && !sentFullScreen) {
+                sentFullScreen = true;
+                ClientPlayNetworking.send(new OriginAdvancementPayload(OriginAdvancementPayload.FULL_SCREEN));
+            }
         }
         lastGrowthNanos = time;
     }

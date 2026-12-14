@@ -6,7 +6,9 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.minecraft.block.BlockState;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.FallingBlockEntity;
+import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.ItemStack;
@@ -26,12 +28,15 @@ import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 import net.ramslayer.sreversupermod.SreverSuperMod;
+import net.ramslayer.sreversupermod.entity.hologram.HologramEntity;
 import org.joml.Vector3f;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 // Iron Minor, Anvil Drop: while he holds an anvil, an orb (particles only he can see) floats above every other
-// player, exactly where the anvil would spawn: up to 6 blocks above their head, lower under a ceiling. With fewer
+// player and hologram, exactly where the anvil would spawn: up to 6 blocks above their head, lower under a ceiling. With fewer
 // than 3 clear blocks there is no orb, so a drop always does some damage. Right-clicking an orb uses up the anvil
 // and drops it from there.
 // The orb is hit-tested on both sides: the client returns SUCCESS so the anvil isn't placed, the server drops it.
@@ -60,7 +65,7 @@ public class AnvilDrop {
                     continue;
                 }
                 ServerWorld world = player.getServerWorld();
-                for (ServerPlayerEntity target : world.getPlayers()) {
+                for (LivingEntity target : targets(player, world)) {
                     BlockPos drop = isTarget(player, target) ? dropPos(world, target) : null;
                     if (drop != null) {
                         Vec3d orb = drop.toCenterPos();
@@ -90,13 +95,14 @@ public class AnvilDrop {
         BlockState anvil = ((BlockItem) stack.getItem()).getBlock().getDefaultState();
         FallingBlockEntity falling = FallingBlockEntity.spawnFromBlock(world, pos, anvil);
         falling.setHurtEntities(2.0f, 40);
+        falling.addCommandTag(IronMinerAdvancements.ANVIL_TAG + player.getUuidAsString());
         world.playSound(null, pos, SoundEvents.BLOCK_ANVIL_PLACE, SoundCategory.PLAYERS, 0.6f, 0.6f);
         player.getItemCooldownManager().set(stack.getItem(), COOLDOWN);
         stack.decrementUnlessCreative(1, player);
     }
 
-    // where the anvil spawns above a player: the highest clear block up to 6 above their head, null without 3 clear
-    private static BlockPos dropPos(World world, PlayerEntity target) {
+    // where the anvil spawns above a player or hologram: the highest clear block up to 6 above their head, null without 3 clear
+    private static BlockPos dropPos(World world, LivingEntity target) {
         int x = MathHelper.floor(target.getX());
         int z = MathHelper.floor(target.getZ());
         int headY = MathHelper.ceil(target.getBoundingBox().maxY);
@@ -113,7 +119,7 @@ public class AnvilDrop {
         Vec3d end = eye.add(player.getRotationVec(1.0f).multiply(RANGE));
         BlockPos best = null;
         double bestDist = Double.MAX_VALUE;
-        for (PlayerEntity target : world.getPlayers()) {
+        for (LivingEntity target : targets(player, world)) {
             BlockPos drop = isTarget(player, target) ? dropPos(world, target) : null;
             if (drop == null) {
                 continue;
@@ -128,7 +134,14 @@ public class AnvilDrop {
         return Optional.ofNullable(best);
     }
 
-    private static boolean isTarget(PlayerEntity player, PlayerEntity target) {
+    // every player and hologram in the world that could have an orb, holograms count as players
+    private static List<LivingEntity> targets(PlayerEntity player, World world) {
+        List<LivingEntity> targets = new ArrayList<>(world.getPlayers());
+        targets.addAll(world.getEntitiesByClass(HologramEntity.class, player.getBoundingBox().expand(RANGE), Entity::isAlive));
+        return targets;
+    }
+
+    private static boolean isTarget(PlayerEntity player, LivingEntity target) {
         return target != player && target.isAlive() && !target.isSpectator() && target.squaredDistanceTo(player) <= RANGE * RANGE;
     }
 

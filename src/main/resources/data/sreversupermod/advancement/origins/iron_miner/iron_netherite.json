@@ -1,0 +1,64 @@
+{
+  "parent": "sreversupermod:origins/iron_miner",
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_chestplate"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.iron_miner.iron_netherite.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.iron_miner.iron_netherite.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "wear": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "equipment": {
+                "head": {
+                  "items": "minecraft:netherite_helmet",
+                  "predicates": {
+                    "minecraft:trim": {
+                      "material": "minecraft:iron"
+                    }
+                  }
+                },
+                "chest": {
+                  "items": "minecraft:netherite_chestplate",
+                  "predicates": {
+                    "minecraft:trim": {
+                      "material": "minecraft:iron"
+                    }
+                  }
+                },
+                "legs": {
+                  "items": "minecraft:netherite_leggings",
+                  "predicates": {
+                    "minecraft:trim": {
+                      "material": "minecraft:iron"
+                    }
+                  }
+                },
+                "feet": {
+                  "items": "minecraft:netherite_boots",
+                  "predicates": {
+                    "minecraft:trim": {
+                      "material": "minecraft:iron"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

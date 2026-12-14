@@ -1,0 +1,23 @@
+{
+  "parent": "sreversupermod:origins/conspiracy_theorist",
+  "display": {
+    "icon": {
+      "id": "sreversupermod:vaccine"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.conspiracy_theorist.vaccine.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.conspiracy_theorist.vaccine.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "craft": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:vaccine"
+      }
+    }
+  }
+}

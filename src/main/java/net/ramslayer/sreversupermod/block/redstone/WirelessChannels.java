@@ -16,6 +16,7 @@ import net.minecraft.world.PersistentState;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.UUID;
 
 // Server-wide state of the wireless channels (0000-9999). A channel is on while any powered
 // Wireless Transmitter is set to it, or for a moment after a Redstone Remote pulses it.
@@ -62,6 +63,22 @@ public class WirelessChannels extends PersistentState {
     // Turns the channel on for the given number of ticks
     public void pulse(int channel, int ticks) {
         pulses.put(channel, now() + ticks);
+    }
+
+    // Who pressed a Redstone Remote on a channel last and from where, for the Redstone Sniffer advancement.
+    // Not saved.
+    public record PulseSource(UUID player, GlobalPos pos) {}
+    private final Map<Integer, PulseSource> pulseSources = new HashMap<>();
+
+    public void pulse(int channel, int ticks, PulseSource source) {
+        pulse(channel, ticks);
+        pulseSources.put(channel, source);
+    }
+
+    // The remote press behind a channel's current pulse, or null
+    public PulseSource activePulseSource(int channel) {
+        long end = pulses.getOrDefault(channel, Long.MIN_VALUE);
+        return end != Long.MIN_VALUE && now() < end ? pulseSources.get(channel) : null;
     }
 
     // channel < 0 means the transmitter at pos is unpowered or gone

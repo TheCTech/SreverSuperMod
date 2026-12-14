@@ -1,0 +1,20 @@
+{
+  "parent": "sreversupermod:origins/speedrunner/category_complete",
+  "display": {
+    "icon": {
+      "id": "minecraft:nether_star"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.speedrunner.all_categories.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.speedrunner.all_categories.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

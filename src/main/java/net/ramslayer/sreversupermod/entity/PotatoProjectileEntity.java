@@ -1,5 +1,9 @@
 package net.ramslayer.sreversupermod.entity;
 
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.server.network.ServerPlayerEntity;
+import net.ramslayer.sreversupermod.advancement.OriginAdvancements;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.projectile.thrown.ThrownItemEntity;
@@ -27,7 +31,12 @@ public class PotatoProjectileEntity extends ThrownItemEntity {
     @Override
     protected void onEntityHit(EntityHitResult entityHitResult) {
         super.onEntityHit(entityHitResult);
-        entityHitResult.getEntity().damage(getDamageSources().thrown(this, getOwner()), PotatoHoeLevels.SPUD_DAMAGE);
+        Entity target = entityHitResult.getEntity();
+        target.damage(getDamageSources().thrown(this, getOwner()), PotatoHoeLevels.SPUD_DAMAGE);
+        // НКВД: kill a player with the Spud Launcher
+        if (target instanceof PlayerEntity && !target.isAlive() && getOwner() instanceof ServerPlayerEntity owner && owner != target) {
+            OriginAdvancements.grant(owner, "ancient_philosopher/nkvd");
+        }
     }
 
     @Override

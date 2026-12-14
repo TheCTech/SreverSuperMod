@@ -16,6 +16,7 @@ import net.minecraft.util.math.BlockPos;
 import net.ramslayer.sreversupermod.block.ModBlocks;
 import net.ramslayer.sreversupermod.block.tower.abstracts.TowerBlock;
 import net.ramslayer.sreversupermod.block.tower.TowerBaseBlockEntity;
+import net.ramslayer.sreversupermod.block.tower.modules.ProjectorModuleBlock;
 import net.ramslayer.sreversupermod.block.tower.power.utils.TowerPower;
 import net.ramslayer.sreversupermod.block.tower.power.utils.TowerPowers;
 import net.ramslayer.sreversupermod.block.tower.power.utils.TowerSettings;
@@ -37,6 +38,11 @@ public class TowerBaseScreenHandler extends ScreenHandler {
     public static final int TOGGLE_RANGE_BUTTON = -1;
     // Kill credit switches use -2 - the power's index
     private static final int KILL_CREDIT_BUTTONS = -2;
+    // The projector mode button, far below the kill credit ones
+    public static final int PROJECTOR_MODE_BUTTON = -1000;
+    // Top Antenna range offset, sent as button id RANGE_OFFSET_BUTTONS - the typed value (the tower clamps it)
+    private static final int RANGE_OFFSET_BUTTONS = -2000;
+    public static final int MAX_SENT_RANGE_OFFSET = 999_999;
 
     private final BlockPos pos;
     private final ScreenHandlerContext context;
@@ -49,10 +55,12 @@ public class TowerBaseScreenHandler extends ScreenHandler {
     private final Set<Identifier> unlockedSettings;
     private final Set<Identifier> activeModules;
     private final Set<Identifier> killCreditOff;
+    private ProjectorModuleBlock.Mode projectorMode;
+    private final List<String> cartridges;
 
     // Client
     public TowerBaseScreenHandler(int syncId, PlayerInventory inventory, Data data) {
-        this(syncId, data, ScreenHandlerContext.EMPTY, new ArrayPropertyDelegate(5));
+        this(syncId, data, ScreenHandlerContext.EMPTY, new ArrayPropertyDelegate(TowerBaseBlockEntity.PROPERTY_COUNT + data.available().size() + data.cartridges().size()));
     }
 
     // Server
@@ -67,6 +75,9 @@ public class TowerBaseScreenHandler extends ScreenHandler {
         this.unlockedSettings = Set.copyOf(data.unlockedSettings());
         this.activeModules = Set.copyOf(data.activeModules());
         this.killCreditOff = new HashSet<>(data.killCreditOff());
+        ProjectorModuleBlock.Mode[] modes = ProjectorModuleBlock.Mode.values();
+        this.projectorMode = modes[Math.floorMod(data.projectorMode(), modes.length)];
+        this.cartridges = List.copyOf(data.cartridges());
         addProperties(properties);
     }
 
@@ -90,8 +101,32 @@ public class TowerBaseScreenHandler extends ScreenHandler {
         return properties.get(4);
     }
 
+    public int getRangeOffset() {
+        return properties.get(5);
+    }
+
+    public static int rangeOffsetButton(int offset) {
+        return RANGE_OFFSET_BUTTONS - Math.clamp(offset, 0, MAX_SENT_RANGE_OFFSET);
+    }
+
     public boolean isRangeShown() {
         return properties.get(2) != 0;
+    }
+
+    // Cooldown left of the power at this index of the list, 0 to 1, or -1 for powers without a cooldown bar
+    public float getCooldownLeft(int powerIndex) {
+        int value = properties.get(TowerBaseBlockEntity.PROPERTY_COUNT + powerIndex);
+        return value < 0 ? -1 : (float) value / TowerBaseBlockEntity.COOLDOWN_BAR_SCALE;
+    }
+
+    // Wave cooldown left of the cartridge at this place in the list, 0 to 1, or -1 if it can't project
+    public float getCartridgeCooldownLeft(int cartridgeIndex) {
+        int index = TowerBaseBlockEntity.PROPERTY_COUNT + availablePowers.size() + cartridgeIndex;
+        if (cartridgeIndex >= cartridges.size()) {
+            return -1;
+        }
+        int value = properties.get(index);
+        return value < 0 ? -1 : (float) value / TowerBaseBlockEntity.COOLDOWN_BAR_SCALE;
     }
 
     public List<Identifier> getAvailablePowers() {
@@ -127,18 +162,30 @@ public class TowerBaseScreenHandler extends ScreenHandler {
         return towerPower != null && towerPower.usesKillCredit() && isSettingUnlocked(TowerSettings.KILL_CREDIT) && !killCreditOff.contains(power);
     }
 
+    public ProjectorModuleBlock.Mode getProjectorMode() {
+        return projectorMode;
+    }
+
+    public void setProjectorModeLocally(ProjectorModuleBlock.Mode mode) {
+        projectorMode = mode;
+    }
+
+    // See TowerBaseBlockEntity.getCartridgeList
+    public List<String> getCartridges() {
+        return cartridges;
+    }
+
     public static int killCreditButton(int powerIndex) {
         return KILL_CREDIT_BUTTONS - powerIndex;
     }
 
     public TowerTargetFilter getTargetFilter(Identifier power) {
-        TowerPower towerPower = TowerPowers.get(TowerPowers.owner(power));
-        TowerTargetFilter defaults = towerPower != null ? towerPower.getDefaultTargets(power) : TowerTargetFilter.EMPTY;
-        if (!TowerSettings.isTargetingUnlocked(this::isSettingUnlocked)) {
+        TowerTargetFilter defaults = TowerPowers.defaultTargets(power);
+        TowerTargetFilter filter = targetFilters.get(power);
+        if (filter == null || !TowerSettings.isTargetingUnlocked(this::isSettingUnlocked)) {
             return defaults;
         }
-        TowerTargetFilter filter = targetFilters.getOrDefault(power, defaults);
-        return filter.onlyAllowed(this::isSettingUnlocked);
+        return filter.onlyAllowed(this::isSettingUnlocked, defaults);
     }
 
     public void setTargetFilterLocally(Identifier power, TowerTargetFilter filter) {
@@ -155,7 +202,7 @@ public class TowerBaseScreenHandler extends ScreenHandler {
         }
         context.run((world, blockPos) -> {
             if (world.getBlockEntity(blockPos) instanceof TowerBaseBlockEntity base && TowerSettings.isTargetingUnlocked(base::isSettingUnlocked)
-                    && filter.isAllowed(base::isSettingUnlocked)) {
+                    && filter.isAllowed(base::isSettingUnlocked, TowerPowers.defaultTargets(key))) {
                 base.setTargetFilter(key, filter);
                 setTargetFilterLocally(key, filter);
             }
@@ -168,6 +215,23 @@ public class TowerBaseScreenHandler extends ScreenHandler {
             context.run((world, blockPos) -> {
                 if (world.getBlockEntity(blockPos) instanceof TowerBaseBlockEntity base) {
                     base.setRangeShown(!base.isRangeShown());
+                }
+            });
+            return true;
+        }
+        if (id == PROJECTOR_MODE_BUTTON) {
+            context.run((world, blockPos) -> {
+                if (world.getBlockEntity(blockPos) instanceof TowerBaseBlockEntity base && base.cycleProjectorMode()) {
+                    setProjectorModeLocally(base.getProjectorMode());
+                }
+            });
+            return true;
+        }
+        if (id <= RANGE_OFFSET_BUTTONS && id >= RANGE_OFFSET_BUTTONS - MAX_SENT_RANGE_OFFSET) {
+            int offset = RANGE_OFFSET_BUTTONS - id;
+            context.run((world, blockPos) -> {
+                if (world.getBlockEntity(blockPos) instanceof TowerBaseBlockEntity base && base.hasTopAntenna()) {
+                    base.setRangeOffset(offset);
                 }
             });
             return true;
@@ -230,7 +294,9 @@ public class TowerBaseScreenHandler extends ScreenHandler {
 
 
     public record Data(BlockPos pos, List<Identifier> available, List<Identifier> selected, Map<Identifier, TowerTargetFilter> targetFilters,
-                       List<Identifier> unlockedSettings, List<Identifier> activeModules, List<Identifier> killCreditOff) {
+                       List<Identifier> unlockedSettings, List<Identifier> activeModules, List<Identifier> killCreditOff,
+                       int projectorMode, List<String> cartridges) {
+        private static final PacketCodec<ByteBuf, List<String>> STRINGS = PacketCodecs.STRING.collect(PacketCodecs.<ByteBuf, String>toList());
         private static final PacketCodec<ByteBuf, List<Identifier>> IDS = Identifier.PACKET_CODEC.collect(PacketCodecs.<ByteBuf, Identifier>toList());
         private static final PacketCodec<RegistryByteBuf, Map<Identifier, TowerTargetFilter>> FILTERS =
                 PacketCodecs.map(HashMap::new, Identifier.PACKET_CODEC, TowerTargetFilter.PACKET_CODEC);
@@ -243,7 +309,9 @@ public class TowerBaseScreenHandler extends ScreenHandler {
             IDS.encode(buf, data.unlockedSettings());
             IDS.encode(buf, data.activeModules());
             IDS.encode(buf, data.killCreditOff());
+            PacketCodecs.VAR_INT.encode(buf, data.projectorMode());
+            STRINGS.encode(buf, data.cartridges());
         }, buf -> new Data(BlockPos.PACKET_CODEC.decode(buf), IDS.decode(buf), IDS.decode(buf), FILTERS.decode(buf),
-                IDS.decode(buf), IDS.decode(buf), IDS.decode(buf)));
+                IDS.decode(buf), IDS.decode(buf), IDS.decode(buf), PacketCodecs.VAR_INT.decode(buf), STRINGS.decode(buf)));
     }
 }

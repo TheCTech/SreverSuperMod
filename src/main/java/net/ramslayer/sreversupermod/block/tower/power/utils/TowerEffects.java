@@ -6,6 +6,7 @@ import net.minecraft.particle.ParticleEffect;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.Vec3d;
 import net.ramslayer.sreversupermod.block.tower.TowerBaseBlockEntity;
+import net.ramslayer.sreversupermod.entity.hologram.HologramEntity;
 
 import java.util.Comparator;
 import java.util.List;
@@ -32,8 +33,9 @@ public class TowerEffects {
         }
     }
 
+    // Players (and holograms, which count as players) first, then the closest
     public static <T extends Entity> void sortForEffects(List<T> targets, Vec3d towerPos) {
-        targets.sort(Comparator.<T>comparingInt(entity -> entity instanceof PlayerEntity ? 0 : 1)
+        targets.sort(Comparator.<T>comparingInt(entity -> entity instanceof PlayerEntity || entity instanceof HologramEntity ? 0 : 1)
                 .thenComparingDouble(entity -> entity.squaredDistanceTo(towerPos)));
     }
 }

@@ -1,0 +1,21 @@
+{
+  "parent": "sreversupermod:origins/bomb/appetite_max",
+  "display": {
+    "icon": {
+      "id": "minecraft:sculk_shrieker"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.bomb.warden.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.bomb.warden.description"
+    },
+    "frame": "challenge",
+    "hidden": true
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

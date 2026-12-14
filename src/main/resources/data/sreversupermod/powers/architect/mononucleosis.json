@@ -94,6 +94,10 @@
           },
           {
             "type": "sreversupermod:toxic_explosion"
+          },
+          {
+            "type": "origins:execute_command",
+            "command": "advancement grant @s only sreversupermod:origins/architect/explode"
           }
         ]
       }
@@ -141,8 +145,111 @@
         },
         {
           "type": "sreversupermod:toxic_explosion"
+        },
+        {
+          "type": "origins:execute_command",
+          "command": "advancement grant @s only sreversupermod:origins/architect/explode"
         }
       ]
+    }
+  },
+  "advancement_spleen": {
+    "type": "origins:action_over_time",
+    "interval": 1,
+    "condition": {
+      "type": "origins:and",
+      "conditions": [
+        {
+          "type": "origins:resource",
+          "resource": "sreversupermod:architect/mononucleosis_toxicity",
+          "comparison": ">",
+          "compare_to": 0
+        },
+        {
+          "type": "origins:advancement",
+          "advancement": "sreversupermod:origins/architect/spleen",
+          "inverted": true
+        }
+      ]
+    },
+    "entity_action": {
+      "type": "origins:execute_command",
+      "command": "advancement grant @s only sreversupermod:origins/architect/spleen"
+    }
+  },
+  "advancement_careful_diet_planning": {
+    "type": "origins:action_over_time",
+    "interval": 1,
+    "condition": {
+      "type": "origins:and",
+      "conditions": [
+        {
+          "type": "origins:resource",
+          "resource": "sreversupermod:architect/mononucleosis_toxicity",
+          "comparison": "==",
+          "compare_to": 99
+        },
+        {
+          "type": "origins:advancement",
+          "advancement": "sreversupermod:origins/architect/careful_diet_planning",
+          "inverted": true
+        }
+      ]
+    },
+    "entity_action": {
+      "type": "origins:execute_command",
+      "command": "advancement grant @s only sreversupermod:origins/architect/careful_diet_planning"
+    }
+  },
+  "advancement_sixty_seven": {
+    "type": "origins:action_on_item_use",
+    "trigger": "finish",
+    "priority": 0,
+    "item_condition": {
+      "type": "origins:or",
+      "conditions": [
+        {
+          "type": "origins:ingredient",
+          "ingredient": {
+            "tag": "sreversupermod:toxic_raw_meat"
+          }
+        },
+        {
+          "type": "origins:ingredient",
+          "ingredient": {
+            "tag": "sreversupermod:toxic_fatty_meat"
+          }
+        },
+        {
+          "type": "origins:ingredient",
+          "ingredient": {
+            "tag": "sreversupermod:toxic_pork"
+          }
+        }
+      ]
+    },
+    "entity_action": {
+      "type": "origins:if_else",
+      "condition": {
+        "type": "origins:and",
+        "conditions": [
+          {
+            "type": "origins:resource",
+            "resource": "sreversupermod:architect/mononucleosis_toxicity",
+            "comparison": "==",
+            "compare_to": 67
+          },
+          {
+            "type": "origins:advancement",
+            "advancement": "sreversupermod:origins/architect/sixty_seven",
+            "inverted": true
+          }
+        ]
+      },
+      "if_action": {
+        "type": "origins:execute_command",
+        "command": "advancement grant @s only sreversupermod:origins/architect/sixty_seven"
+      }
     }
   }
 }

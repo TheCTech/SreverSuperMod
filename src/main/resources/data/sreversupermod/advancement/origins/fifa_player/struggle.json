@@ -1,0 +1,21 @@
+{
+  "parent": "sreversupermod:origins/fifa_player",
+  "display": {
+    "icon": {
+      "id": "minecraft:leather_boots"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.fifa_player.struggle.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.fifa_player.struggle.description"
+    },
+    "frame": "task",
+    "hidden": true
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+	"credit": "SreverSuperMod top antenna, static part",
+	"texture_size": [
+		128,
+		128
+	],
+	"textures": {
+		"0": "sreversupermod:block/antenna_top",
+		"particle": "sreversupermod:block/antenna_top"
+	},
+	"elements": [
+		{
+			"name": "collar",
+			"from": [
+				3,
+				0,
+				3
+			],
+			"to": [
+				13,
+				3,
+				13
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						13.0,
+						0.0,
+						15.0,
+						2.0
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						13.0,
+						0.0,
+						15.0,
+						2.0
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						13.0,
+						0.0,
+						15.0,
+						2.0
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						13.0,
+						0.0,
+						15.0,
+						2.0
+					],
+					"texture": "#0"
+				},
+				"up": {
+					"uv": [
+						13.0,
+						0.0,
+						15.0,
+						2.0
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						13.0,
+						0.0,
+						15.0,
+						2.0
+					],
+					"texture": "#0"
+				}
+			}
+		},
+		{
+			"name": "mast",
+			"from": [
+				5,
+				3,
+				5
+			],
+			"to": [
+				11,
+				24,
+				11
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						13.0,
+						0.0,
+						15.0,
+						2.0
+					],
+					"texture": "#0"
+				},
+				"east": {
+					"uv": [
+						13.0,
+						0.0,
+						15.0,
+						2.0
+					],
+					"texture": "#0"
+				},
+				"south": {
+					"uv": [
+						13.0,
+						0.0,
+						15.0,
+						2.0
+					],
+					"texture": "#0"
+				},
+				"west": {
+					"uv": [
+						13.0,
+						0.0,
+						15.0,
+						2.0
+					],
+					"texture": "#0"
+				},
+				"down": {
+					"uv": [
+						13.0,
+						0.0,
+						15.0,
+						2.0
+					],
+					"texture": "#0"
+				}
+			}
+		}
+	]
+}

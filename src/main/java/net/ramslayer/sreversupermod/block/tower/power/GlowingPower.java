@@ -1,5 +1,8 @@
 package net.ramslayer.sreversupermod.block.tower.power;
 
+import net.minecraft.entity.mob.GhastEntity;
+import net.minecraft.entity.player.PlayerEntity;
+import net.ramslayer.sreversupermod.advancement.TowerAdvancements;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
@@ -52,17 +55,17 @@ public class GlowingPower implements TowerPower {
     }
 
     @Override
-    public void apply(ServerWorld world, TowerBaseBlockEntity base) {
+    public boolean apply(ServerWorld world, TowerBaseBlockEntity base) {
         List<LivingEntity> targets = new ArrayList<>(base.getEntitiesInRange(world, LivingEntity.class, e -> e.isAlive() && !e.isSpectator()));
         Map<LivingEntity, DyeColor> colors = new HashMap<>();
         if (tier == Tier.TARGETED) {
             TowerTargetFilter filter = base.getTargetFilter(id);
-            targets.removeIf(entity -> !filter.test(entity));
+            targets.removeIf(entity -> !filter.test(entity, base));
         } else if (tier == Tier.COLORED) {
             List<TowerTargetFilter> filters = COLORS.stream().map(color -> base.getTargetFilter(colorKey(color))).toList();
             for (LivingEntity entity : targets) {
                 for (int i = 0; i < COLORS.size(); i++) {
-                    if (filters.get(i).test(entity)) {
+                    if (filters.get(i).test(entity, base)) {
                         colors.put(entity, COLORS.get(i));
                         break;
                     }
@@ -81,8 +84,15 @@ public class GlowingPower implements TowerPower {
             DyeColor color = colors.get(entity);
             if (color != null) {
                 GlowColorPayload.send(entity, color.getSignColor(), DURATION);
+                if (color == DyeColor.LIME && entity instanceof PlayerEntity) {
+                    TowerAdvancements.onGlowGreen(world, base);
+                }
+                if (color == DyeColor.RED && entity instanceof GhastEntity) {
+                    TowerAdvancements.onGhastRed(world, base);
+                }
             }
         }
+        return !targets.isEmpty();
     }
 
     private Identifier colorKey(DyeColor color) {

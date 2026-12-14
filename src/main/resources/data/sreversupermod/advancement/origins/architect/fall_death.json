@@ -1,0 +1,21 @@
+{
+  "parent": "sreversupermod:origins/architect/fall_damage",
+  "display": {
+    "icon": {
+      "id": "minecraft:feather"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.architect.fall_death.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.architect.fall_death.description"
+    },
+    "frame": "goal",
+    "hidden": true
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

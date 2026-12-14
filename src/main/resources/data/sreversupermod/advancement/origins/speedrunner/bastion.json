@@ -1,0 +1,37 @@
+{
+  "parent": "sreversupermod:origins/speedrunner/enter_nether",
+  "display": {
+    "icon": {
+      "id": "minecraft:gilded_blackstone"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.speedrunner.bastion.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.speedrunner.bastion.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "t": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "origins:origin",
+            "origin": "sreversupermod:speedrunner"
+          },
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "minecraft:bastion_remnant"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

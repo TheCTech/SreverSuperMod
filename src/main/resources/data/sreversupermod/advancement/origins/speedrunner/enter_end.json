@@ -1,0 +1,29 @@
+{
+  "parent": "sreversupermod:origins/speedrunner/eye_spy",
+  "display": {
+    "icon": {
+      "id": "minecraft:end_portal_frame"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.speedrunner.enter_end.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.speedrunner.enter_end.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "t": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "player": [
+          {
+            "condition": "origins:origin",
+            "origin": "sreversupermod:speedrunner"
+          }
+        ],
+        "to": "minecraft:the_end"
+      }
+    }
+  }
+}

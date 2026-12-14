@@ -1,0 +1,36 @@
+{
+  "parent": "sreversupermod:origins/conspiracy_theorist",
+  "display": {
+    "icon": {
+      "id": "sreversupermod:tin_foil_hat"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.conspiracy_theorist.tinfoil_hat.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.conspiracy_theorist.tinfoil_hat.description"
+    },
+    "frame": "task",
+    "hidden": true
+  },
+  "criteria": {
+    "wear": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "equipment": {
+                "head": {
+                  "items": "sreversupermod:tin_foil_hat"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

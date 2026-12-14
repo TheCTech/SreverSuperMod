@@ -1,0 +1,21 @@
+{
+  "parent": "sreversupermod:origins/conspiracy_theorist/lightning_module",
+  "display": {
+    "icon": {
+      "id": "sreversupermod:sophisticated_lightning_module"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.conspiracy_theorist.lightning_volley.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.conspiracy_theorist.lightning_volley.description"
+    },
+    "frame": "challenge",
+    "hidden": true
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

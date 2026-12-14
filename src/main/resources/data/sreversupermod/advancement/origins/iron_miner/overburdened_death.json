@@ -1,0 +1,21 @@
+{
+  "parent": "sreversupermod:origins/iron_miner/overburdened",
+  "display": {
+    "icon": {
+      "id": "minecraft:skeleton_skull"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.iron_miner.overburdened_death.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.iron_miner.overburdened_death.description"
+    },
+    "frame": "task",
+    "hidden": true
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

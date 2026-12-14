@@ -1,0 +1,30 @@
+{
+  "parent": "sreversupermod:origins/speedrunner/blaze_rods",
+  "display": {
+    "icon": {
+      "id": "minecraft:compass"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.speedrunner.blind.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.speedrunner.blind.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "t": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "player": [
+          {
+            "condition": "origins:origin",
+            "origin": "sreversupermod:speedrunner"
+          }
+        ],
+        "to": "minecraft:overworld",
+        "from": "minecraft:the_nether"
+      }
+    }
+  }
+}

@@ -9,6 +9,7 @@ import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.network.ClientAdvancementManager;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
+import net.ramslayer.sreversupermod.SreverSuperMod;
 import net.ramslayer.sreversupermod.mixin.ClientAdvancementProgressAccessor;
 import net.ramslayer.sreversupermod.power.AdvancementCategories.Category;
 
@@ -28,8 +29,11 @@ public class AdvancementCategoriesClient {
         active = client.player != null && AdvancementCategories.isSpeedrunner(client.player);
     }
 
+    // Drawn as an empty outline with a "Hidden Advancement" tooltip: hidden ones not done yet, in vanilla tabs for
+    // Speedrunners and in this mod's origins tab for everyone
     public static boolean isOutline(PlacedAdvancement advancement, AdvancementProgress progress) {
-        if (!active || Category.of(advancement.getAdvancementEntry().id()) == null) return false;
+        boolean originTree = advancement.getAdvancementEntry().id().getNamespace().equals(SreverSuperMod.MOD_ID);
+        if (!originTree && (!active || Category.of(advancement.getAdvancementEntry().id()) == null)) return false;
         boolean done = progress != null && progress.isDone();
         boolean hidden = advancement.getAdvancement().display().map(display -> display.isHidden()).orElse(true);
         return hidden && !done;
@@ -82,6 +86,19 @@ public class AdvancementCategoriesClient {
         if (parent == null) return false;
         Map<AdvancementEntry, AdvancementProgress> all = ((ClientAdvancementProgressAccessor) client.getNetworkHandler().getAdvancementHandler()).getAdvancementProgresses();
         return !isDone(all, parent);
+    }
+
+    // Not done, not an outline itself, but something above it is still a hidden outline: drawn grayer with a
+    // "Parent not unlocked" line in the tooltip
+    public static boolean isBehindHidden(PlacedAdvancement advancement, AdvancementProgress progress) {
+        MinecraftClient client = MinecraftClient.getInstance();
+        if (client.getNetworkHandler() == null) return false;
+        if (progress != null && progress.isDone() || isOutline(advancement, progress)) return false;
+        Map<AdvancementEntry, AdvancementProgress> all = ((ClientAdvancementProgressAccessor) client.getNetworkHandler().getAdvancementHandler()).getAdvancementProgresses();
+        for (PlacedAdvancement parent = advancement.getParent(); parent != null; parent = parent.getParent()) {
+            if (isOutline(parent, all.get(parent.getAdvancementEntry()))) return true;
+        }
+        return false;
     }
 
     private static boolean isDone(Map<AdvancementEntry, AdvancementProgress> progress, PlacedAdvancement advancement) {

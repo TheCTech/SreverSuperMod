@@ -1,5 +1,6 @@
 package net.ramslayer.sreversupermod.block.tower;
 
+import net.ramslayer.sreversupermod.advancement.TowerAdvancements;
 import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.boss.BossBar;
@@ -14,6 +15,7 @@ import net.minecraft.loot.context.LootContextParameterSet;
 import net.minecraft.loot.context.LootContextParameters;
 import net.minecraft.loot.context.LootContextTypes;
 import net.minecraft.particle.ParticleTypes;
+import net.minecraft.registry.Registries;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
 import net.ramslayer.sreversupermod.SreverSuperMod;
@@ -52,14 +54,24 @@ import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 import net.ramslayer.sreversupermod.block.ModBlockEntities;
+import net.ramslayer.sreversupermod.block.ModBlocks;
 import net.ramslayer.sreversupermod.block.tower.abstracts.AntennaBlock;
+import net.ramslayer.sreversupermod.block.tower.antenas.TopAntennaBlock;
 import net.ramslayer.sreversupermod.block.tower.abstracts.ModuleDefinition;
 import net.ramslayer.sreversupermod.block.tower.abstracts.TowerModuleBlock;
+import net.ramslayer.sreversupermod.block.tower.modules.CartridgeModuleBlock;
+import net.ramslayer.sreversupermod.block.tower.modules.CartridgeModuleBlockEntity;
+import net.ramslayer.sreversupermod.block.tower.modules.ProjectorModuleBlock;
+import net.ramslayer.sreversupermod.item.datacard.DataCard;
+import net.ramslayer.sreversupermod.item.datacard.DataCardItem;
+import net.ramslayer.sreversupermod.item.datacard.HologramTier;
+import java.util.Comparator;
 import net.ramslayer.sreversupermod.block.tower.gui.TowerBaseScreenHandler;
 import net.ramslayer.sreversupermod.block.tower.power.utils.TowerPower;
 import net.ramslayer.sreversupermod.block.tower.power.utils.TowerPowers;
 import net.ramslayer.sreversupermod.block.tower.power.utils.TowerSettings;
 import net.ramslayer.sreversupermod.block.tower.power.utils.TowerTargetFilter;
+import net.ramslayer.sreversupermod.block.tower.power.utils.TowerAttackers;
 
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
@@ -67,7 +79,7 @@ import org.joml.Vector3f;
 import java.util.function.Predicate;
 
 
-public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenHandlerFactory<TowerBaseScreenHandler.Data> {
+public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenHandlerFactory<TowerBaseScreenHandler.Data>, TowerTargetFilter.Context {
     private static final int TICK_INTERVAL = 20;
     private static final int BASE_RANGE = 0;
     private static final double RANGE_VERTICAL_CAP = 32;
@@ -79,6 +91,8 @@ public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenH
     private boolean needsScan = true;
     private int height;
     private int range = BASE_RANGE;
+    // A Top Antenna sits on the topmost segment
+    private boolean hasTopAntenna;
     // Syncs range and height to the open menu
     private final PropertyDelegate properties = new PropertyDelegate() {
         @Override
@@ -88,6 +102,7 @@ public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenH
                 case 1 -> height;
                 case 2 -> showRange ? 1 : 0;
                 case 3 -> Math.max(0, getMaxHealth() - damage);
+                case 5 -> rangeOffset;
                 default -> getMaxHealth();
             };
         }
@@ -98,7 +113,7 @@ public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenH
 
         @Override
         public int size() {
-            return 5;
+            return PROPERTY_COUNT;
         }
     };
     private final Map<BlockPos, TowerModuleBlock> activeModules = new HashMap<>();
@@ -106,14 +121,25 @@ public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenH
     private final Set<Identifier> unlockedSettings = new HashSet<>();
     // Modules that are switched off because another module on the tower is incompatible with them
     private final Set<BlockPos> conflictingModules = new HashSet<>();
+    // When each power's cooldown ends, not saved (powers are ready after loading)
+    private final Map<Identifier, Long> powerReadyAt = new HashMap<>();
+    // When a ready power that found nothing to do looks again
+    private final Map<Identifier, Long> powerRetryAt = new HashMap<>();
+    private static final int POWER_RETRY_INTERVAL = 5;
 
     // Saved
     private final Set<Identifier> selectedPowers = new LinkedHashSet<>();
     private final Map<Identifier, TowerTargetFilter> targetFilters = new HashMap<>();
     // Powers with kill credit switched off, it is on by default once a module unlocks it
     private final Set<Identifier> killCreditOff = new HashSet<>();
+    // Where the Projector Module puts its holograms (a tier without the mode uses Random)
+    private ProjectorModuleBlock.Mode projectorMode = ProjectorModuleBlock.Mode.RANDOM;
     // Range outline particles, toggled in the menu
     private boolean showRange = true;
+    // How far the Top Antenna moves the range up, kept while the antenna is missing but only used with it
+    private int rangeOffset;
+    // Highest offset, the menu doesn't say there is one
+    public static final int MAX_RANGE_OFFSET = 1024;
 
     // Breaking: hits from a diamond pickaxe or better add damage, it never heals automatically
     private static final int BASE_HEALTH = 5;
@@ -131,6 +157,8 @@ public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenH
     private static final double BOSS_BAR_MAX_DISTANCE = 16;
     private ServerBossBar bossBar;
     private final Map<UUID, Long> recentAttackers = new HashMap<>();
+    // Not saved. Players who hit the tower, for the attacker target entry (TowerAttackers), kept a minute after the last hit
+    private final Map<UUID, Integer> targetAttackers = new HashMap<>();
     @Nullable private UUID owner;
     // Saved. On while the owner isn't a Conspiracy Theorist anymore: no powers, no chunk loading, angry particles,
     // and the ex-owner can break it like anyone else. Only checked while the owner is online
@@ -184,11 +212,22 @@ public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenH
     }
 
 
+    // A power fires once its cooldown is over, if it finds nothing to do it stays ready and tries again every few ticks,
+    // so it fires as soon as a target shows up, and its cooldown only starts after it did something
     private void applyPowers(ServerWorld world) {
+        long now = world.getTime();
         for (Identifier id : selectedPowers) {
             TowerPower power = TowerPowers.get(id);
-            if (power != null && availablePowers.contains(id) && world.getTime() % power.getInterval(this) == 0) {
-                power.apply(world, this);
+            if (power == null || !availablePowers.contains(id)) {
+                continue;
+            }
+            if (now < powerReadyAt.getOrDefault(id, 0L) || now < powerRetryAt.getOrDefault(id, 0L)) {
+                continue;
+            }
+            if (power.apply(world, this)) {
+                powerReadyAt.put(id, now + power.getInterval(this));
+            } else {
+                powerRetryAt.put(id, now + POWER_RETRY_INTERVAL);
             }
         }
     }
@@ -220,12 +259,14 @@ public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenH
             return;
         }
         // Only players near enough to see it, so idle loaded towers don't build or send any particles
-        List<ServerPlayerEntity> viewers = world.getPlayers(player -> isNearTower(player.getPos(), RANGE_VIEW_DISTANCE));
+        List<ServerPlayerEntity> viewers = world.getPlayers(player -> isNearTower(player.getPos(), RANGE_VIEW_DISTANCE)
+                || isNearColumn(player.getPos(), getRangeBottom().y, getRangeTop().y, RANGE_VIEW_DISTANCE));
         if (viewers.isEmpty()) {
             return;
         }
-        Vec3d bottom = pos.toCenterPos();
-        Vec3d top = bottom.add(0, height, 0);
+        Vec3d bottom = getRangeBottom();
+        Vec3d top = getRangeTop();
+        double columnHeight = top.y - bottom.y;
         List<Vec3d> points = new ArrayList<>();
         double spacing = Math.max(RANGE_PARTICLE_MIN_SPACING, 2 * Math.PI * range / RANGE_RING_MAX_POINTS);
 
@@ -235,13 +276,13 @@ public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenH
             double x = Math.cos(angle) * range;
             double z = Math.sin(angle) * range;
             points.add(bottom.add(x, 0, z));
-            if (height > 0) {
+            if (columnHeight > 0) {
                 points.add(top.add(x, 0, z));
             }
         }
 
         int arcPoints = Math.max(4, (int) Math.ceil(Math.PI / 2 * range / spacing));
-        int linePoints = (int) Math.floor(height / spacing);
+        int linePoints = (int) Math.floor(columnHeight / spacing);
         for (int m = 0; m < RANGE_MERIDIANS; m++) {
             double angle = 2 * Math.PI * m / RANGE_MERIDIANS;
             double cos = Math.cos(angle);
@@ -331,6 +372,9 @@ public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenH
             }
         }
 
+        // The loop stops on the first block above the top segment (or on the top segment at the height limit)
+        hasTopAntenna = height > 0 && world.getBlockState(pos.up(height + 1)).getBlock() instanceof TopAntennaBlock;
+
         Set<Identifier> foundIds = new HashSet<>();
         for (TowerModuleBlock module : found.values()) {
             foundIds.add(module.getId());
@@ -356,6 +400,9 @@ public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenH
                 range += antenna.getRangeBonus();
             }
         }
+        if (world instanceof ServerWorld serverWorld) {
+            TowerAdvancements.onScan(serverWorld, owner, height, range, hasTopAntenna);
+        }
 
         // Without a targeting module the edited lists are dropped, so a new module starts from the defaults
         if (!TowerSettings.isTargetingUnlocked(unlockedSettings::contains) && !targetFilters.isEmpty()) {
@@ -367,9 +414,9 @@ public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenH
             killCreditOff.clear();
             markDirty();
         }
-        // Entries whose module is gone (names, tags, mobs, !) are dropped
-        if (targetFilters.values().stream().anyMatch(filter -> !filter.isAllowed(unlockedSettings::contains))) {
-            targetFilters.replaceAll((power, filter) -> filter.onlyAllowed(unlockedSettings::contains));
+        // Entries whose module is gone (names, tags, mobs, !) are dropped, unless they're the power's defaults
+        if (targetFilters.entrySet().stream().anyMatch(entry -> !entry.getValue().isAllowed(unlockedSettings::contains, TowerPowers.defaultTargets(entry.getKey())))) {
+            targetFilters.replaceAll((power, filter) -> filter.onlyAllowed(unlockedSettings::contains, TowerPowers.defaultTargets(power)));
             markDirty();
         }
     }
@@ -465,6 +512,7 @@ public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenH
         if ((player.getUuid().equals(owner) && !dormant) || isCollapsing()) {
             return;
         }
+        TowerAttackers.record(targetAttackers, player, world.getServer());
         boolean added = recentAttackers.put(player.getUuid(), world.getTime()) == null;
         getBossBar().addPlayer(player);
         if (added) {
@@ -472,10 +520,30 @@ public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenH
         }
     }
 
+    @Override
+    public boolean isTowerOwner(Entity entity) {
+        return owner != null && entity.getUuid().equals(owner);
+    }
+
+    // Hit the tower, or its owner, in the last minute
+    @Override
+    public boolean isTowerAttacker(Entity entity) {
+        if (world == null || world.getServer() == null) {
+            return false;
+        }
+        return TowerAttackers.isRecent(targetAttackers, entity, world.getServer())
+                || (owner != null && TowerAttackers.hasHit(owner, entity, world.getServer()));
+    }
+
     // Distance to the tower's column, so standing next to the top of a tall tower counts too
     private boolean isNearTower(Vec3d point, double distance) {
         Vec3d bottom = pos.toCenterPos();
-        Vec3d closest = new Vec3d(bottom.x, MathHelper.clamp(point.y, bottom.y, bottom.y + height), bottom.z);
+        return isNearColumn(point, bottom.y, bottom.y + height, distance);
+    }
+
+    private boolean isNearColumn(Vec3d point, double bottomY, double topY, double distance) {
+        Vec3d center = pos.toCenterPos();
+        Vec3d closest = new Vec3d(center.x, MathHelper.clamp(point.y, bottomY, topY), center.z);
         return point.isInRange(closest, distance);
     }
 
@@ -510,13 +578,15 @@ public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenH
         }
     }
 
-    public void repair(ServerWorld world, int amount) {
-        if (damage <= 0 || isCollapsing()) return;
+    // Whether there was anything to repair
+    public boolean repair(ServerWorld world, int amount) {
+        if (damage <= 0 || isCollapsing()) return false;
         damage = Math.max(0, damage - amount);
         markDirty();
 
         world.spawnParticles(ParticleTypes.HAPPY_VILLAGER, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, 6, 0.3, height / 2.0, 0.3, 0);
         world.playSound(null, pos, SoundEvents.ENTITY_VILLAGER_WORK_WEAPONSMITH, SoundCategory.BLOCKS, 0.6f, 0.5f + world.random.nextFloat() * 0.3f);
+        return true;
     }
 
     // Finishes the tower off right away, for C4 later
@@ -627,8 +697,8 @@ public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenH
         if (range <= 0) {
             return false;
         }
-        Vec3d bottom = pos.toCenterPos();
-        Vec3d top = bottom.add(0, height, 0);
+        Vec3d bottom = getRangeBottom();
+        Vec3d top = getRangeTop();
         double dx = point.x - bottom.x;
         double dz = point.z - bottom.z;
         double dy = point.y - MathHelper.clamp(point.y, bottom.y, top.y);
@@ -641,7 +711,36 @@ public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenH
     }
 
     public Box getRangeBox() {
-        return new Box(pos).stretch(0, height, 0).expand(range, getVerticalRange(), range);
+        Vec3d bottom = getRangeBottom();
+        Vec3d top = getRangeTop();
+        return new Box(bottom, top).expand(range + 0.5, getVerticalRange() + 0.5, range + 0.5);
+    }
+
+    public boolean hasTopAntenna() {
+        return hasTopAntenna;
+    }
+
+    // Center of the bottom of the range's column, moved up by the Top Antenna's offset
+    public Vec3d getRangeBottom() {
+        return pos.toCenterPos().add(0, hasTopAntenna ? rangeOffset : 0, 0);
+    }
+
+    // Center of the top of the range's column, the Top Antenna raises it
+    public Vec3d getRangeTop() {
+        return getRangeBottom().add(0, height + (hasTopAntenna ? TopAntennaBlock.RANGE_UP_BONUS : 0), 0);
+    }
+
+    public int getRangeOffset() {
+        return rangeOffset;
+    }
+
+    // Never below 0, the range only moves up
+    public void setRangeOffset(int value) {
+        int offset = MathHelper.clamp(value, 0, MAX_RANGE_OFFSET);
+        if (offset != rangeOffset) {
+            rangeOffset = offset;
+            markDirty();
+        }
     }
 
     public <T extends Entity> List<T> getEntitiesInRange(World world, Class<T> type, Predicate<? super T> predicate) {
@@ -683,18 +782,18 @@ public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenH
 
     // The filter the power should use, its default one until the player edits it with targeting unlocked
     public TowerTargetFilter getTargetFilter(Identifier power) {
-        TowerPower towerPower = TowerPowers.get(TowerPowers.owner(power));
-        TowerTargetFilter defaults = towerPower != null ? towerPower.getDefaultTargets(power) : TowerTargetFilter.EMPTY;
-        if (!TowerSettings.isTargetingUnlocked(this::isSettingUnlocked)) {
+        TowerTargetFilter defaults = TowerPowers.defaultTargets(power);
+        TowerTargetFilter filter = targetFilters.get(power);
+        if (filter == null || !TowerSettings.isTargetingUnlocked(this::isSettingUnlocked)) {
             return defaults;
         }
-        TowerTargetFilter filter = targetFilters.getOrDefault(power, defaults);
-        return filter.onlyAllowed(this::isSettingUnlocked);
+        return filter.onlyAllowed(this::isSettingUnlocked, defaults);
     }
 
     public void setTargetFilter(Identifier power, TowerTargetFilter filter) {
         targetFilters.put(power, filter);
         markDirty();
+        TowerAdvancements.onFilterSet(world, this, power, filter);
     }
 
     public boolean isKillCreditOn(Identifier power) {
@@ -744,7 +843,57 @@ public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenH
 
     @Override
     public ScreenHandler createMenu(int syncId, PlayerInventory inventory, PlayerEntity player) {
-        return new TowerBaseScreenHandler(syncId, getScreenData(), ScreenHandlerContext.create(world, pos), properties);
+        TowerBaseScreenHandler.Data data = getScreenData();
+        List<Identifier> powers = List.copyOf(data.available());
+        // The tower's properties, then the cooldown bar of each power in the menu's list, then of each cartridge
+        PropertyDelegate menuProperties = new PropertyDelegate() {
+            @Override
+            public int get(int index) {
+                if (index < properties.size()) {
+                    return properties.get(index);
+                }
+                index -= properties.size();
+                return index < powers.size() ? getCooldownBar(powers.get(index)) : getCartridgeBar(index - powers.size());
+            }
+
+            @Override
+            public void set(int index, int value) {
+            }
+
+            @Override
+            public int size() {
+                return properties.size() + powers.size() + data.cartridges().size();
+            }
+        };
+        return new TowerBaseScreenHandler(syncId, data, ScreenHandlerContext.create(world, pos), menuProperties);
+    }
+
+    public static final int PROPERTY_COUNT = 6;
+    public static final int COOLDOWN_BAR_SCALE = 1000;
+
+    // Cooldown left out of COOLDOWN_BAR_SCALE (synced as a short), empty while the power is off, -1 for powers without a bar
+    private int getCooldownBar(Identifier power) {
+        TowerPower towerPower = TowerPowers.get(power);
+        if (towerPower == null || world == null) {
+            return -1;
+        }
+        long now = world.getTime();
+        float left = towerPower.getCooldownLeft(this, now);
+        if (Float.isNaN(left)) {
+            int interval = towerPower.getInterval(this);
+            if (interval < TowerPower.MIN_BAR_INTERVAL) {
+                return -1;
+            }
+            // Empty while ready and waiting for a target
+            left = Math.max(0, (float) (powerReadyAt.getOrDefault(power, 0L) - now) / interval);
+        }
+        if (left < 0) {
+            return -1;
+        }
+        if (dormant || !selectedPowers.contains(power) || !availablePowers.contains(power)) {
+            return 0;
+        }
+        return Math.round(MathHelper.clamp(left, 0, 1) * COOLDOWN_BAR_SCALE);
     }
 
     @Override
@@ -752,12 +901,106 @@ public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenH
         return getScreenData();
     }
 
+    public ProjectorModuleBlock.Mode getProjectorMode() {
+        return projectorMode;
+    }
+
+    // Switches to the next mode the tower's projector has, false if it has none
+    public boolean cycleProjectorMode() {
+        ProjectorModuleBlock projector = getProjector();
+        if (projector == null) {
+            return false;
+        }
+        projectorMode = projector.getTier().nextMode(projectorMode);
+        markDirty();
+        return true;
+    }
+
+    @Nullable
+    private ProjectorModuleBlock getProjector() {
+        for (TowerModuleBlock module : activeModules.values()) {
+            if (module instanceof ProjectorModuleBlock projector) {
+                return projector;
+            }
+        }
+        return null;
+    }
+
+    // The cartridges for the projector page of the menu, bottom to top: "" empty, the mob id,
+    // "?id" for an unfinished card, "!id" for a boss card this projector can't use
+    // The tower's cartridges bottom to top, the order the projector menu lists them in
+    private List<CartridgeModuleBlockEntity> getSortedCartridges() {
+        List<CartridgeModuleBlockEntity> cartridges = new ArrayList<>();
+        if (world == null) {
+            return cartridges;
+        }
+        activeModules.entrySet().stream()
+                .filter(entry -> entry.getValue() instanceof CartridgeModuleBlock)
+                .map(Map.Entry::getKey)
+                .sorted(Comparator.comparingInt(BlockPos::getY).thenComparingInt(BlockPos::getX).thenComparingInt(BlockPos::getZ))
+                .forEach(modulePos -> {
+                    if (world.getBlockEntity(modulePos) instanceof CartridgeModuleBlockEntity cartridge) {
+                        cartridges.add(cartridge);
+                    }
+                });
+        return cartridges;
+    }
+
+    // Wave cooldown left of the cartridge at this place in the menu's list, out of COOLDOWN_BAR_SCALE,
+    // -1 if it can't project (empty, unfinished, boss card on a projector without bosses, no projector)
+    private int getCartridgeBar(int index) {
+        ProjectorModuleBlock projector = getProjector();
+        List<CartridgeModuleBlockEntity> cartridges = getSortedCartridges();
+        if (projector == null || world == null || index >= cartridges.size()) {
+            return -1;
+        }
+        CartridgeModuleBlockEntity cartridge = cartridges.get(index);
+        DataCard card = DataCardItem.getCard(cartridge.getCard());
+        if (cartridge.getCard().isEmpty() || card == null || !card.isComplete() || card.tier() == null
+                || (card.tier() == HologramTier.BOSS && !projector.getTier().allowsBosses())) {
+            return -1;
+        }
+        int cooldown = Math.max(1, projector.getTier().cooldown(card.tier()));
+        float left = MathHelper.clamp((float) (cartridge.getNextWave() - world.getTime()) / cooldown, 0, 1);
+        return Math.round(left * COOLDOWN_BAR_SCALE);
+    }
+
+    public List<String> getCartridgeList() {
+        if (world == null) {
+            return List.of();
+        }
+        ProjectorModuleBlock projector = getProjector();
+        List<String> list = new ArrayList<>();
+        getSortedCartridges().forEach(cartridge -> {
+                    DataCard card = DataCardItem.getCard(cartridge.getCard());
+                    if (cartridge.getCard().isEmpty() || card == null) {
+                        list.add("");
+                    } else if (!card.isComplete()) {
+                        list.add("?" + card.mob());
+                    } else if (card.tier() == HologramTier.BOSS && (projector == null || !projector.getTier().allowsBosses())) {
+                        list.add("!" + card.mob());
+                    } else {
+                        list.add(card.mob().toString());
+                    }
+                });
+        return list;
+    }
+
+    // The Top Antenna isn't a side module, it is added to the list so the menu can show the offset buttons
+    private List<Identifier> getActiveModuleIds() {
+        List<Identifier> ids = new ArrayList<>(activeModules.values().stream().map(TowerModuleBlock::getId).distinct().toList());
+        if (hasTopAntenna) {
+            ids.add(Registries.BLOCK.getId(ModBlocks.ANTENNA_TOP));
+        }
+        return ids;
+    }
+
     private TowerBaseScreenHandler.Data getScreenData() {
         List<Identifier> available = new ArrayList<>(availablePowers);
         available.sort(Identifier::compareTo);
         return new TowerBaseScreenHandler.Data(pos, available, List.copyOf(selectedPowers), Map.copyOf(targetFilters),
-                List.copyOf(unlockedSettings), activeModules.values().stream().map(TowerModuleBlock::getId).distinct().toList(),
-                List.copyOf(killCreditOff));
+                List.copyOf(unlockedSettings), getActiveModuleIds(),
+                List.copyOf(killCreditOff), projectorMode.ordinal(), getCartridgeList());
     }
 
     @Override
@@ -786,7 +1029,9 @@ public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenH
             noCredit.add(NbtString.of(power.toString()));
         }
         nbt.put("kill_credit_off", noCredit);
+        nbt.putString("projector_mode", projectorMode.asString());
         nbt.putBoolean("show_range", showRange);
+        nbt.putInt("range_offset", rangeOffset);
         nbt.putInt("damage", damage);
         nbt.putInt("collapse_ticks", collapseTicks);
         if (owner != null) nbt.putUuid("owner", owner);
@@ -812,7 +1057,14 @@ public class TowerBaseBlockEntity extends BlockEntity implements ExtendedScreenH
                 killCreditOff.add(power);
             }
         }
+        projectorMode = ProjectorModuleBlock.Mode.RANDOM;
+        for (ProjectorModuleBlock.Mode mode : ProjectorModuleBlock.Mode.values()) {
+            if (mode.asString().equals(nbt.getString("projector_mode"))) {
+                projectorMode = mode;
+            }
+        }
         showRange = !nbt.contains("show_range") || nbt.getBoolean("show_range");
+        rangeOffset = MathHelper.clamp(nbt.getInt("range_offset"), 0, MAX_RANGE_OFFSET);
         damage = nbt.getInt("damage");
         collapseTicks = nbt.contains("collapse_ticks") ? nbt.getInt("collapse_ticks") : -1;
         owner = nbt.containsUuid("owner") ? nbt.getUuid("owner") : null;

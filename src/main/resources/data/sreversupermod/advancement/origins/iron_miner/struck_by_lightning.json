@@ -1,0 +1,21 @@
+{
+  "parent": "sreversupermod:origins/iron_miner",
+  "display": {
+    "icon": {
+      "id": "minecraft:lightning_rod"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.iron_miner.struck_by_lightning.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.iron_miner.struck_by_lightning.description"
+    },
+    "frame": "task",
+    "hidden": true
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

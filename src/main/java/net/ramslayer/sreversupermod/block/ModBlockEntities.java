@@ -8,6 +8,8 @@ import net.ramslayer.sreversupermod.block.redstone.BlockPlacerBlockEntity;
 import net.ramslayer.sreversupermod.block.redstone.ItemUserBlockEntity;
 import net.ramslayer.sreversupermod.block.redstone.WirelessBlockEntity;
 import net.ramslayer.sreversupermod.block.tower.TowerBaseBlockEntity;
+import net.ramslayer.sreversupermod.block.tower.antenas.TopAntennaBlockEntity;
+import net.ramslayer.sreversupermod.block.tower.modules.CartridgeModuleBlockEntity;
 
 public class ModBlockEntities {
 
@@ -20,6 +22,11 @@ public class ModBlockEntities {
     public static final BlockEntityType<WirelessBlockEntity> WIRELESS = Registry.register(Registries.BLOCK_ENTITY_TYPE,
             SreverSuperMod.id("wireless"), BlockEntityType.Builder.create(WirelessBlockEntity::new,
                     ModBlocks.WIRELESS_TRANSMITTER, ModBlocks.WIRELESS_RECEIVER).build(null));
+
+    public static final BlockEntityType<CartridgeModuleBlockEntity> CARTRIDGE_MODULE = Registry.register(Registries.BLOCK_ENTITY_TYPE,
+            SreverSuperMod.id("cartridge_module"), BlockEntityType.Builder.create(CartridgeModuleBlockEntity::new, ModBlocks.CARTRIDGE_MODULE).build(null));
+    public static final BlockEntityType<TopAntennaBlockEntity> ANTENNA_TOP = Registry.register(Registries.BLOCK_ENTITY_TYPE,
+            SreverSuperMod.id("antenna_top"), BlockEntityType.Builder.create(TopAntennaBlockEntity::new, ModBlocks.ANTENNA_TOP).build(null));
 
     public static void registerModBlockEntities() {
         SreverSuperMod.LOGGER.info("Registering block entities");

@@ -1,0 +1,25 @@
+{
+  "parent": "sreversupermod:origins/ancient_philosopher",
+  "display": {
+    "icon": {
+      "id": "minecraft:leather_chestplate",
+      "components": {
+        "minecraft:dyed_color": {
+          "rgb": 11546150
+        }
+      }
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.ancient_philosopher.red_sweater.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.ancient_philosopher.red_sweater.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

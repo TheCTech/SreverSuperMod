@@ -1,6 +1,9 @@
 package net.ramslayer.sreversupermod.block.redstone;
 
+import com.mojang.authlib.GameProfile;
 import net.minecraft.entity.player.PlayerEntity;
+import net.ramslayer.sreversupermod.item.soulorb.SoulOrbItem;
+import net.ramslayer.sreversupermod.power.RedstoneSnifferAdvancements;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.inventory.Inventory;
 import net.minecraft.inventory.SimpleInventory;
@@ -93,6 +96,11 @@ public class ItemUserScreenHandler extends ScreenHandler {
 
     @Override
     public void onClosed(PlayerEntity player) {
+        // Redstone Sniffer advancement: leaving someone else's Soul Orb in the Item User
+        GameProfile soul = SoulOrbItem.getBoundProfile(slots.get(ItemUserBlockEntity.ORB_SLOT).getStack());
+        if (soul != null && soul.getId() != null && !soul.getId().equals(player.getUuid())) {
+            RedstoneSnifferAdvancements.grant(player, "someone_elses_soul");
+        }
         super.onClosed(player);
         inventory.onClose(player);
     }

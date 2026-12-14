@@ -1,0 +1,31 @@
+{
+  "parent": "sreversupermod:origins/conspiracy_theorist/module",
+  "display": {
+    "icon": {
+      "id": "sreversupermod:healing_module"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.conspiracy_theorist.healing_module.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.conspiracy_theorist.healing_module.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "get": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "sreversupermod:healing_module",
+              "sreversupermod:advanced_healing_module",
+              "sreversupermod:sophisticated_healing_module"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

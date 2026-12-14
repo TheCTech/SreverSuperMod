@@ -3,7 +3,9 @@ package net.ramslayer.sreversupermod.block.redstone;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
+import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
+import net.ramslayer.sreversupermod.power.RedstoneSnifferAdvancements;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.random.Random;
@@ -27,7 +29,11 @@ public class WirelessReceiverBlock extends WirelessBlock {
 
     @Override
     protected void scheduledTick(BlockState state, ServerWorld world, BlockPos pos, Random random) {
-        boolean active = WirelessChannels.get(world.getServer()).isActive(getChannel(world, pos));
+        WirelessChannels channels = WirelessChannels.get(world.getServer());
+        boolean active = channels.isActive(getChannel(world, pos));
+        if (active && !state.get(POWERED)) {
+            remoteAdvancement(channels.activePulseSource(getChannel(world, pos)), world, pos);
+        }
         if (active != state.get(POWERED)) {
             world.setBlockState(pos, state.with(POWERED, active), Block.NOTIFY_ALL);
         }
@@ -49,5 +55,17 @@ public class WirelessReceiverBlock extends WirelessBlock {
     @Override
     protected int getWeakRedstonePower(BlockState state, BlockView world, BlockPos pos, Direction direction) {
         return state.get(POWERED) ? 15 : 0;
+    }
+
+    // Redstone Sniffer advancement: a remote pressed far away (or in another dimension) turned this receiver on
+    private static void remoteAdvancement(WirelessChannels.PulseSource source, ServerWorld world, BlockPos pos) {
+        if (source == null) {
+            return;
+        }
+        ServerPlayerEntity player = world.getServer().getPlayerManager().getPlayer(source.player());
+        if (player != null && (source.pos().dimension() != world.getRegistryKey()
+                || !source.pos().pos().isWithinDistance(pos, RedstoneSnifferAdvancements.FAR))) {
+            RedstoneSnifferAdvancements.grant(player, "remote_far");
+        }
     }
 }

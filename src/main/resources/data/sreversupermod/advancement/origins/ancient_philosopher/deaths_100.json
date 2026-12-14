@@ -1,0 +1,21 @@
+{
+  "parent": "sreversupermod:origins/ancient_philosopher/deaths_50",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_bars"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.ancient_philosopher.deaths_100.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.ancient_philosopher.deaths_100.description"
+    },
+    "frame": "challenge",
+    "hidden": true
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

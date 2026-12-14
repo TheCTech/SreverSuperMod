@@ -1,0 +1,22 @@
+{
+  "parent": "sreversupermod:origins/root",
+  "display": {
+    "icon": {
+      "id": "sreversupermod:golden_potato"
+    },
+    "title": {
+      "translate": "origin.sreversupermod.ancient_philosopher.name"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.ancient_philosopher.description"
+    }
+  },
+  "criteria": {
+    "chose_origin": {
+      "trigger": "origins:chose_origin",
+      "conditions": {
+        "origin": "sreversupermod:ancient_philosopher"
+      }
+    }
+  }
+}

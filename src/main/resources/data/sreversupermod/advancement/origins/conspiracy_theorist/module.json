@@ -1,0 +1,57 @@
+{
+  "parent": "sreversupermod:origins/conspiracy_theorist/tower",
+  "display": {
+    "icon": {
+      "id": "sreversupermod:blank_module"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.conspiracy_theorist.module.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.conspiracy_theorist.module.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "get": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "sreversupermod:glowing_module",
+              "sreversupermod:advanced_glowing_module",
+              "sreversupermod:sophisticated_glowing_module",
+              "sreversupermod:simple_harming_module",
+              "sreversupermod:advanced_harming_module",
+              "sreversupermod:sophisticated_harming_module",
+              "sreversupermod:simple_lightning_module",
+              "sreversupermod:advanced_lightning_module",
+              "sreversupermod:sophisticated_lightning_module",
+              "sreversupermod:simple_grounding_module",
+              "sreversupermod:advanced_grounding_module",
+              "sreversupermod:sophisticated_grounding_module",
+              "sreversupermod:healing_module",
+              "sreversupermod:advanced_healing_module",
+              "sreversupermod:sophisticated_healing_module",
+              "sreversupermod:repair_module",
+              "sreversupermod:advanced_repair_module",
+              "sreversupermod:sophisticated_repair_module",
+              "sreversupermod:pig_control_module",
+              "sreversupermod:simple_projector_module",
+              "sreversupermod:advanced_projector_module",
+              "sreversupermod:sophisticated_projector_module",
+              "sreversupermod:cartridge_module",
+              "sreversupermod:kill_credit_module",
+              "sreversupermod:name_targeting_module",
+              "sreversupermod:tag_targeting_module",
+              "sreversupermod:entity_targeting_module",
+              "sreversupermod:negation_targeting_module",
+              "sreversupermod:advanced_targeting_module"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

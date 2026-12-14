@@ -1,0 +1,21 @@
+{
+  "display": {
+    "icon": {
+      "id": "sreversupermod:golden_potato"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.root.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.root.description"
+    },
+    "background": "minecraft:textures/block/deepslate_tiles.png",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "joined": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}

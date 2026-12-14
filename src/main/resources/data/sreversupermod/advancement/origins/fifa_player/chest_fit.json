@@ -1,0 +1,21 @@
+{
+  "parent": "sreversupermod:origins/fifa_player/chest_no_fit",
+  "display": {
+    "icon": {
+      "id": "minecraft:golden_boots"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.fifa_player.chest_fit.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.fifa_player.chest_fit.description"
+    },
+    "frame": "goal",
+    "hidden": true
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

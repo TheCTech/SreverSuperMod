@@ -1,5 +1,6 @@
 package net.ramslayer.sreversupermod.block.tower.power;
 
+import net.ramslayer.sreversupermod.advancement.TowerAdvancements;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.world.ServerWorld;
@@ -20,7 +21,8 @@ import java.util.Random;
 
 // Shared by all healing modules, works like harming but heals hurt targets instead
 public class HealingPower implements TowerPower {
-    private static final TowerTargetFilter DEFAULT_TARGETS = new TowerTargetFilter(List.of(TowerTargetFilter.ALL));
+    // Only players (holograms count too), until changed in the tower menu
+    private static final TowerTargetFilter DEFAULT_TARGETS = new TowerTargetFilter(List.of(TowerTargetFilter.PLAYER_ID));
 
     // Same signal spread as harming: full strength up to the tier's range, weaker the bigger the tower
     public static final int MAX_RANGE = HarmingPower.MAX_RANGE;
@@ -65,11 +67,11 @@ public class HealingPower implements TowerPower {
     }
 
     @Override
-    public void apply(ServerWorld world, TowerBaseBlockEntity base) {
+    public boolean apply(ServerWorld world, TowerBaseBlockEntity base) {
         TowerTargetFilter filter = base.getTargetFilter(id);
         // Only hurt targets, so the heals aren't wasted on full health ones
         List<LivingEntity> targets = base.getEntitiesInRange(world, LivingEntity.class, e -> !e.isSpectator()
-                && e.getHealth() < e.getMaxHealth() && filter.test(e));
+                && e.getHealth() < e.getMaxHealth() && filter.test(e, base));
         Vec3d start = TowerEffects.beamStart(base);
         float heal = getHeal(base.getRange());
         Collections.shuffle(targets, new Random(world.getRandom().nextLong()));
@@ -78,15 +80,23 @@ public class HealingPower implements TowerPower {
             if (TinFoilHat.deflect(entity)) {
                 continue;
             }
+            float before = entity.getHealth();
             entity.heal(heal);
+            TowerAdvancements.onHeal(world, base, entity, entity.getHealth() - before);
             world.spawnParticles(ParticleTypes.HEART, entity.getX(), entity.getEyeY() + 0.5, entity.getZ(), 2, 0.3, 0.2, 0.3, 0);
             world.playSound(null, entity.getBlockPos(), SoundEvents.BLOCK_AMETHYST_BLOCK_CHIME, SoundCategory.BLOCKS, 0.8f, 1.4f);
         }
+        return !targets.isEmpty();
     }
 
     @Override
     public int getInterval(TowerBaseBlockEntity base) {
         return getInterval(base.getRange());
+    }
+
+    @Override
+    public boolean statsDependOnRange() {
+        return true;
     }
 
     @Override

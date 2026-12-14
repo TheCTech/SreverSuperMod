@@ -1,0 +1,20 @@
+{
+  "parent": "sreversupermod:origins/redstone_sniffer",
+  "display": {
+    "icon": {
+      "id": "minecraft:anvil"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.redstone_sniffer.use_anvil.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.redstone_sniffer.use_anvil.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

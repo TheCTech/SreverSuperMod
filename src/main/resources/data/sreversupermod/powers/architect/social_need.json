@@ -1,5 +1,59 @@
 {
   "type": "origins:multiple",
+  "company": {
+    "type": "origins:simple",
+    "condition": {
+      "type": "origins:or",
+      "conditions": [
+        {
+          "type": "origins:entity_in_radius",
+          "bientity_condition": {
+            "type": "origins:and",
+            "conditions": [
+              {
+                "type": "origins:target_condition",
+                "condition": {
+                  "type": "origins:or",
+                  "conditions": [
+                    {
+                      "type": "origins:entity_type",
+                      "entity_type": "minecraft:player"
+                    },
+                    {
+                      "type": "origins:entity_type",
+                      "entity_type": "sreversupermod:hologram"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "origins:equal",
+                "inverted": true
+              }
+            ]
+          },
+          "radius": 16,
+          "shape": "sphere",
+          "comparison": ">=",
+          "compare_to": 1
+        },
+        {
+          "type": "origins:entity_in_radius",
+          "bientity_condition": {
+            "type": "origins:target_condition",
+            "condition": {
+              "type": "origins:entity_type",
+              "entity_type": "minecraft:villager"
+            }
+          },
+          "radius": 16,
+          "shape": "sphere",
+          "comparison": ">=",
+          "compare_to": 5
+        }
+      ]
+    }
+  },
   "loneliness": {
     "type": "origins:resource",
     "min": 0,
@@ -15,7 +69,7 @@
       "type": "origins:if_else",
       "condition": {
         "type": "origins:power_active",
-        "power": "sreversupermod:shared/in_company"
+        "power": "sreversupermod:architect/social_need_company"
       },
       "if_action": {
         "type": "origins:change_resource",
@@ -46,6 +100,133 @@
       "resource": "sreversupermod:architect/social_need_loneliness",
       "comparison": ">=",
       "compare_to": 600
+    }
+  },
+  "advancement_was_lonely": {
+    "type": "origins:resource",
+    "min": 0,
+    "max": 1,
+    "hud_render": {
+      "should_render": false
+    }
+  },
+  "advancement_lonely": {
+    "type": "origins:action_over_time",
+    "interval": 20,
+    "condition": {
+      "type": "origins:resource",
+      "resource": "sreversupermod:architect/social_need_loneliness",
+      "comparison": ">=",
+      "compare_to": 600
+    },
+    "entity_action": {
+      "type": "origins:and",
+      "actions": [
+        {
+          "type": "origins:change_resource",
+          "resource": "sreversupermod:architect/social_need_advancement_was_lonely",
+          "operation": "set",
+          "change": 1
+        },
+        {
+          "type": "origins:execute_command",
+          "command": "advancement grant @s only sreversupermod:origins/architect/lonely"
+        }
+      ]
+    }
+  },
+  "advancement_back_in_company": {
+    "type": "origins:action_over_time",
+    "interval": 1,
+    "condition": {
+      "type": "origins:and",
+      "conditions": [
+        {
+          "type": "origins:resource",
+          "resource": "sreversupermod:architect/social_need_advancement_was_lonely",
+          "comparison": "==",
+          "compare_to": 1
+        },
+        {
+          "type": "origins:power_active",
+          "power": "sreversupermod:architect/social_need_company"
+        }
+      ]
+    },
+    "entity_action": {
+      "type": "origins:and",
+      "actions": [
+        {
+          "type": "origins:change_resource",
+          "resource": "sreversupermod:architect/social_need_advancement_was_lonely",
+          "operation": "set",
+          "change": 0
+        },
+        {
+          "type": "origins:if_else",
+          "condition": {
+            "type": "origins:entity_in_radius",
+            "bientity_condition": {
+              "type": "origins:and",
+              "conditions": [
+                {
+                  "type": "origins:target_condition",
+                  "condition": {
+                    "type": "origins:entity_type",
+                    "entity_type": "minecraft:player"
+                  }
+                },
+                {
+                  "type": "origins:equal",
+                  "inverted": true
+                }
+              ]
+            },
+            "radius": 16,
+            "shape": "sphere",
+            "comparison": ">=",
+            "compare_to": 1
+          },
+          "if_action": {
+            "type": "origins:execute_command",
+            "command": "advancement grant @s only sreversupermod:origins/architect/back_to_people"
+          },
+          "else_action": {
+            "type": "origins:if_else",
+            "condition": {
+              "type": "origins:entity_in_radius",
+              "bientity_condition": {
+                "type": "origins:and",
+                "conditions": [
+                  {
+                    "type": "origins:target_condition",
+                    "condition": {
+                      "type": "origins:entity_type",
+                      "entity_type": "sreversupermod:hologram"
+                    }
+                  },
+                  {
+                    "type": "origins:equal",
+                    "inverted": true
+                  }
+                ]
+              },
+              "radius": 16,
+              "shape": "sphere",
+              "comparison": ">=",
+              "compare_to": 1
+            },
+            "if_action": {
+              "type": "origins:execute_command",
+              "command": "advancement grant @s only sreversupermod:origins/architect/back_to_holograms"
+            },
+            "else_action": {
+              "type": "origins:execute_command",
+              "command": "advancement grant @s only sreversupermod:origins/architect/back_to_villagers"
+            }
+          }
+        }
+      ]
     }
   }
 }

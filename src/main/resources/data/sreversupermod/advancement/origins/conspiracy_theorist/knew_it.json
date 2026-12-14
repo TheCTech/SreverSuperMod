@@ -1,0 +1,21 @@
+{
+  "parent": "sreversupermod:origins/conspiracy_theorist/vaccine",
+  "display": {
+    "icon": {
+      "id": "minecraft:spyglass"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.conspiracy_theorist.knew_it.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.conspiracy_theorist.knew_it.description"
+    },
+    "frame": "goal",
+    "hidden": true
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

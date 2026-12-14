@@ -1,0 +1,260 @@
+{
+  "parent": "sreversupermod:origins/bomb/nom_nom",
+  "display": {
+    "icon": {
+      "id": "minecraft:cake"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.bomb.eat_everything.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.bomb.eat_everything.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "minecraft_allay": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_armadillo": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_axolotl": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_bat": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_bee": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_blaze": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_bogged": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_breeze": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_camel": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_cat": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_cave_spider": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_chicken": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_cod": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_cow": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_creeper": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_dolphin": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_donkey": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_drowned": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_elder_guardian": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_ender_dragon": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_enderman": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_endermite": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_evoker": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_fox": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_frog": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_ghast": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_glow_squid": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_goat": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_guardian": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_hoglin": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_horse": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_husk": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_iron_golem": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_llama": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_magma_cube": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_mooshroom": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_mule": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_ocelot": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_panda": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_parrot": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_phantom": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_pig": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_piglin": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_piglin_brute": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_pillager": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_polar_bear": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_pufferfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_rabbit": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_ravager": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_salmon": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_sheep": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_shulker": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_silverfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_skeleton": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_skeleton_horse": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_slime": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_sniffer": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_snow_golem": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_spider": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_squid": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_stray": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_strider": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_tadpole": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_trader_llama": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_tropical_fish": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_turtle": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_vex": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_villager": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_vindicator": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_wandering_trader": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_warden": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_witch": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_wither": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_wither_skeleton": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_wolf": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_zoglin": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_zombie": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_zombie_villager": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_zombified_piglin": {
+      "trigger": "minecraft:impossible"
+    },
+    "minecraft_player": {
+      "trigger": "minecraft:impossible"
+    },
+    "sreversupermod_hologram": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

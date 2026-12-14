@@ -1,5 +1,8 @@
 package net.ramslayer.sreversupermod.block.redstone;
 
+import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.util.math.Vec3d;
+import net.ramslayer.sreversupermod.power.RedstoneSnifferAdvancements;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.DispenserBlock;
@@ -40,7 +43,14 @@ public class BlockPlacerBlock extends DispenserBlock {
             world.emitGameEvent(GameEvent.BLOCK_ACTIVATE, pos, GameEvent.Emitter.of(state));
             return;
         }
+        boolean placingPlacer = stack.getItem() instanceof BlockItem item && item.getBlock() instanceof BlockPlacerBlock;
         blockEntity.setStack(slot, PLACE.dispense(new BlockPointer(world, pos, state, blockEntity), stack));
+        if (placingPlacer && world.getBlockState(pos.offset(state.get(FACING))).getBlock() instanceof BlockPlacerBlock) {
+            // Redstone Sniffer advancement, for every Sniffer close enough to see it
+            for (ServerPlayerEntity player : world.getPlayers(nearby -> nearby.squaredDistanceTo(Vec3d.ofCenter(pos)) <= 16 * 16)) {
+                RedstoneSnifferAdvancements.grant(player, "placer_placing_placer");
+            }
+        }
     }
 
     @Override

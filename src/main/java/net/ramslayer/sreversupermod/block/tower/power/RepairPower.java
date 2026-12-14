@@ -16,7 +16,7 @@ public class RepairPower implements TowerPower {
         this.interval = interval;
     }
 
-    @Override public void apply(ServerWorld world, TowerBaseBlockEntity base) { base.repair(world, amount); }
+    @Override public boolean apply(ServerWorld world, TowerBaseBlockEntity base) { return base.repair(world, amount); }
     public int getAmount() { return amount; }
     public int getInterval() { return interval; }
     @Override public int getInterval(TowerBaseBlockEntity base) { return interval; }

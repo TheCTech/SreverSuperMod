@@ -1,0 +1,20 @@
+{
+  "parent": "sreversupermod:origins/bomb",
+  "display": {
+    "icon": {
+      "id": "minecraft:cooked_chicken"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.bomb.nom_nom.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.bomb.nom_nom.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

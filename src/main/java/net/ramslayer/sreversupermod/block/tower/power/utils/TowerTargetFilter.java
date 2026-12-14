@@ -17,6 +17,7 @@ import net.minecraft.registry.Registries;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.tag.TagKey;
 import net.minecraft.util.Identifier;
+import net.ramslayer.sreversupermod.entity.ModEntities;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -26,10 +27,20 @@ import java.util.Set;
 import java.util.function.Predicate;
 
 // Which entities a tower power affects. Entries are mob ids (minecraft:zombie), entity type tags (#minecraft:undead)
-// or names of players and named mobs (@Steve), * is everything, and a ! in front turns any of them into an exception (!@Steve)
+// or names of players and named mobs (@Steve), * is everything, owner is the tower's owner, attacker is anything that recently
+// hit the tower or its owner (see TowerAttackers), and a ! in front turns any of them into an exception (!@Steve, !owner)
 // An entity has to match a plain entry and no exception, so an empty list (or one with only exceptions) targets nothing
 public record TowerTargetFilter(List<String> entries) {
     public static final String ALL = "*";
+    public static final String OWNER = "owner";
+    public static final String ATTACKER = "attacker";
+
+    // The tower the filter is checked for, owner and attacker need it (they match nothing without one)
+    public interface Context {
+        boolean isTowerOwner(Entity entity);
+
+        boolean isTowerAttacker(Entity entity);
+    }
     public static final int MAX_ENTRIES = 16;
     public static final TowerTargetFilter EMPTY = new TowerTargetFilter(List.of());
     public static final PacketCodec<ByteBuf, TowerTargetFilter> PACKET_CODEC = PacketCodecs.STRING.collect(PacketCodecs.<ByteBuf, String>toList())
@@ -47,7 +58,7 @@ public record TowerTargetFilter(List<String> entries) {
     @Nullable
     public static Identifier requiredSetting(String entry) {
         String target = entry.startsWith("!") ? entry.substring(1) : entry;
-        if (target.equals(ALL)) {
+        if (target.equals(ALL) || target.equals(OWNER) || target.equals(ATTACKER)) {
             return null;
         }
         if (target.startsWith("@")) {
@@ -62,13 +73,19 @@ public record TowerTargetFilter(List<String> entries) {
         return (setting == null || unlocked.test(setting)) && (!entry.startsWith("!") || unlocked.test(TowerSettings.NEGATION));
     }
 
-    public boolean isAllowed(Predicate<Identifier> unlocked) {
-        return entries.stream().allMatch(entry -> isAllowed(entry, unlocked));
+    // Entries of the power's default list are always allowed, whatever modules the tower has
+    public static boolean isAllowed(String entry, Predicate<Identifier> unlocked, TowerTargetFilter defaults) {
+        return defaults.entries().contains(entry) || isAllowed(entry, unlocked);
+    }
+
+    public boolean isAllowed(Predicate<Identifier> unlocked, TowerTargetFilter defaults) {
+        return entries.stream().allMatch(entry -> isAllowed(entry, unlocked, defaults));
     }
 
     // The list without the entries the modules on the tower don't allow
-    public TowerTargetFilter onlyAllowed(Predicate<Identifier> unlocked) {
-        return isAllowed(unlocked) ? this : new TowerTargetFilter(entries.stream().filter(entry -> isAllowed(entry, unlocked)).toList());
+    public TowerTargetFilter onlyAllowed(Predicate<Identifier> unlocked, TowerTargetFilter defaults) {
+        return isAllowed(unlocked, defaults) ? this
+                : new TowerTargetFilter(entries.stream().filter(entry -> isAllowed(entry, unlocked, defaults)).toList());
     }
 
     // Towers only ever target living entities, and never armor stands, whatever the list says
@@ -77,25 +94,35 @@ public record TowerTargetFilter(List<String> entries) {
     }
 
     public boolean test(Entity entity) {
+        return test(entity, null);
+    }
+
+    public boolean test(Entity entity, @Nullable Context context) {
         if (!canTarget(entity)) {
             return false;
         }
         boolean targeted = false;
         for (String entry : entries) {
             if (entry.startsWith("!")) {
-                if (matches(entry.substring(1), entity)) {
+                if (matches(entry.substring(1), entity, context)) {
                     return false;
                 }
             } else {
-                targeted |= matches(entry, entity);
+                targeted |= matches(entry, entity, context);
             }
         }
         return targeted;
     }
 
-    private static boolean matches(String entry, Entity entity) {
+    private static boolean matches(String entry, Entity entity, @Nullable Context context) {
         if (entry.equals(ALL)) {
             return true;
+        }
+        if (entry.equals(OWNER)) {
+            return context != null && context.isTowerOwner(entity);
+        }
+        if (entry.equals(ATTACKER)) {
+            return context != null && context.isTowerAttacker(entity);
         }
         if (entry.startsWith("@")) {
             String name = entry.substring(1);
@@ -108,8 +135,14 @@ public record TowerTargetFilter(List<String> entries) {
             Identifier tag = Identifier.tryParse(entry.substring(1));
             return tag != null && entity.getType().isIn(TagKey.of(RegistryKeys.ENTITY_TYPE, tag));
         }
+        // Holograms count as players, so minecraft:player (and !minecraft:player) covers them too
+        if (entity.getType() == ModEntities.HOLOGRAM && entry.equals(PLAYER_ID)) {
+            return true;
+        }
         return Registries.ENTITY_TYPE.getId(entity.getType()).toString().equals(entry);
     }
+
+    public static final String PLAYER_ID = Registries.ENTITY_TYPE.getId(EntityType.PLAYER).toString();
 
     // Turns what the player typed into a full entry, null if it is not a known mob, tag or a name
     @Nullable
@@ -131,6 +164,10 @@ public record TowerTargetFilter(List<String> entries) {
     private static String normalizeTarget(String text) {
         if (text.equals(ALL)) {
             return ALL;
+        }
+        String word = text.toLowerCase(Locale.ROOT);
+        if (word.equals(OWNER) || word.equals(ATTACKER)) {
+            return word;
         }
         // Any name works, named mobs can have spaces and symbols too
         if (text.startsWith("@")) {

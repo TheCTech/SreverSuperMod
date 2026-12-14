@@ -1,0 +1,21 @@
+{
+  "parent": "sreversupermod:origins/mario/dogs_1h",
+  "display": {
+    "icon": {
+      "id": "minecraft:golden_apple"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.mario.dogs_8h.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.mario.dogs_8h.description"
+    },
+    "frame": "challenge",
+    "hidden": true
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

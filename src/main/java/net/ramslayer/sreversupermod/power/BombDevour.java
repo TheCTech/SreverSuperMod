@@ -11,6 +11,7 @@ import net.minecraft.entity.decoration.ArmorStandEntity;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.passive.TameableEntity;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
@@ -110,5 +111,8 @@ public class BombDevour {
         player.removeStatusEffect(ModEffects.APPETITE);
         player.addStatusEffect(new StatusEffectInstance(ModEffects.APPETITE, APPETITE_DURATION, level));
         world.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ENTITY_PLAYER_BURP, SoundCategory.PLAYERS, 0.7F, 0.9F);
+        if (player instanceof ServerPlayerEntity serverPlayer) {
+            BombAdvancements.onDevour(serverPlayer, target, level);
+        }
     }
 }

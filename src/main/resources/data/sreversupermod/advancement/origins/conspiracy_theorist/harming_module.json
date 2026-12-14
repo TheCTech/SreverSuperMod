@@ -1,0 +1,31 @@
+{
+  "parent": "sreversupermod:origins/conspiracy_theorist/module",
+  "display": {
+    "icon": {
+      "id": "sreversupermod:simple_harming_module"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.conspiracy_theorist.harming_module.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.conspiracy_theorist.harming_module.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "get": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "sreversupermod:simple_harming_module",
+              "sreversupermod:advanced_harming_module",
+              "sreversupermod:sophisticated_harming_module"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

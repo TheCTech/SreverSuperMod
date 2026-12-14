@@ -1,0 +1,20 @@
+{
+  "parent": "sreversupermod:origins/redstone_sniffer",
+  "display": {
+    "icon": {
+      "id": "sreversupermod:redstone_remote"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.redstone_sniffer.remote_far.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.redstone_sniffer.remote_far.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

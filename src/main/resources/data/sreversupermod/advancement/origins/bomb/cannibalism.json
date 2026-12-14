@@ -1,0 +1,21 @@
+{
+  "parent": "sreversupermod:origins/bomb/nom_nom",
+  "display": {
+    "icon": {
+      "id": "minecraft:player_head"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.bomb.cannibalism.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.bomb.cannibalism.description"
+    },
+    "frame": "task",
+    "hidden": true
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

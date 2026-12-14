@@ -1,0 +1,20 @@
+{
+  "parent": "sreversupermod:origins/mario/basket_score",
+  "display": {
+    "icon": {
+      "id": "minecraft:firework_rocket"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.mario.half_court.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.mario.half_court.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

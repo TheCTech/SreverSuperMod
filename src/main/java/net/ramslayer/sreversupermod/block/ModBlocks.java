@@ -25,11 +25,17 @@ import net.ramslayer.sreversupermod.block.redstone.WirelessTransmitterBlock;
 import net.ramslayer.sreversupermod.block.tower.antenas.BigAntennaBlock;
 import net.ramslayer.sreversupermod.block.tower.antenas.BasicAntennaBlock;
 import net.ramslayer.sreversupermod.block.tower.antenas.SmallAntennaBlock;
+import net.ramslayer.sreversupermod.block.tower.antenas.TopAntennaBlock;
 import net.ramslayer.sreversupermod.block.tower.modules.KillCreditModuleBlock;
+import net.ramslayer.sreversupermod.block.tower.modules.CartridgeModuleBlock;
+import net.ramslayer.sreversupermod.block.tower.modules.ProjectorModuleBlock;
+import net.ramslayer.sreversupermod.block.tower.power.ProjectorPower;
 import net.ramslayer.sreversupermod.block.tower.modules.PigControlModuleBlock;
 import net.ramslayer.sreversupermod.block.tower.modules.TargetingModuleBlock;
 import net.ramslayer.sreversupermod.block.tower.power.utils.TowerSettings;
 import net.ramslayer.sreversupermod.block.tower.modules.HarmingModuleBlock;
+import net.ramslayer.sreversupermod.block.tower.modules.GroundingModuleBlock;
+import net.ramslayer.sreversupermod.block.tower.modules.LightningModuleBlock;
 import net.ramslayer.sreversupermod.block.tower.modules.HealingModuleBlock;
 import net.ramslayer.sreversupermod.block.tower.modules.RepairModuleBlock;
 import net.ramslayer.sreversupermod.block.tower.power.utils.TowerPowers;
@@ -57,6 +63,21 @@ public class ModBlocks {
             TowerPowers.ADVANCED_HARMING, Set.of(SreverSuperMod.id("simple_harming_module"), SreverSuperMod.id("sophisticated_harming_module"))));
     public static final Block SOPHISTICATED_HARMING_MODULE = registerBlock("sophisticated_harming_module", new HarmingModuleBlock(towerSettings().nonOpaque(),
             TowerPowers.SOPHISTICATED_HARMING, Set.of(SreverSuperMod.id("simple_harming_module"), SreverSuperMod.id("advanced_harming_module"))));
+    public static final Block SIMPLE_LIGHTNING_MODULE = registerBlock("simple_lightning_module", new LightningModuleBlock(towerSettings().nonOpaque(),
+            TowerPowers.SIMPLE_LIGHTNING, Set.of(SreverSuperMod.id("advanced_lightning_module"), SreverSuperMod.id("sophisticated_lightning_module")),
+            LightningModuleBlock.SIMPLE_SHAPE));
+    public static final Block ADVANCED_LIGHTNING_MODULE = registerBlock("advanced_lightning_module", new LightningModuleBlock(towerSettings().nonOpaque(),
+            TowerPowers.ADVANCED_LIGHTNING, Set.of(SreverSuperMod.id("simple_lightning_module"), SreverSuperMod.id("sophisticated_lightning_module")),
+            LightningModuleBlock.ADVANCED_SHAPE));
+    public static final Block SOPHISTICATED_LIGHTNING_MODULE = registerBlock("sophisticated_lightning_module", new LightningModuleBlock(towerSettings().nonOpaque(),
+            TowerPowers.SOPHISTICATED_LIGHTNING, Set.of(SreverSuperMod.id("simple_lightning_module"), SreverSuperMod.id("advanced_lightning_module")),
+            LightningModuleBlock.SOPHISTICATED_SHAPE));
+    public static final Block SIMPLE_GROUNDING_MODULE = registerBlock("simple_grounding_module", new GroundingModuleBlock(towerSettings().nonOpaque(),
+            TowerPowers.SIMPLE_GROUNDING, Set.of(SreverSuperMod.id("advanced_grounding_module"), SreverSuperMod.id("sophisticated_grounding_module"))));
+    public static final Block ADVANCED_GROUNDING_MODULE = registerBlock("advanced_grounding_module", new GroundingModuleBlock(towerSettings().nonOpaque(),
+            TowerPowers.ADVANCED_GROUNDING, Set.of(SreverSuperMod.id("simple_grounding_module"), SreverSuperMod.id("sophisticated_grounding_module"))));
+    public static final Block SOPHISTICATED_GROUNDING_MODULE = registerBlock("sophisticated_grounding_module", new GroundingModuleBlock(towerSettings().nonOpaque(),
+            TowerPowers.SOPHISTICATED_GROUNDING, Set.of(SreverSuperMod.id("simple_grounding_module"), SreverSuperMod.id("advanced_grounding_module"))));
     public static final Block HEALING_MODULE = registerBlock("healing_module", new HealingModuleBlock(towerSettings().nonOpaque(),
             TowerPowers.HEALING, Set.of(SreverSuperMod.id("advanced_healing_module"), SreverSuperMod.id("sophisticated_healing_module"))));
     public static final Block ADVANCED_HEALING_MODULE = registerBlock("advanced_healing_module", new HealingModuleBlock(towerSettings().nonOpaque(),
@@ -70,6 +91,13 @@ public class ModBlocks {
     public static final Block SOPHISTICATED_REPAIR_MODULE = registerBlock("sophisticated_repair_module", new RepairModuleBlock(towerSettings().nonOpaque(),
             TowerPowers.SOPHISTICATED_REPAIR, Set.of(SreverSuperMod.id("repair_module"), SreverSuperMod.id("advanced_repair_module"))));
     public static final Block PIG_CONTROL_MODULE = registerBlock("pig_control_module", new PigControlModuleBlock(towerSettings().nonOpaque()));
+    public static final Block SIMPLE_PROJECTOR_MODULE = registerBlock("simple_projector_module", new ProjectorModuleBlock(towerSettings().nonOpaque(),
+            TowerPowers.SIMPLE_PROJECTOR, Set.of(SreverSuperMod.id("advanced_projector_module"), SreverSuperMod.id("sophisticated_projector_module")), ProjectorPower.Tier.SIMPLE));
+    public static final Block ADVANCED_PROJECTOR_MODULE = registerBlock("advanced_projector_module", new ProjectorModuleBlock(towerSettings().nonOpaque(),
+            TowerPowers.ADVANCED_PROJECTOR, Set.of(SreverSuperMod.id("simple_projector_module"), SreverSuperMod.id("sophisticated_projector_module")), ProjectorPower.Tier.ADVANCED));
+    public static final Block SOPHISTICATED_PROJECTOR_MODULE = registerBlock("sophisticated_projector_module", new ProjectorModuleBlock(towerSettings().nonOpaque(),
+            TowerPowers.SOPHISTICATED_PROJECTOR, Set.of(SreverSuperMod.id("simple_projector_module"), SreverSuperMod.id("advanced_projector_module")), ProjectorPower.Tier.SOPHISTICATED));
+    public static final Block CARTRIDGE_MODULE = registerBlock("cartridge_module", new CartridgeModuleBlock(towerSettings().nonOpaque()));
     public static final Block KILL_CREDIT_MODULE = registerBlock("kill_credit_module", new KillCreditModuleBlock(towerSettings().nonOpaque()));
     public static final Block NAME_TARGETING_MODULE = registerBlock("name_targeting_module", new TargetingModuleBlock(towerSettings().nonOpaque(), TowerSettings.NAME_TARGETING));
     public static final Block TAG_TARGETING_MODULE = registerBlock("tag_targeting_module", new TargetingModuleBlock(towerSettings().nonOpaque(), TowerSettings.TAG_TARGETING));
@@ -79,6 +107,7 @@ public class ModBlocks {
     public static final Block ANTENNA =registerBlock("antenna", new BasicAntennaBlock(towerSettings().nonOpaque()));
     public static final Block ANTENNA_SMALL = registerBlock("antenna_small", new SmallAntennaBlock(towerSettings().nonOpaque()));
     public static final Block ANTENNA_BIG = registerBlock("antenna_big", new BigAntennaBlock(towerSettings().nonOpaque()));
+    public static final Block ANTENNA_TOP = registerBlock("antenna_top", new TopAntennaBlock(towerSettings().nonOpaque()));
 
     public static final Block FEEDBACK_COMPARATOR = registerBlock("feedback_comparator",
             new FeedbackComparatorBlock(AbstractBlock.Settings.copy(Blocks.COMPARATOR)));

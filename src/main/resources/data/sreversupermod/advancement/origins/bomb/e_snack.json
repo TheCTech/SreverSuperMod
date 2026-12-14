@@ -1,0 +1,21 @@
+{
+  "parent": "sreversupermod:origins/bomb/nom_nom",
+  "display": {
+    "icon": {
+      "id": "sreversupermod:hologram"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.bomb.e_snack.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.bomb.e_snack.description"
+    },
+    "frame": "task",
+    "hidden": true
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "powers": [
+    "sreversupermod:fifa_player/geography_master",
+    "sreversupermod:fifa_player/big_feet",
+    "sreversupermod:fifa_player/sneak_invisibility"
+  ],
+  "icon": {
+    "id": "minecraft:filled_map"
+  },
+  "impact": 1
+}

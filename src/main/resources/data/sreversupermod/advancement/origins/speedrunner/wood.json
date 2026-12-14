@@ -1,0 +1,33 @@
+{
+  "parent": "sreversupermod:origins/speedrunner",
+  "display": {
+    "icon": {
+      "id": "minecraft:oak_log"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.speedrunner.wood.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.speedrunner.wood.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "t": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": [
+          {
+            "condition": "origins:origin",
+            "origin": "sreversupermod:speedrunner"
+          }
+        ],
+        "items": [
+          {
+            "items": "#minecraft:logs"
+          }
+        ]
+      }
+    }
+  }
+}

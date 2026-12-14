@@ -1,0 +1,21 @@
+{
+  "parent": "sreversupermod:origins/ancient_philosopher/even_with_totems",
+  "display": {
+    "icon": {
+      "id": "minecraft:skeleton_skull"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.ancient_philosopher.deaths_10.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.ancient_philosopher.deaths_10.description"
+    },
+    "frame": "task",
+    "hidden": true
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

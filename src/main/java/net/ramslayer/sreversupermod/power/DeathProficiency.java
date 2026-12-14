@@ -1,5 +1,8 @@
 package net.ramslayer.sreversupermod.power;
 
+import net.minecraft.stat.Stats;
+import net.ramslayer.sreversupermod.advancement.OriginAdvancements;
+
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.apace100.apoli.component.PowerHolderComponent;
@@ -46,6 +49,20 @@ public class DeathProficiency {
                 return;
             }
             restoreItems(oldPlayer, newPlayer);
+            // Even with the Totems: earned by dying at all
+            if (hasPower(oldPlayer)) {
+                OriginAdvancements.grant(newPlayer, "ancient_philosopher/even_with_totems");
+                int deaths = newPlayer.getStatHandler().getStat(Stats.CUSTOM.getOrCreateStat(Stats.DEATHS));
+                if (deaths >= 10) {
+                    OriginAdvancements.grant(newPlayer, "ancient_philosopher/deaths_10");
+                }
+                if (deaths >= 50) {
+                    OriginAdvancements.grant(newPlayer, "ancient_philosopher/deaths_50");
+                }
+                if (deaths >= 100) {
+                    OriginAdvancements.grant(newPlayer, "ancient_philosopher/deaths_100");
+                }
+            }
             if (hasPower(oldPlayer) && !oldPlayer.getWorld().getGameRules().getBoolean(GameRules.KEEP_INVENTORY)) {
                 long kept = (long) Math.floor(totalExperience(oldPlayer) * XP_KEEP_FRACTION);
                 newPlayer.addExperience((int) Math.min(kept, Integer.MAX_VALUE));

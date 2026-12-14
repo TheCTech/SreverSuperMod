@@ -1,0 +1,20 @@
+{
+  "parent": "sreversupermod:origins/ancient_philosopher/potato_50",
+  "display": {
+    "icon": {
+      "id": "sreversupermod:golden_potato"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.ancient_philosopher.potato_100.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.ancient_philosopher.potato_100.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

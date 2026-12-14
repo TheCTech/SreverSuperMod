@@ -1,0 +1,29 @@
+{
+  "parent": "sreversupermod:origins/speedrunner/iron",
+  "display": {
+    "icon": {
+      "id": "minecraft:obsidian"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.speedrunner.enter_nether.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.speedrunner.enter_nether.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "t": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "player": [
+          {
+            "condition": "origins:origin",
+            "origin": "sreversupermod:speedrunner"
+          }
+        ],
+        "to": "minecraft:the_nether"
+      }
+    }
+  }
+}

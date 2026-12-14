@@ -1,0 +1,20 @@
+{
+  "parent": "sreversupermod:origins/iron_miner",
+  "display": {
+    "icon": {
+      "id": "minecraft:raw_iron"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.iron_miner.mined_1.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.iron_miner.mined_1.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

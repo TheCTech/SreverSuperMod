@@ -1,0 +1,22 @@
+{
+  "parent": "sreversupermod:origins/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:clock"
+    },
+    "title": {
+      "translate": "origin.sreversupermod.speedrunner.name"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.speedrunner.description"
+    }
+  },
+  "criteria": {
+    "chose_origin": {
+      "trigger": "origins:chose_origin",
+      "conditions": {
+        "origin": "sreversupermod:speedrunner"
+      }
+    }
+  }
+}

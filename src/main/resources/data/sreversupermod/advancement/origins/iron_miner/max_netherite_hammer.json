@@ -1,0 +1,81 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "justhammers"
+      ]
+    }
+  ],
+  "parent": "sreversupermod:origins/iron_miner/maxed_tool",
+  "display": {
+    "icon": {
+      "id": "justhammers:netherite_hammer"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.iron_miner.max_netherite_hammer.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.iron_miner.max_netherite_hammer.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "maxed": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "justhammers:netherite_hammer",
+              "justhammers:netherite_impact_hammer",
+              "justhammers:netherite_reinforced_hammer",
+              "justhammers:netherite_reinforced_impact_hammer",
+              "justhammers:netherite_destructor_hammer"
+            ],
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "minecraft:efficiency",
+                  "levels": {
+                    "min": 5
+                  }
+                },
+                {
+                  "enchantments": "minecraft:unbreaking",
+                  "levels": {
+                    "min": 5
+                  }
+                },
+                {
+                  "enchantments": "minecraft:mending",
+                  "levels": {
+                    "min": 1
+                  }
+                },
+                {
+                  "enchantments": "sreversupermod:iron_fortune",
+                  "levels": {
+                    "min": 10
+                  }
+                },
+                {
+                  "enchantments": "sreversupermod:iron_radar",
+                  "levels": {
+                    "min": 3
+                  }
+                },
+                {
+                  "enchantments": "sreversupermod:autosmelt",
+                  "levels": {
+                    "min": 3
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

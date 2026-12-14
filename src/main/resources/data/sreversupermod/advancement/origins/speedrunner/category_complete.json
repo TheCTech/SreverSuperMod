@@ -1,0 +1,20 @@
+{
+  "parent": "sreversupermod:origins/speedrunner",
+  "display": {
+    "icon": {
+      "id": "minecraft:map"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.speedrunner.category_complete.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.speedrunner.category_complete.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

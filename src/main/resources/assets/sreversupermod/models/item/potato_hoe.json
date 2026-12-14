@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/handheld",
   "textures": {
-      "layer0": "sreversupermod:item/placeholder"
+      "layer0": "sreversupermod:item/potato_hoe"
   }
 }

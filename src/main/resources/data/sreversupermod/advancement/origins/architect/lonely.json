@@ -1,0 +1,20 @@
+{
+  "parent": "sreversupermod:origins/architect",
+  "display": {
+    "icon": {
+      "id": "minecraft:cobweb"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.architect.lonely.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.architect.lonely.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

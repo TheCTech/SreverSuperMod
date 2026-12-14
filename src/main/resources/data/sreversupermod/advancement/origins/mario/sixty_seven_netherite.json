@@ -1,0 +1,36 @@
+{
+  "parent": "sreversupermod:origins/mario",
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_ingot"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.mario.sixty_seven_netherite.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.mario.sixty_seven_netherite.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "hold": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": [
+          {
+            "condition": "origins:origin",
+            "origin": "sreversupermod:mario"
+          }
+        ],
+        "items": [
+          {
+            "items": "minecraft:netherite_ingot",
+            "count": {
+              "min": 67
+            }
+          }
+        ]
+      }
+    }
+  }
+}

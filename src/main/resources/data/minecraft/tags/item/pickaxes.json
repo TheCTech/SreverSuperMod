@@ -1,6 +1,106 @@
 {
   "replace": false,
   "values": [
-    "sreversupermod:one_hit_wonder"
+    "sreversupermod:one_hit_wonder",
+    {
+      "id": "justhammers:stone_hammer",
+      "required": false
+    },
+    {
+      "id": "justhammers:stone_impact_hammer",
+      "required": false
+    },
+    {
+      "id": "justhammers:stone_reinforced_hammer",
+      "required": false
+    },
+    {
+      "id": "justhammers:stone_reinforced_impact_hammer",
+      "required": false
+    },
+    {
+      "id": "justhammers:stone_destructor_hammer",
+      "required": false
+    },
+    {
+      "id": "justhammers:gold_hammer",
+      "required": false
+    },
+    {
+      "id": "justhammers:gold_impact_hammer",
+      "required": false
+    },
+    {
+      "id": "justhammers:gold_reinforced_hammer",
+      "required": false
+    },
+    {
+      "id": "justhammers:gold_reinforced_impact_hammer",
+      "required": false
+    },
+    {
+      "id": "justhammers:gold_destructor_hammer",
+      "required": false
+    },
+    {
+      "id": "justhammers:iron_hammer",
+      "required": false
+    },
+    {
+      "id": "justhammers:iron_impact_hammer",
+      "required": false
+    },
+    {
+      "id": "justhammers:iron_reinforced_hammer",
+      "required": false
+    },
+    {
+      "id": "justhammers:iron_reinforced_impact_hammer",
+      "required": false
+    },
+    {
+      "id": "justhammers:iron_destructor_hammer",
+      "required": false
+    },
+    {
+      "id": "justhammers:diamond_hammer",
+      "required": false
+    },
+    {
+      "id": "justhammers:diamond_impact_hammer",
+      "required": false
+    },
+    {
+      "id": "justhammers:diamond_reinforced_hammer",
+      "required": false
+    },
+    {
+      "id": "justhammers:diamond_reinforced_impact_hammer",
+      "required": false
+    },
+    {
+      "id": "justhammers:diamond_destructor_hammer",
+      "required": false
+    },
+    {
+      "id": "justhammers:netherite_hammer",
+      "required": false
+    },
+    {
+      "id": "justhammers:netherite_impact_hammer",
+      "required": false
+    },
+    {
+      "id": "justhammers:netherite_reinforced_hammer",
+      "required": false
+    },
+    {
+      "id": "justhammers:netherite_reinforced_impact_hammer",
+      "required": false
+    },
+    {
+      "id": "justhammers:netherite_destructor_hammer",
+      "required": false
+    }
   ]
 }

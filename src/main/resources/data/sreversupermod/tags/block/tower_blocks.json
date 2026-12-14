@@ -9,6 +9,12 @@
     "sreversupermod:simple_harming_module",
     "sreversupermod:advanced_harming_module",
     "sreversupermod:sophisticated_harming_module",
+    "sreversupermod:simple_lightning_module",
+    "sreversupermod:advanced_lightning_module",
+    "sreversupermod:sophisticated_lightning_module",
+    "sreversupermod:simple_grounding_module",
+    "sreversupermod:advanced_grounding_module",
+    "sreversupermod:sophisticated_grounding_module",
     "sreversupermod:healing_module",
     "sreversupermod:advanced_healing_module",
     "sreversupermod:sophisticated_healing_module",
@@ -16,6 +22,10 @@
     "sreversupermod:advanced_repair_module",
     "sreversupermod:sophisticated_repair_module",
     "sreversupermod:pig_control_module",
+    "sreversupermod:simple_projector_module",
+    "sreversupermod:advanced_projector_module",
+    "sreversupermod:sophisticated_projector_module",
+    "sreversupermod:cartridge_module",
     "sreversupermod:kill_credit_module",
     "sreversupermod:name_targeting_module",
     "sreversupermod:tag_targeting_module",
@@ -24,6 +34,7 @@
     "sreversupermod:advanced_targeting_module",
     "sreversupermod:antenna",
     "sreversupermod:antenna_small",
-    "sreversupermod:antenna_big"
+    "sreversupermod:antenna_big",
+    "sreversupermod:antenna_top"
   ]
 }

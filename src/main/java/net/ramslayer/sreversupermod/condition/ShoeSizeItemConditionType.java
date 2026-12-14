@@ -6,7 +6,7 @@ import io.github.apace100.apoli.condition.type.ItemConditionType;
 import io.github.apace100.apoli.data.TypedDataObjectFactory;
 import io.github.apace100.calio.data.SerializableData;
 import io.github.apace100.calio.data.SerializableDataTypes;
-import net.ramslayer.sreversupermod.power.mtemp.BigFeet;
+import net.ramslayer.sreversupermod.power.fifaplayer.BigFeet;
 import org.jetbrains.annotations.NotNull;
 
 // Item condition "sreversupermod:shoe_size": true if the item has a shoe size of at least "min"

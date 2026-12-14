@@ -11,10 +11,15 @@ import net.minecraft.util.Rarity;
 import net.ramslayer.sreversupermod.SreverSuperMod;
 import net.ramslayer.sreversupermod.item.hologram.HologramItem;
 import net.ramslayer.sreversupermod.item.ironbread.IronBreadItem;
+import net.ramslayer.sreversupermod.item.memento.AncientCityVoucherItem;
+import net.ramslayer.sreversupermod.item.memento.PhotoAlbumItem;
+import net.ramslayer.sreversupermod.item.memento.SpottedPaintItem;
+import net.ramslayer.sreversupermod.item.memento.WitchHutVoucherItem;
 import net.ramslayer.sreversupermod.item.potatohoe.PotatoHoeItem;
 import net.ramslayer.sreversupermod.item.remote.RedstoneRemoteItem;
 import net.ramslayer.sreversupermod.item.scrap.ScrapItem;
 import net.ramslayer.sreversupermod.item.soulorb.SoulOrbItem;
+import net.ramslayer.sreversupermod.item.datacard.DataCardItem;
 import net.ramslayer.sreversupermod.item.tinfoil.AluminiumFoilItem;
 import net.ramslayer.sreversupermod.item.tinfoil.TinFoilHatItem;
 import net.ramslayer.sreversupermod.item.vaccine.VaccineItem;
@@ -57,8 +62,14 @@ public class ModItems {
     public static final Item VACCINE = registerItem("vaccine", new VaccineItem(new Item.Settings().maxCount(1)));
 
     public static final Item REDSTONE_REMOTE = registerItem("redstone_remote", new RedstoneRemoteItem(new Item.Settings().maxCount(1)));
+    public static final Item DATA_CARD = registerItem("data_card", new DataCardItem(new Item.Settings().maxCount(1)));
     public static final Item SOUL_ORB = registerItem("soul_orb", new SoulOrbItem(new Item.Settings().maxCount(1).rarity(Rarity.UNCOMMON)));
     public static final Item HOLOGRAM = registerItem("hologram", new HologramItem(new Item.Settings().maxCount(16).rarity(Rarity.UNCOMMON)));
+
+    public static final Item PHOTO_ALBUM = registerItem("photo_album", new PhotoAlbumItem(new Item.Settings().maxCount(1).rarity(Rarity.UNCOMMON)));
+    public static final Item WITCH_HUT_VOUCHER = registerItem("witch_hut_voucher", new WitchHutVoucherItem(new Item.Settings().maxCount(1).rarity(Rarity.UNCOMMON)));
+    public static final Item ANCIENT_CITY_VOUCHER = registerItem("ancient_city_voucher", new AncientCityVoucherItem(new Item.Settings().maxCount(1).rarity(Rarity.UNCOMMON)));
+    public static final Item SPOTTED_PAINT = registerItem("spotted_paint", new SpottedPaintItem(new Item.Settings().maxCount(16)));
 
     private static Item registerItem(String name, Item item) {
         return Registry.register(Registries.ITEM, Identifier.of(SreverSuperMod.MOD_ID, name), item);

@@ -81,5 +81,35 @@
         "id": "sreversupermod:antenna_big"
       }
     }
+  },
+  "antenna_top_recipe": {
+    "type": "origins:recipe",
+    "recipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "AAA",
+        "CSC",
+        "PSP"
+      ],
+      "key": {
+        "A": {
+          "item": "sreversupermod:antenna"
+        },
+        "C": {
+          "item": "sreversupermod:circuit_board"
+        },
+        "S": {
+          "item": "sreversupermod:tower_segment"
+        },
+        "P": {
+          "item": "minecraft:piston"
+        }
+      },
+      "result": {
+        "count": 1,
+        "id": "sreversupermod:antenna_top"
+      }
+    }
   }
 }

@@ -21,11 +21,15 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.BlockView;
 import net.minecraft.world.World;
 import net.ramslayer.sreversupermod.block.tower.TowerBaseBlockEntity;
+import net.ramslayer.sreversupermod.block.tower.antenas.TopAntennaBlock;
 import net.ramslayer.sreversupermod.power.TowerAccess;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 import java.util.function.BooleanSupplier;
 
 public abstract class TowerBlock extends Block {
@@ -35,6 +39,8 @@ public abstract class TowerBlock extends Block {
     private static BooleanSupplier viewerCraftsAntennas = () -> false;
     // How hard the owner's own tower counts as while dismantling it, 1.5 is stone
     private static final float DISMANTLE_HARDNESS = 1.5f;
+    // Server tick of each player's last tower hit, so area tools (hammers) only count one block per break
+    private static final Map<UUID, Integer> LAST_TOWER_HIT_TICK = new HashMap<>();
 
     public TowerBlock(Settings settings) {
         super(settings);
@@ -78,6 +84,12 @@ public abstract class TowerBlock extends Block {
             if (player.getMainHandStack().isIn(ItemTags.PICKAXES) && player.canHarvest(state)
                     && world instanceof ServerWorld serverWorld && basePos != null
                     && world.getBlockEntity(basePos) instanceof TowerBaseBlockEntity base) {
+                // A hammer breaks its extra blocks in the same tick: only the first tower block counts, the rest stay
+                int tick = serverWorld.getServer().getTicks();
+                Integer lastTick = LAST_TOWER_HIT_TICK.put(player.getUuid(), tick);
+                if (lastTick != null && lastTick == tick) {
+                    return false;
+                }
                 base.damage(serverWorld, player, pos);
             } else {
                 world.playSound(null, pos, SoundEvents.BLOCK_BEACON_DEACTIVATE, SoundCategory.BLOCKS, 1f, 1f);
@@ -146,7 +158,7 @@ public abstract class TowerBlock extends Block {
         List<Text> lines = new ArrayList<>();
         addStatTooltip(lines);
         // A Redstone Sniffer looking at an antenna: everything is crossed out, it's only a crafting ingredient to him
-        if (this instanceof AntennaBlock && !viewerHasAccess.getAsBoolean() && viewerCraftsAntennas.getAsBoolean()) {
+        if ((this instanceof AntennaBlock || this instanceof TopAntennaBlock) && !viewerHasAccess.getAsBoolean() && viewerCraftsAntennas.getAsBoolean()) {
             tooltip.add(Text.translatable("tooltip.sreversupermod.tower.conspiracy_only").formatted(Formatting.DARK_GRAY, Formatting.STRIKETHROUGH));
             for (Text line : lines) {
                 tooltip.add(line.copy().formatted(Formatting.DARK_GRAY, Formatting.STRIKETHROUGH));

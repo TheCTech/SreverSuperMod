@@ -1,0 +1,21 @@
+{
+  "parent": "sreversupermod:origins/conspiracy_theorist/healing_module",
+  "display": {
+    "icon": {
+      "id": "minecraft:player_head"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.conspiracy_theorist.egoist.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.conspiracy_theorist.egoist.description"
+    },
+    "frame": "task",
+    "hidden": true
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

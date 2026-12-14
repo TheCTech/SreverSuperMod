@@ -1,0 +1,48 @@
+{
+  "parent": "sreversupermod:origins/iron_miner/infused_tool",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_block"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.iron_miner.maxed_tool.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.iron_miner.maxed_tool.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "maxed": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "sreversupermod:iron_fortune",
+                  "levels": {
+                    "min": 10
+                  }
+                },
+                {
+                  "enchantments": "sreversupermod:autosmelt",
+                  "levels": {
+                    "min": 3
+                  }
+                },
+                {
+                  "enchantments": "sreversupermod:iron_radar",
+                  "levels": {
+                    "min": 3
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

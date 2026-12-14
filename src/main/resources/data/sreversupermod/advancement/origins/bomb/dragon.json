@@ -1,0 +1,21 @@
+{
+  "parent": "sreversupermod:origins/bomb/appetite_max",
+  "display": {
+    "icon": {
+      "id": "minecraft:dragon_head"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.bomb.dragon.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.bomb.dragon.description"
+    },
+    "frame": "challenge",
+    "hidden": true
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

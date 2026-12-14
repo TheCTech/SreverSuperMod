@@ -1,0 +1,23 @@
+{
+  "parent": "sreversupermod:origins/redstone_sniffer",
+  "display": {
+    "icon": {
+      "id": "sreversupermod:item_user"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.redstone_sniffer.craft_item_user.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.redstone_sniffer.craft_item_user.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "craft": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:redstone_sniffer/redstone_inventions_item_user"
+      }
+    }
+  }
+}

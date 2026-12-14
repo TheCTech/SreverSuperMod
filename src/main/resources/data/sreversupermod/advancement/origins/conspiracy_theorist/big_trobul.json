@@ -1,0 +1,21 @@
+{
+  "parent": "sreversupermod:origins/conspiracy_theorist/harming_module",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_sword"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.conspiracy_theorist.big_trobul.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.conspiracy_theorist.big_trobul.description"
+    },
+    "frame": "challenge",
+    "hidden": true
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

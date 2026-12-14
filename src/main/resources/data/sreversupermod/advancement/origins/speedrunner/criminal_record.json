@@ -1,0 +1,21 @@
+{
+  "parent": "sreversupermod:origins/speedrunner",
+  "display": {
+    "icon": {
+      "id": "minecraft:crossbow"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.speedrunner.criminal_record.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.speedrunner.criminal_record.description"
+    },
+    "frame": "task",
+    "hidden": true
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

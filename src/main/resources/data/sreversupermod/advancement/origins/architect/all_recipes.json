@@ -1,0 +1,365 @@
+{
+  "parent": "sreversupermod:origins/architect",
+  "display": {
+    "icon": {
+      "id": "minecraft:scaffolding"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.architect.all_recipes.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.architect.all_recipes.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "building_recipes_scaffolding": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_scaffolding"
+      }
+    },
+    "building_recipes_stone_bricks": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_stone_bricks"
+      }
+    },
+    "building_recipes_bricks": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_bricks"
+      }
+    },
+    "building_recipes_mud_bricks": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_mud_bricks"
+      }
+    },
+    "building_recipes_deepslate_bricks": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_deepslate_bricks"
+      }
+    },
+    "building_recipes_nether_bricks": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_nether_bricks"
+      }
+    },
+    "building_recipes_end_stone_bricks": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_end_stone_bricks"
+      }
+    },
+    "building_recipes_polished_blackstone_bricks": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_polished_blackstone_bricks"
+      }
+    },
+    "building_recipes_glass_pane": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_glass_pane"
+      }
+    },
+    "building_recipes_oak_stairs": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_oak_stairs"
+      }
+    },
+    "building_recipes_oak_slab": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_oak_slab"
+      }
+    },
+    "building_recipes_spruce_stairs": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_spruce_stairs"
+      }
+    },
+    "building_recipes_spruce_slab": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_spruce_slab"
+      }
+    },
+    "building_recipes_birch_stairs": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_birch_stairs"
+      }
+    },
+    "building_recipes_birch_slab": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_birch_slab"
+      }
+    },
+    "building_recipes_jungle_stairs": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_jungle_stairs"
+      }
+    },
+    "building_recipes_jungle_slab": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_jungle_slab"
+      }
+    },
+    "building_recipes_acacia_stairs": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_acacia_stairs"
+      }
+    },
+    "building_recipes_acacia_slab": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_acacia_slab"
+      }
+    },
+    "building_recipes_dark_oak_stairs": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_dark_oak_stairs"
+      }
+    },
+    "building_recipes_dark_oak_slab": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_dark_oak_slab"
+      }
+    },
+    "building_recipes_mangrove_stairs": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_mangrove_stairs"
+      }
+    },
+    "building_recipes_mangrove_slab": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_mangrove_slab"
+      }
+    },
+    "building_recipes_cherry_stairs": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_cherry_stairs"
+      }
+    },
+    "building_recipes_cherry_slab": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_cherry_slab"
+      }
+    },
+    "building_recipes_bamboo_stairs": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_bamboo_stairs"
+      }
+    },
+    "building_recipes_bamboo_slab": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_bamboo_slab"
+      }
+    },
+    "building_recipes_crimson_stairs": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_crimson_stairs"
+      }
+    },
+    "building_recipes_crimson_slab": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_crimson_slab"
+      }
+    },
+    "building_recipes_warped_stairs": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_warped_stairs"
+      }
+    },
+    "building_recipes_warped_slab": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_warped_slab"
+      }
+    },
+    "building_recipes_cobblestone_stairs": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_cobblestone_stairs"
+      }
+    },
+    "building_recipes_cobblestone_slab": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_cobblestone_slab"
+      }
+    },
+    "building_recipes_stone_stairs": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_stone_stairs"
+      }
+    },
+    "building_recipes_stone_slab": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_stone_slab"
+      }
+    },
+    "building_recipes_stone_brick_stairs": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_stone_brick_stairs"
+      }
+    },
+    "building_recipes_stone_brick_slab": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_stone_brick_slab"
+      }
+    },
+    "building_recipes_brick_stairs": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_brick_stairs"
+      }
+    },
+    "building_recipes_brick_slab": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_brick_slab"
+      }
+    },
+    "building_recipes_sandstone_stairs": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_sandstone_stairs"
+      }
+    },
+    "building_recipes_sandstone_slab": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_sandstone_slab"
+      }
+    },
+    "building_recipes_deepslate_brick_stairs": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_deepslate_brick_stairs"
+      }
+    },
+    "building_recipes_deepslate_brick_slab": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_deepslate_brick_slab"
+      }
+    },
+    "building_recipes_mud_brick_stairs": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_mud_brick_stairs"
+      }
+    },
+    "building_recipes_mud_brick_slab": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_mud_brick_slab"
+      }
+    },
+    "building_recipes_nether_brick_stairs": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_nether_brick_stairs"
+      }
+    },
+    "building_recipes_nether_brick_slab": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_nether_brick_slab"
+      }
+    },
+    "building_recipes_end_stone_brick_stairs": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_end_stone_brick_stairs"
+      }
+    },
+    "building_recipes_end_stone_brick_slab": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_end_stone_brick_slab"
+      }
+    },
+    "building_recipes_polished_blackstone_brick_stairs": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_polished_blackstone_brick_stairs"
+      }
+    },
+    "building_recipes_polished_blackstone_brick_slab": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_polished_blackstone_brick_slab"
+      }
+    },
+    "building_recipes_quartz_stairs": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_quartz_stairs"
+      }
+    },
+    "building_recipes_quartz_slab": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_quartz_slab"
+      }
+    },
+    "building_recipes_prismarine_stairs": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_prismarine_stairs"
+      }
+    },
+    "building_recipes_prismarine_slab": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_prismarine_slab"
+      }
+    },
+    "building_recipes_ladder": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_ladder"
+      }
+    },
+    "building_recipes_lantern": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_lantern"
+      }
+    },
+    "building_recipes_soul_lantern": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:architect/building_recipes_soul_lantern"
+      }
+    }
+  }
+}

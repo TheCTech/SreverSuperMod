@@ -1,0 +1,21 @@
+{
+  "parent": "sreversupermod:origins/architect/spleen",
+  "display": {
+    "icon": {
+      "id": "minecraft:enchanted_golden_apple"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.architect.sixty_seven.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.architect.sixty_seven.description"
+    },
+    "frame": "goal",
+    "hidden": true
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

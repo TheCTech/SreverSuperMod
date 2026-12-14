@@ -1,0 +1,20 @@
+{
+  "parent": "sreversupermod:origins/conspiracy_theorist/let_there_be_light",
+  "display": {
+    "icon": {
+      "id": "minecraft:ghast_tear"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.conspiracy_theorist.red_sun.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.conspiracy_theorist.red_sun.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "parent": "sreversupermod:origins/iron_miner",
+  "display": {
+    "icon": {
+      "id": "minecraft:chest"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.iron_miner.overburdened.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.iron_miner.overburdened.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "effect": {
+      "trigger": "minecraft:effects_changed",
+      "conditions": {
+        "effects": {
+          "sreversupermod:overburdened": {}
+        }
+      }
+    }
+  }
+}

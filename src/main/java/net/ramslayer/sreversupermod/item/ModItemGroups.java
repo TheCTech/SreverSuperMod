@@ -37,6 +37,10 @@ public class ModItemGroups {
                         entries.add(ModItems.REDSTONE_REMOTE);
                         entries.add(ModItems.SOUL_ORB);
                         entries.add(ModItems.HOLOGRAM);
+                        entries.add(ModItems.PHOTO_ALBUM);
+                        entries.add(ModItems.WITCH_HUT_VOUCHER);
+                        entries.add(ModItems.ANCIENT_CITY_VOUCHER);
+                        entries.add(ModItems.SPOTTED_PAINT);
                         entries.add(ModBlocks.TOWER_BASE);
                         entries.add(ModBlocks.TOWER_SEGMENT);
                         entries.add(ModBlocks.GLOWING_MODULE);
@@ -45,6 +49,12 @@ public class ModItemGroups {
                         entries.add(ModBlocks.SIMPLE_HARMING_MODULE);
                         entries.add(ModBlocks.ADVANCED_HARMING_MODULE);
                         entries.add(ModBlocks.SOPHISTICATED_HARMING_MODULE);
+                        entries.add(ModBlocks.SIMPLE_LIGHTNING_MODULE);
+                        entries.add(ModBlocks.ADVANCED_LIGHTNING_MODULE);
+                        entries.add(ModBlocks.SOPHISTICATED_LIGHTNING_MODULE);
+                        entries.add(ModBlocks.SIMPLE_GROUNDING_MODULE);
+                        entries.add(ModBlocks.ADVANCED_GROUNDING_MODULE);
+                        entries.add(ModBlocks.SOPHISTICATED_GROUNDING_MODULE);
                         entries.add(ModBlocks.HEALING_MODULE);
                         entries.add(ModBlocks.ADVANCED_HEALING_MODULE);
                         entries.add(ModBlocks.SOPHISTICATED_HEALING_MODULE);
@@ -52,6 +62,11 @@ public class ModItemGroups {
                         entries.add(ModBlocks.ADVANCED_REPAIR_MODULE);
                         entries.add(ModBlocks.SOPHISTICATED_REPAIR_MODULE);
                         entries.add(ModBlocks.PIG_CONTROL_MODULE);
+                        entries.add(ModBlocks.SIMPLE_PROJECTOR_MODULE);
+                        entries.add(ModBlocks.ADVANCED_PROJECTOR_MODULE);
+                        entries.add(ModBlocks.SOPHISTICATED_PROJECTOR_MODULE);
+                        entries.add(ModBlocks.CARTRIDGE_MODULE);
+                        entries.add(ModItems.DATA_CARD);
                         entries.add(ModBlocks.KILL_CREDIT_MODULE);
                         entries.add(ModBlocks.ENTITY_TARGETING_MODULE);
                         entries.add(ModBlocks.TAG_TARGETING_MODULE);
@@ -61,6 +76,7 @@ public class ModItemGroups {
                         entries.add(ModBlocks.ANTENNA);
                         entries.add(ModBlocks.ANTENNA_SMALL);
                         entries.add(ModBlocks.ANTENNA_BIG);
+                        entries.add(ModBlocks.ANTENNA_TOP);
                         entries.add(ModBlocks.FEEDBACK_COMPARATOR);
                         entries.add(ModBlocks.BLOCK_PLACER);
                         entries.add(ModBlocks.ITEM_USER);

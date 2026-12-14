@@ -1,0 +1,89 @@
+{
+  "parent": "sreversupermod:origins/redstone_sniffer",
+  "display": {
+    "icon": {
+      "id": "sreversupermod:chunk_loader"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.redstone_sniffer.all_recipes.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.redstone_sniffer.all_recipes.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "redstone_inventions_slime_block": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:redstone_sniffer/redstone_inventions_slime_block"
+      }
+    },
+    "redstone_inventions_honey_block": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:redstone_sniffer/redstone_inventions_honey_block"
+      }
+    },
+    "redstone_inventions_feedback_comparator": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:redstone_sniffer/redstone_inventions_feedback_comparator"
+      }
+    },
+    "redstone_inventions_block_placer": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:redstone_sniffer/redstone_inventions_block_placer"
+      }
+    },
+    "redstone_inventions_item_user": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:redstone_sniffer/redstone_inventions_item_user"
+      }
+    },
+    "redstone_inventions_redstone_timer": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:redstone_sniffer/redstone_inventions_redstone_timer"
+      }
+    },
+    "redstone_inventions_pulse_extender": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:redstone_sniffer/redstone_inventions_pulse_extender"
+      }
+    },
+    "redstone_inventions_pulse_counter": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:redstone_sniffer/redstone_inventions_pulse_counter"
+      }
+    },
+    "redstone_inventions_chunk_loader": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:redstone_sniffer/redstone_inventions_chunk_loader"
+      }
+    },
+    "redstone_inventions_wireless_transmitter": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:redstone_sniffer/redstone_inventions_wireless_transmitter"
+      }
+    },
+    "redstone_inventions_wireless_receiver": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:redstone_sniffer/redstone_inventions_wireless_receiver"
+      }
+    },
+    "redstone_inventions_redstone_remote": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "sreversupermod:redstone_sniffer/redstone_inventions_redstone_remote"
+      }
+    }
+  }
+}

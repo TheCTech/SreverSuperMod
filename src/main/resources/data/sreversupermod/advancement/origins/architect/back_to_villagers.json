@@ -1,0 +1,20 @@
+{
+  "parent": "sreversupermod:origins/architect/lonely",
+  "display": {
+    "icon": {
+      "id": "minecraft:emerald"
+    },
+    "title": {
+      "translate": "advancement.sreversupermod.origins.architect.back_to_villagers.title"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.architect.back_to_villagers.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

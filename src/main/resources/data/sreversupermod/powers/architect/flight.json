@@ -42,6 +42,55 @@
       "inverted": true
     }
   },
+  "advancement_scaffolding_flight": {
+    "type": "origins:action_over_time",
+    "interval": 1,
+    "condition": {
+      "type": "origins:and",
+      "conditions": [
+        {
+          "type": "origins:creative_flying"
+        },
+        {
+          "type": "origins:advancement",
+          "advancement": "sreversupermod:origins/architect/scaffolding_flight",
+          "inverted": true
+        }
+      ]
+    },
+    "entity_action": {
+      "type": "origins:execute_command",
+      "command": "advancement grant @s only sreversupermod:origins/architect/scaffolding_flight"
+    }
+  },
+  "advancement_fall_death": {
+    "type": "origins:action_on_death",
+    "damage_condition": {
+      "type": "origins:from_falling"
+    },
+    "bientity_action": {
+      "type": "origins:target_action",
+      "action": {
+        "type": "origins:execute_command",
+        "command": "advancement grant @s only sreversupermod:origins/architect/fall_death"
+      }
+    }
+  },
+  "advancement_fall_damage": {
+    "type": "origins:action_when_damage_taken",
+    "damage_condition": {
+      "type": "origins:from_falling"
+    },
+    "condition": {
+      "type": "origins:advancement",
+      "advancement": "sreversupermod:origins/architect/fall_damage",
+      "inverted": true
+    },
+    "entity_action": {
+      "type": "origins:execute_command",
+      "command": "advancement grant @s only sreversupermod:origins/architect/fall_damage"
+    }
+  },
   "badges": [
     {
       "type": "origins:tooltip",

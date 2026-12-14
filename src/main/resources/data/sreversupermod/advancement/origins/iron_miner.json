@@ -1,0 +1,22 @@
+{
+  "parent": "sreversupermod:origins/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_ingot"
+    },
+    "title": {
+      "translate": "origin.sreversupermod.iron_miner.name"
+    },
+    "description": {
+      "translate": "advancement.sreversupermod.origins.iron_miner.description"
+    }
+  },
+  "criteria": {
+    "chose_origin": {
+      "trigger": "origins:chose_origin",
+      "conditions": {
+        "origin": "sreversupermod:iron_miner"
+      }
+    }
+  }
+}

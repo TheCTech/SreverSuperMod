@@ -13,6 +13,7 @@ import net.minecraft.util.Hand;
 import net.minecraft.util.TypedActionResult;
 import net.minecraft.item.tooltip.TooltipType;
 import net.minecraft.util.Formatting;
+import net.minecraft.util.math.GlobalPos;
 import net.minecraft.world.World;
 import net.ramslayer.sreversupermod.block.redstone.WirelessBlock;
 import net.ramslayer.sreversupermod.block.redstone.WirelessChannels;
@@ -61,7 +62,8 @@ public class RedstoneRemoteItem extends Item {
         player.getItemCooldownManager().set(this, COOLDOWN_TICKS);
         world.playSound(player, player.getBlockPos(), SoundEvents.UI_BUTTON_CLICK.value(), SoundCategory.PLAYERS, 0.4F, 1.4F);
         if (world instanceof ServerWorld serverWorld) {
-            WirelessChannels.get(serverWorld.getServer()).pulse(channel, PULSE_TICKS);
+            WirelessChannels.get(serverWorld.getServer()).pulse(channel, PULSE_TICKS,
+                    new WirelessChannels.PulseSource(player.getUuid(), GlobalPos.create(world.getRegistryKey(), player.getBlockPos())));
             player.sendMessage(Text.translatable("message.sreversupermod.redstone_remote.pulse",
                     WirelessChannels.format(channel)), true);
         }
